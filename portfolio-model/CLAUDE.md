@@ -210,6 +210,12 @@ answer and the numbers.
 - Every alert gives a verdict first: SKIP with the reason, or the exact price
   to accept. Say plainly when a trade makes no sense.
 - "approve" covers only the edit just shown. Ask again for anything older.
+- A strategy the user calls separate gets its own folder, settings, output
+  and scheduled task, and is never merged into the VIX model.
+- "No edge" is an acceptable answer: say it plainly with the numbers. When
+  real prices contradict an earlier result, say the earlier result was wrong.
+- Dated screenshots ("11/30/26: ...") are live quotes to analyse now: use the
+  xsp-quote-check skill.
 
 ## Running it
 
