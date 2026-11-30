@@ -1,1 +1,8 @@
-XSP ATM 2026-11-26 18:17 ET: NO DATA (market closed or no live price).
+XSP ATM 2026-11-30 11:29 ET: UPSIDE in CALL
+Quotes: VIX1D estimate (Yahoo option chain unavailable (rate limit or outage)); Yahoo runs about 15 minutes behind, so prices are as of 11:14: XSP 734.14 from the option prices (index print 734.14), option IV n/a%, VIX1D 14.49 (now 734.14 and 14.49). Open 732.83, VIX yesterday 23.81, 4.8 hours to the close.
+Expected move to the close: 3.95 points (1 std dev). Video formula: ATM call or put about $1.58, straddle about $3.16.
+Greeks at 734: delta call 0.52 / put -0.48, gamma 0.101, vega $7 per IV point, time decay about $17 per hour per contract.
+- 734 call: estimated $1.65 ($165), fair $2.06 (+25% vs price). UPSIDE. Pay at most $2.05. Profit on 46% of similar days, break-even 735.65.
+- 734 put: estimated $1.51 ($151), fair $1.43 (-5% vs price). NO UPSIDE. Pay at most $1.43. Profit on 28% of similar days, break-even 732.49.
+Fair is from 170 past entries (VIX 20+, market up since open): real moves were 76% of what VIX1D implied, index higher at the close 59% of the time.
+Check your broker's live ask before acting: buy only at or below 'pay at most'. Statistical pattern, not investment advice.
