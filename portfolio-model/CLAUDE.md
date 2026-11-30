@@ -29,6 +29,10 @@ anything here.
   the tables stay blank.
 - The Mac folder "Portfolio model ai" sits in iCloud (under ~/Library), which
   cloud sessions cannot attach. Send Mac updates as a zip of that folder.
+- `xsp-atm-model/`: a separate model, not part of the VIX model. Own script
+  (`atm_model.py`), settings, output and README. Do not merge it into
+  main.py, config.json or the dashboard. Quote log (real quotes and
+  closes): https://claude.ai/artifact/TxFpYgXUtituqcCqxMiewo
 
 ## Weekly dashboard update: every Friday
 
@@ -55,6 +59,13 @@ the week on the correct, official closing numbers:
    SKIP when VIX closed 30+, SPY premarket is 0.5%+ below the prior close, or
    VIX fell 3+ points the day before. Otherwise gives the minimum credit
    (break-even plus $1.30 fees plus $5). Does not touch the dashboard.
+5. **10:02 and 11:02 AM ET weekdays, "XSP ATM call and put check"**
+   (`trig_011vJ5YFuNxqx52d7vT6h5Ee`): runs `xsp-atm-model/atm_model.py`.
+   Prices the same-day ATM XSP call and put from real Yahoo quotes (index
+   level taken from the options by put-call parity), with greeks, against
+   a fair price from two years of moves to the close. UPSIDE only if fair
+   is 10%+ above the ask plus $0.65. Writes each snapshot to the quote log
+   and fills in earlier closes. Does not touch the dashboard.
 
 The two Friday runs use `main.py --refresh`, upload the new `vix_model_data.json` to the
 dashboard, repoint every dataset at it in one batch, and delete the old file.
@@ -128,6 +139,18 @@ Monday-open entries: do not reintroduce them.
   17 years. Bear calls have no edge (VIX1D-priced credit $86 vs $87 payout).
   Gap signals use SPY: the S&P 500 open print is partly stale. Spreads need
   spread approval; the user's cash account may not allow them.
+- XSP ATM options (video "Option Price Cheat Code", 2026-11-26 to 11-30):
+  M = S x IV x sqrt(time), ATM call or put ~0.4 x M, straddle ~0.8 x M.
+  Use live VIX1D (that day's implied vol), never VIX or prior-close VIX1D.
+  VIX1D x sqrt(hours left / 3456) matched the real straddle; the 1638
+  scale overstated it by 45% (calibrated on one day, refit from the log).
+  The backtest priced past options from VIX1D, so its answer depends on
+  that scale (calls -29% to +65%): no reliable result until the quote log
+  has real prices with closes. Yahoo index prints lag the option quotes;
+  take the level from put-call parity.
+- 4-hour candles (ES futures, Jul 2024 to Nov 2026, 589 days): the 6-10 AM
+  candle predicted the 10 AM-2 PM candle's direction 53% of the time
+  (p 0.10), no better than drift. Not a signal.
 - Tested 2026-11-07 and not adopted (do not re-test without a new reason):
   - Rotation: hold SPY (or GLD), switch to SCO on a +5 alert, back after the
     take-profit. 3 years: +109% vs +75% SPY alone; +156% vs +104% GLD alone.
