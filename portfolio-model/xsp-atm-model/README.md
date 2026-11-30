@@ -20,13 +20,20 @@ For same-day XSP, days to expiry becomes hours left to the 4:00 PM close over
 prices the nearest $1 strike with Black-Scholes and gives delta, gamma, vega
 and time decay per hour.
 
-Real quotes (2026-11-26): the alert takes the bid and ask for today's XSP
-expiry at that strike from Yahoo's option chain and judges the ask (what you
-pay). Yahoo option quotes run about 15 minutes behind, so XSP, VIX1D and the
-fair price are taken as of that moment. If the chain is unavailable (Yahoo
-rate-limits it), the price falls back to the VIX1D estimate and the alert says
-so. If a quote's implied volatility is under 0.6x or over 1.8x VIX1D, an
-UPSIDE becomes CHECK QUOTE, since the quote is likely stale.
+Real quotes: the alert takes today's XSP expiry from Yahoo's option chain. The
+index level is read from the options themselves (strike + call mid - put mid,
+median of the 5 nearest strikes), because the index print lags the quotes.
+The verdict is judged on the ask at the nearest strike. Yahoo's index data and
+option quotes both run about 15 minutes behind, so they line up. If the chain
+is unavailable (Yahoo rate-limits it), the price falls back to a VIX1D estimate
+and the alert says so. If the quote is under 0.6x or over 1.8x the VIX1D
+estimate, an UPSIDE becomes CHECK QUOTE.
+
+VIX1D calibration (2026-11-30): VIX1D x sqrt(hours left / 1638) overstated the
+real ATM straddle by about 45%. VIX1D x sqrt(hours left / 3456) matched it
+($3.25 real vs $3.23 estimate at 11:20 and 11:14 ET). Two snapshots from one
+day: refit from the quote log. The fair price does not depend on this, since
+history and today use the same scale.
 
 "Fair" price is what the option would have paid on average on past days like
 today: the move to the close divided by the VIX1D-implied move, from two years
@@ -35,18 +42,29 @@ of hourly S&P 500 and VIX1D data (10:30 and 11:30 entries), in the same bucket
 The verdict is UPSIDE only if fair is at least 10% above the ask plus $0.65
 fees.
 
-## Test results (2026-11-26)
+## Test results
 
-- Real moves to the close averaged about 80% of what VIX1D implied.
-- Walk-forward, July 2024 to November 2026, 2,380 entries: buying the ATM call
-  at the model price lost 28% on average (won 29%), the put lost 22% (won 27%).
-- Fair price as a share of market price: calls 71% to 97%, average 78%; puts
-  62% to 99%, average 81%. It never reached 110%, so the model never flagged
-  UPSIDE. "NO UPSIDE" is the expected daily answer.
-- The test priced options from VIX1D, since past XSP quotes are not available
-  free. The live alert uses real quotes. Always confirm the broker's live ask
-  is at or below "pay at most" before buying.
+- Real moves to the close averaged about 80% of the VIX1D-implied move (on the
+  1638 scale).
+- Walk-forward, July 2024 to November 2026, 2,372 entries, buying the ATM
+  option at an estimated market price and holding to the close. Past XSP
+  quotes are not free, so the market price had to be estimated from VIX1D,
+  and the answer depends entirely on that scale:
+  - 1638 hours: calls -29%, puts -22%, never UPSIDE (prices too high: wrong)
+  - 3456 hours (calibrated): calls +4% (won 36%), puts +13% (won 33%)
+  - 8760 hours: calls +65%, puts +80% (prices too low: not plausible)
+  So there is no reliable backtest yet. The quote log decides it.
+- First real snapshot (2026-11-30, 11:20 ET, user screenshot): 735 call ask
+  $1.40 vs fair $1.77 (UPSIDE), 735 put ask $1.85 vs fair $1.73.
 - Half days (1:00 PM close) are listed in config.json under early_close_hour.
+
+## Quote log
+
+https://claude.ai/artifact/TxFpYgXUtituqcCqxMiewo, collection "quotes". Each
+run writes output/quote_log_row.json there (bid, ask, fair, the strikes
+around it, VIX1D), and the next run fills in the XSP close
+(`atm_model.py --close YYYY-MM-DD`). The page shows fair against the ask and,
+once closes are in, the result of buying at the ask.
 
 ## Running it
 

@@ -40,6 +40,8 @@ BASE = Path(__file__).resolve().parent
 ET = ZoneInfo("America/New_York")
 CFG = json.loads((BASE / "config.json").read_text())
 HPY = CFG["trading_hours_per_year"]
+VHPY = CFG["vix1d_hours_per_year"]  # VIX1D scale that matches real 0DTE quotes
+CAL_HPY = 8760  # calendar hours, the convention broker IVs use
 
 
 def _dl(sym, **kw):
@@ -118,21 +120,38 @@ def verdict(fair_px, mkt_px):
     return ("UPSIDE" if fair_px >= need else "NO UPSIDE"), fair_px - fee
 
 
-def implied_vol(px, S, K, h, call=True):
-    """Volatility that makes Black-Scholes match an option price (None if it cannot)."""
+def price_st(S, K, st, h):
+    """Black-Scholes (r = 0) from the total standard deviation to the close (st),
+    which is the same whatever time convention an IV uses. h = hours left."""
+    st = max(st, 1e-6)
+    d1 = (math.log(S / K) + 0.5 * st ** 2) / st
+    d2 = d1 - st
+    pdf = norm.pdf(d1)
+    return {
+        "call": S * norm.cdf(d1) - K * norm.cdf(d2), "put": K * norm.cdf(-d2) - S * norm.cdf(-d1),
+        "call_delta": norm.cdf(d1), "put_delta": norm.cdf(d1) - 1, "gamma": pdf / (S * st),
+        # one volatility point of broker-style (calendar) IV
+        "vega_per_pt": S * pdf * math.sqrt(h / CAL_HPY) / 100,
+        # value lost per real hour if nothing moves
+        "theta_per_hour": -S * pdf * st / (2 * h),
+    }
+
+
+def implied_st(px, S, K, h, call=True):
+    """Total standard deviation to the close that matches an option price (None if none does)."""
     from scipy.optimize import brentq
     intrinsic = max(S - K, 0) if call else max(K - S, 0)
     if not px or px <= intrinsic + 1e-6:
         return None
-    f = lambda s: bs(S, K, s, h)["call" if call else "put"] - px
+    f = lambda st: price_st(S, K, st, h)["call" if call else "put"] - px
     try:
-        return brentq(f, 0.01, 5.0)
+        return brentq(f, 1e-5, 0.5)
     except ValueError:
         return None
 
 
-def chain_quotes(day, K):
-    """Bid and ask for today's XSP expiry at strike K, from Yahoo (about 15 minutes delayed)."""
+def chain_today(day):
+    """Today's XSP expiry from Yahoo (about 15 minutes delayed): (calls, puts) or (None, reason)."""
     import time
     try:
         exp, opts = str(day), ()
@@ -147,18 +166,22 @@ def chain_quotes(day, K):
         if exp not in opts:
             return None, f"no XSP expiry listed for {exp}"
         ch = t.option_chain(exp)
-        out = {}
-        for side, df in (("call", ch.calls), ("put", ch.puts)):
-            row = df[df.strike == K]
-            if not len(row):
-                return None, f"strike {K} not in the chain"
-            bid, ask = float(row.bid.iloc[0] or 0), float(row.ask.iloc[0] or 0)
-            if ask <= 0 or bid < 0 or ask < bid:
-                return None, f"no valid {side} bid/ask (bid {bid}, ask {ask})"
-            out[side] = {"bid": bid, "ask": ask, "mid": (bid + ask) / 2}
-        return out, None
+        m = pd.merge(ch.calls[["strike", "bid", "ask"]], ch.puts[["strike", "bid", "ask"]],
+                     on="strike", suffixes=("_c", "_p")).fillna(0)
+        m = m[(m.ask_c > 0) & (m.ask_p > 0) & (m.ask_c >= m.bid_c) & (m.ask_p >= m.bid_p)]
+        if not len(m):
+            return None, "no valid two-sided quotes in today's chain"
+        return m.reset_index(drop=True), None
     except Exception as e:  # rate limits, network
         return None, f"chain download failed: {e}"
+
+
+def forward_from_chain(m, S_guess):
+    """Index level the options are priced on: strike + call mid - put mid (put-call parity),
+    median over the 5 strikes nearest S_guess. Removes the lag between index and quotes."""
+    near = m.iloc[(m.strike - S_guess).abs().argsort()[:5]]
+    f = near.strike + (near.bid_c + near.ask_c) / 2 - (near.bid_p + near.ask_p) / 2
+    return float(f.median())
 
 
 def live() -> dict:
@@ -171,61 +194,94 @@ def live() -> dict:
         return {"run_at": now.strftime("%Y-%m-%d %H:%M ET"), "status": "NO DATA"}
     op = float(x.Open.iloc[0])
     S_now, iv_now = float(x.Close.iloc[-1]), float(v.Close.iloc[-1])
-    # Option quotes run about 15 minutes behind: price everything at that moment.
+    # Option quotes run about 15 minutes behind: take VIX1D and time at that moment.
     t_ref = x.index[-1] - pd.Timedelta(minutes=CFG["quote_delay_min"])
     xr, vr = x[x.index <= t_ref], v[v.index <= t_ref]
     if not len(xr) or not len(vr):
         xr, vr = x.iloc[:1], v.iloc[:1]
-    S, t_px, iv = float(xr.Close.iloc[-1]), xr.index[-1], float(vr.Close.iloc[-1])
+    S_idx, t_px, iv = float(xr.Close.iloc[-1]), xr.index[-1], float(vr.Close.iloc[-1])
     close_hr = CFG.get("early_close_hour", {}).get(str(now.date()), 16)
     h = max((pd.Timestamp(now.date()).tz_localize(ET) + pd.Timedelta(hours=close_hr) - t_px).total_seconds() / 3600, 0.25)
     d = _dl("^VIX", period="10d")
     d.index = pd.to_datetime(d.index).date
     vix_prev = float(d.Close[d.index < now.date()].iloc[-1])
 
-    sig = iv / 100 * math.sqrt(h / HPY)
-    M = S * sig
+    m, q_err = chain_today(now.date())
+    S = forward_from_chain(m, S_idx) if m is not None else S_idx
     K = round(S)
-    est = bs(S, K, iv / 100, h)
-    q, q_err = chain_quotes(now.date(), K)
+    row = None if m is None else m[m.strike == K]
+    if row is not None and not len(row):
+        row, q_err = None, f"strike {K} not quoted"
+    q = None if row is None else {
+        "call": {"bid": float(row.bid_c.iloc[0]), "ask": float(row.ask_c.iloc[0])},
+        "put": {"bid": float(row.bid_p.iloc[0]), "ask": float(row.ask_p.iloc[0])}}
+
+    st_v = iv / 100 * math.sqrt(h / VHPY)          # VIX1D, calibrated to real quotes
+    est = price_st(S, K, st_v, h)
+    sig = iv / 100 * math.sqrt(h / HPY)            # same scale as the history (fair price)
     hist = history()
     b, label = bucket(hist, vix_prev, S >= op)
     fc, fp, end = fair(b.z.values, S, K, sig)
 
+    st_q = None
+    if q:
+        sts = [implied_st((q[s]["bid"] + q[s]["ask"]) / 2, S, K, h, s == "call") for s in ("call", "put")]
+        sts = [s for s in sts if s]
+        st_q = sum(sts) / len(sts) if sts else None
+    lo, hi = CFG["quote_iv_sanity"]
+    stale = q is not None and (st_q is None or not lo <= st_q / st_v <= hi)
     sides = {}
     for side, f in (("call", fc), ("put", fp)):
-        if q:
-            pay, src = q[side]["ask"], "ask"
-            opt_iv = implied_vol(q[side]["mid"], S, K, h, side == "call")
-        else:
-            pay, src, opt_iv = est[side], "VIX1D estimate", None
+        pay, src = (q[side]["ask"], "ask") if q else (est[side], "VIX1D estimate")
         vd, mx = verdict(f, pay)
-        lo, hi = CFG["quote_iv_sanity"]
-        if q and vd == "UPSIDE" and (opt_iv is None or not lo <= opt_iv * 100 / iv <= hi):
-            vd = "CHECK QUOTE (implied vol far from VIX1D, quote may be stale)"
+        if vd == "UPSIDE" and stale:
+            vd = "CHECK QUOTE (quote far from VIX1D, may be stale)"
         payoff = np.maximum(end - K, 0) if side == "call" else np.maximum(K - end, 0)
         sides[side] = {
             "bid": q[side]["bid"] if q else None, "ask": q[side]["ask"] if q else None,
             "price_used": round(pay, 2), "price_source": src, "vix1d_estimate": round(est[side], 2),
-            "option_iv": None if opt_iv is None else round(opt_iv * 100, 1),
             "fair": round(f, 2), "max_pay": round(mx, 2), "verdict": vd,
             "edge_pct": round((f / pay - 1) * 100, 0),
             "prob_profit": round(float((payoff > pay).mean() * 100), 1),
             "breakeven": round(K + pay if side == "call" else K - pay, 2),
         }
-    giv = sides["call"]["option_iv"] or iv
-    g = bs(S, K, giv / 100, h)
+    st_use = st_q or st_v
+    g = price_st(S, K, st_use, h)
+    near = [] if m is None else [
+        {"strike": float(r.strike), "call_bid": float(r.bid_c), "call_ask": float(r.ask_c),
+         "put_bid": float(r.bid_p), "put_ask": float(r.ask_p)}
+        for r in m[(m.strike >= K - 3) & (m.strike <= K + 3)].itertuples()]
     return {
         "run_at": now.strftime("%Y-%m-%d %H:%M ET"), "status": "OK",
         "quotes": "Yahoo chain" if q else f"VIX1D estimate ({q_err})",
-        "xsp_now": round(S_now, 2), "xsp": round(S, 2), "price_time": t_px.strftime("%H:%M"), "xsp_open": round(op, 2),
+        "xsp_now": round(S_now, 2), "xsp_index": round(S_idx, 2), "xsp": round(S, 2),
+        "price_time": t_px.strftime("%H:%M"), "xsp_open": round(op, 2),
         "vix1d_now": round(iv_now, 2), "vix1d": round(iv, 2), "vix_prev": round(vix_prev, 2), "hours_left": round(h, 2),
-        "expected_move": round(M, 2), "video_atm": round(0.4 * M, 2), "video_straddle": round(0.8 * M, 2),
+        "option_iv_broker_style": None if st_q is None else round(st_q / math.sqrt(h / CAL_HPY) * 100, 1),
+        "expected_move": round(S * st_use, 2), "video_atm": round(0.4 * S * st_use, 2),
+        "video_straddle": round(0.8 * S * st_use, 2),
         "strike": K, "greeks": {k: round(val, 4) for k, val in g.items()},
         "bucket": label, "bucket_days": int(len(b)),
         "realized_vs_implied": round(float(np.abs(b.z).mean() / math.sqrt(2 / math.pi)), 2),
         "up_share": round(float((b.z > 0).mean() * 100), 1),
-        "call": sides["call"], "put": sides["put"],
+        "call": sides["call"], "put": sides["put"], "chain_near": near,
+    }
+
+
+def log_row(a: dict) -> dict:
+    """One record for the quote log (artifact database, collection 'quotes')."""
+    if a.get("status") != "OK" or a["call"]["ask"] is None:
+        return {}
+    return {
+        "id": a["run_at"][:16].replace(" ", "_").replace(":", ""), "run_at": a["run_at"],
+        "date": a["run_at"][:10], "price_time": a["price_time"], "hours_left": a["hours_left"],
+        "xsp_forward": a["xsp"], "xsp_index": a["xsp_index"], "vix1d": a["vix1d"], "vix_prev": a["vix_prev"],
+        "strike": a["strike"], "option_iv": a["option_iv_broker_style"],
+        "call_bid": a["call"]["bid"], "call_ask": a["call"]["ask"], "call_fair": a["call"]["fair"],
+        "put_bid": a["put"]["bid"], "put_ask": a["put"]["ask"], "put_fair": a["put"]["fair"],
+        "vix1d_est_call": a["call"]["vix1d_estimate"], "vix1d_est_put": a["put"]["vix1d_estimate"],
+        "call_verdict": a["call"]["verdict"], "put_verdict": a["put"]["verdict"],
+        "chain_near": a["chain_near"], "xsp_close": None,
     }
 
 
@@ -240,7 +296,7 @@ def message(a: dict) -> str:
 
     def line(name, o):
         if o["ask"] is not None:
-            q = f"bid ${o['bid']:.2f} / ask ${o['ask']:.2f} (${o['ask']*100:.0f})" + (f", IV {o['option_iv']:.0f}%" if o["option_iv"] else "")
+            q = f"bid ${o['bid']:.2f} / ask ${o['ask']:.2f} (${o['ask']*100:.0f})"
         else:
             q = f"estimated ${o['price_used']:.2f} (${o['price_used']*100:.0f})"
         return (f"- {a['strike']} {name}: {q}, fair ${o['fair']:.2f} ({o['edge_pct']:+.0f}% vs price). {o['verdict']}. "
@@ -248,9 +304,9 @@ def message(a: dict) -> str:
 
     return "\n".join([
         head,
-        f"Quotes: {a['quotes']}, about {CFG['quote_delay_min']} minutes delayed, so prices are as of {a['price_time']}: XSP {a['xsp']:.2f}, VIX1D {a['vix1d']:.2f} (now {a['xsp_now']:.2f} and {a['vix1d_now']:.2f}). Open {a['xsp_open']:.2f}, VIX yesterday {a['vix_prev']:.2f}, {a['hours_left']:.1f} hours to the close.",
+        f"Quotes: {a['quotes']}; Yahoo runs about 15 minutes behind, so prices are as of {a['price_time']}: XSP {a['xsp']:.2f} {'from the option prices (index print ' + format(a['xsp_index'], '.2f') + '), option IV ' + str(a['option_iv_broker_style']) + '%' if a['option_iv_broker_style'] is not None else '(index print)'}, VIX1D {a['vix1d']:.2f} (now {a['xsp_now']:.2f} and {a['vix1d_now']:.2f}). Open {a['xsp_open']:.2f}, VIX yesterday {a['vix_prev']:.2f}, {a['hours_left']:.1f} hours to the close.",
         f"Expected move to the close: {a['expected_move']:.2f} points (1 std dev). Video formula: ATM call or put about ${a['video_atm']:.2f}, straddle about ${a['video_straddle']:.2f}.",
-        f"Greeks at {a['strike']}: delta call {gk['call_delta']:.2f} / put {gk['put_delta']:.2f}, gamma {gk['gamma']:.3f}, vega ${gk['vega_per_pt']*100:.0f} per vol point, time decay about ${-gk['theta_per_hour']*100:.0f} per hour per contract.",
+        f"Greeks at {a['strike']}: delta call {gk['call_delta']:.2f} / put {gk['put_delta']:.2f}, gamma {gk['gamma']:.3f}, vega ${gk['vega_per_pt']*100:.0f} per IV point, time decay about ${-gk['theta_per_hour']*100:.0f} per hour per contract.",
         line("call", c),
         line("put", p),
         f"Fair is from {a['bucket_days']} past entries ({a['bucket']}): real moves were {a['realized_vs_implied']:.0%} of what VIX1D implied, index higher at the close {a['up_share']:.0f}% of the time.",
@@ -258,8 +314,11 @@ def message(a: dict) -> str:
     ])
 
 
-def backtest():
-    """Walk-forward: each day's fair price uses only earlier days. Report flagged trades."""
+def backtest(scale_hours=None):
+    """Walk-forward: each day's fair price uses only earlier days. Report flagged trades.
+    Past market prices are not available, so they are estimated from VIX1D with
+    scale_hours (default: the calibrated vix1d_hours_per_year)."""
+    scale_hours = scale_hours or VHPY
     hist = history().sort_values("day").reset_index(drop=True)
     res = []
     for i, r in hist.iterrows():
@@ -268,29 +327,39 @@ def backtest():
             continue
         b, _ = bucket(past, r.vix_prev, r.morning_up)
         S, K, sig = 100.0, 100.0, r.sig
-        mk = bs(S, K, sig / math.sqrt((15.5 - r.hour) / HPY), 15.5 - r.hour)
+        h = 15.5 - r.hour
+        mk = price_st(S, K, sig * math.sqrt(HPY / scale_hours), h)
         fc, fp, _ = fair(b.z.values, S, K, sig)
         end = S * (1 + sig * r.z)
         for side, f, m, pay in (("call", fc, mk["call"], max(end - K, 0)), ("put", fp, mk["put"], max(K - end, 0))):
             v, _ = verdict(f / S * 713, m / S * 713)
             res.append({"day": r.day, "hour": r.hour, "side": side, "flag": v == "UPSIDE", "ret": pay / m - 1})
-    df = pd.DataFrame(res)
-    print(f"Walk-forward entries: {len(df)} ({df.day.min()} to {df.day.max()})")
+    df = pd.DataFrame(res).sort_values("day")
+    print(f"Market priced with VIX1D x sqrt(hours / {scale_hours}). Walk-forward entries: {len(df)} ({df.day.min()} to {df.day.max()})")
     for side in ("call", "put"):
         g = df[df.side == side]
         f = g[g.flag]
-        print(f"{side}: all avg {g.ret.mean()*100:+.0f}% won {(g.ret>0).mean()*100:.0f}% | flagged UPSIDE {len(f)} "
-              + (f"avg {f.ret.mean()*100:+.0f}% won {(f.ret>0).mean()*100:.0f}%" if len(f) else ""))
+        h2 = len(f) // 2
+        print(f"  {side}: all avg {g.ret.mean()*100:+.0f}% won {(g.ret>0).mean()*100:.0f}% | flagged UPSIDE {len(f)} "
+              + (f"avg {f.ret.mean()*100:+.0f}% won {(f.ret>0).mean()*100:.0f}% (halves {f.ret[:h2].mean()*100:+.0f}%/{f.ret[h2:].mean()*100:+.0f}%)" if len(f) else ""))
 
 
 def main():
+    if "--close" in sys.argv:  # XSP official close for a date, for the quote log
+        day = sys.argv[sys.argv.index("--close") + 1]
+        d = _dl("^XSP", start=day, end=str((pd.Timestamp(day) + pd.Timedelta(days=1)).date()))
+        print(json.dumps({"date": day, "xsp_close": round(float(d.Close.iloc[0]), 2) if len(d) else None}))
+        return
     if "--backtest" in sys.argv:
-        return backtest()
+        for hrs in (HPY, VHPY, CAL_HPY):
+            backtest(hrs)
+        return
     a = live()
     txt = message(a)
     out = BASE / "output"
     out.mkdir(exist_ok=True)
     (out / "atm_alert.txt").write_text(txt + "\n")
+    (out / "quote_log_row.json").write_text(json.dumps(log_row(a), default=str))
     (out / "atm_alert.json").write_text(json.dumps({"atm_now": [a], "generated": datetime.now(timezone.utc).isoformat()}, indent=1, default=str))
     print(txt)
 
