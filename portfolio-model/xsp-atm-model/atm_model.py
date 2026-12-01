@@ -222,6 +222,7 @@ def live() -> dict:
     hist = history()
     b, label = bucket(hist, vix_prev, S >= op)
     fc, fp, end = fair(b.z.values, S, K, sig)
+    fc1, fp1, _ = fair(b.z.values, S + 1, K, sig)  # fair after a 1-point XSP rise
 
     st_q = None
     if q:
@@ -241,6 +242,7 @@ def live() -> dict:
             "bid": q[side]["bid"] if q else None, "ask": q[side]["ask"] if q else None,
             "price_used": round(pay, 2), "price_source": src, "vix1d_estimate": round(est[side], 2),
             "fair": round(f, 2), "max_pay": round(mx, 2), "verdict": vd,
+            "fair_per_point": round((fc1 - fc) if side == "call" else (fp1 - fp), 2),
             "edge_pct": round((f / pay - 1) * 100, 0),
             "prob_profit": round(float((payoff > pay).mean() * 100), 1),
             "breakeven": round(K + pay if side == "call" else K - pay, 2),
@@ -300,7 +302,8 @@ def message(a: dict) -> str:
         else:
             q = f"estimated ${o['price_used']:.2f} (${o['price_used']*100:.0f})"
         return (f"- {a['strike']} {name}: {q}, fair ${o['fair']:.2f} ({o['edge_pct']:+.0f}% vs price). {o['verdict']}. "
-                f"Pay at most ${o['max_pay']:.2f}. Profit on {o['prob_profit']:.0f}% of similar days, break-even {o['breakeven']:.2f}.")
+                f"Pay at most ${o['max_pay']:.2f}. Profit on {o['prob_profit']:.0f}% of similar days, break-even {o['breakeven']:.2f}. "
+                f"If XSP is now above {a['xsp']:.2f}, fair moves {o['fair_per_point']:+.2f} per point higher (and the reverse below).")
 
     return "\n".join([
         head,
@@ -310,7 +313,7 @@ def message(a: dict) -> str:
         line("call", c),
         line("put", p),
         f"Fair is from {a['bucket_days']} past entries ({a['bucket']}): real moves were {a['realized_vs_implied']:.0%} of what VIX1D implied, index higher at the close {a['up_share']:.0f}% of the time.",
-        "Check your broker's live ask before acting: buy only at or below 'pay at most'. Statistical pattern, not investment advice.",
+        f"These prices are as of {a['price_time']}, about 15 minutes old. Before buying, adjust 'pay at most' by the per-point move for where XSP is now, then compare with your broker's live ask. Statistical pattern, not investment advice.",
     ])
 
 

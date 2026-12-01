@@ -1,8 +1,8 @@
-XSP ATM 2026-11-30 11:29 ET: UPSIDE in CALL
-Quotes: VIX1D estimate (Yahoo option chain unavailable (rate limit or outage)); Yahoo runs about 15 minutes behind, so prices are as of 11:14: XSP 734.14 from the option prices (index print 734.14), option IV n/a%, VIX1D 14.49 (now 734.14 and 14.49). Open 732.83, VIX yesterday 23.81, 4.8 hours to the close.
-Expected move to the close: 3.95 points (1 std dev). Video formula: ATM call or put about $1.58, straddle about $3.16.
-Greeks at 734: delta call 0.52 / put -0.48, gamma 0.101, vega $7 per IV point, time decay about $17 per hour per contract.
-- 734 call: estimated $1.65 ($165), fair $2.06 (+25% vs price). UPSIDE. Pay at most $2.05. Profit on 46% of similar days, break-even 735.65.
-- 734 put: estimated $1.51 ($151), fair $1.43 (-5% vs price). NO UPSIDE. Pay at most $1.43. Profit on 28% of similar days, break-even 732.49.
+XSP ATM 2026-12-01 12:36 ET: UPSIDE in CALL
+Quotes: Yahoo chain; Yahoo runs about 15 minutes behind, so prices are as of 12:21: XSP 738.99 from the option prices (index print 739.00), option IV 18.3%, VIX1D 12.44 (now 739.00 and 12.44). Open 736.85, VIX yesterday 21.96, 3.6 hours to the close.
+Expected move to the close: 2.76 points (1 std dev). Video formula: ATM call or put about $1.11, straddle about $2.21.
+Greeks at 739: delta call 0.50 / put -0.50, gamma 0.144, vega $6 per IV point, time decay about $15 per hour per contract.
+- 739 call: bid $1.10 / ask $1.12 ($112), fair $1.48 (+32% vs price). UPSIDE. Pay at most $1.48. Profit on 46% of similar days, break-even 740.12. If XSP is now above 738.99, fair moves +0.62 per point higher (and the reverse below).
+- 739 put: bid $1.09 / ask $1.10 ($110), fair $1.13 (+3% vs price). NO UPSIDE. Pay at most $1.13. Profit on 31% of similar days, break-even 737.90. If XSP is now above 738.99, fair moves -0.38 per point higher (and the reverse below).
 Fair is from 170 past entries (VIX 20+, market up since open): real moves were 76% of what VIX1D implied, index higher at the close 59% of the time.
-Check your broker's live ask before acting: buy only at or below 'pay at most'. Statistical pattern, not investment advice.
+These prices are as of 12:21, about 15 minutes old. Before buying, adjust 'pay at most' by the per-point move for where XSP is now, then compare with your broker's live ask. Statistical pattern, not investment advice.

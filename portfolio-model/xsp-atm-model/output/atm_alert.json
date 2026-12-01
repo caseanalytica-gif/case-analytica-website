@@ -1,64 +1,116 @@
 {
  "atm_now": [
   {
-   "run_at": "2026-11-30 11:29 ET",
+   "run_at": "2026-12-01 12:36 ET",
    "status": "OK",
-   "quotes": "VIX1D estimate (Yahoo option chain unavailable (rate limit or outage))",
-   "xsp_now": 734.14,
-   "xsp_index": 734.14,
-   "xsp": 734.14,
-   "price_time": "11:14",
-   "xsp_open": 732.83,
-   "vix1d_now": 14.49,
-   "vix1d": 14.49,
-   "vix_prev": 23.81,
-   "hours_left": 4.77,
-   "option_iv_broker_style": null,
-   "expected_move": 3.95,
-   "video_atm": 1.58,
-   "video_straddle": 3.16,
-   "strike": 734,
+   "quotes": "Yahoo chain",
+   "xsp_now": 739.0,
+   "xsp_index": 739.0,
+   "xsp": 738.99,
+   "price_time": "12:21",
+   "xsp_open": 736.85,
+   "vix1d_now": 12.44,
+   "vix1d": 12.44,
+   "vix_prev": 21.96,
+   "hours_left": 3.65,
+   "option_iv_broker_style": 18.3,
+   "expected_move": 2.76,
+   "video_atm": 1.11,
+   "video_straddle": 2.21,
+   "strike": 739,
    "greeks": {
-    "call": 1.6469,
-    "put": 1.5069,
-    "call_delta": 0.5152,
-    "put_delta": -0.4848,
-    "gamma": 0.1009,
-    "vega_per_pt": 0.0683,
-    "theta_per_hour": -0.1652
+    "call": 1.095,
+    "put": 1.11,
+    "call_delta": 0.4986,
+    "put_delta": -0.5014,
+    "gamma": 0.1444,
+    "vega_per_pt": 0.0602,
+    "theta_per_hour": -0.151
    },
    "bucket": "VIX 20+, market up since open",
    "bucket_days": 170,
    "realized_vs_implied": 0.76,
    "up_share": 58.8,
    "call": {
-    "bid": null,
-    "ask": null,
-    "price_used": 1.65,
-    "price_source": "VIX1D estimate",
-    "vix1d_estimate": 1.65,
-    "fair": 2.06,
-    "max_pay": 2.05,
+    "bid": 1.1,
+    "ask": 1.12,
+    "price_used": 1.12,
+    "price_source": "ask",
+    "vix1d_estimate": 1.18,
+    "fair": 1.48,
+    "max_pay": 1.48,
     "verdict": "UPSIDE",
-    "edge_pct": 25.0,
+    "fair_per_point": 0.62,
+    "edge_pct": 32.0,
     "prob_profit": 45.9,
-    "breakeven": 735.65
+    "breakeven": 740.12
    },
    "put": {
-    "bid": null,
-    "ask": null,
-    "price_used": 1.51,
-    "price_source": "VIX1D estimate",
-    "vix1d_estimate": 1.51,
-    "fair": 1.43,
-    "max_pay": 1.43,
+    "bid": 1.09,
+    "ask": 1.1,
+    "price_used": 1.1,
+    "price_source": "ask",
+    "vix1d_estimate": 1.2,
+    "fair": 1.13,
+    "max_pay": 1.13,
     "verdict": "NO UPSIDE",
-    "edge_pct": -5.0,
-    "prob_profit": 28.2,
-    "breakeven": 732.49
+    "fair_per_point": -0.38,
+    "edge_pct": 3.0,
+    "prob_profit": 30.6,
+    "breakeven": 737.9
    },
-   "chain_near": []
+   "chain_near": [
+    {
+     "strike": 736.0,
+     "call_bid": 3.25,
+     "call_ask": 3.34,
+     "put_bid": 0.28,
+     "put_ask": 0.29
+    },
+    {
+     "strike": 737.0,
+     "call_bid": 2.44,
+     "call_ask": 2.52,
+     "put_bid": 0.45,
+     "put_ask": 0.47
+    },
+    {
+     "strike": 738.0,
+     "call_bid": 1.7,
+     "call_ask": 1.72,
+     "put_bid": 0.74,
+     "put_ask": 0.76
+    },
+    {
+     "strike": 739.0,
+     "call_bid": 1.1,
+     "call_ask": 1.12,
+     "put_bid": 1.09,
+     "put_ask": 1.1
+    },
+    {
+     "strike": 740.0,
+     "call_bid": 0.63,
+     "call_ask": 0.65,
+     "put_bid": 1.66,
+     "put_ask": 1.69
+    },
+    {
+     "strike": 741.0,
+     "call_bid": 0.37,
+     "call_ask": 0.39,
+     "put_bid": 2.36,
+     "put_ask": 2.43
+    },
+    {
+     "strike": 742.0,
+     "call_bid": 0.2,
+     "call_ask": 0.21,
+     "put_bid": 3.01,
+     "put_ask": 3.12
+    }
+   ]
   }
  ],
- "generated": "2026-11-30T16:30:29.696390+00:00"
+ "generated": "2026-12-01T17:36:08.753521+00:00"
 }
