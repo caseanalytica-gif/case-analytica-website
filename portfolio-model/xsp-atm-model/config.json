@@ -26,5 +26,9 @@
     60,
     60
   ],
-  "chain_note": "Yahoo rate-limits the option chain at times; the run retries for up to 3 minutes before falling back to the VIX1D estimate. Cboe's delayed-quote feed blocks automated clients (Cloudflare), so it is not used."
+  "chain_note": "Yahoo rate-limits the option chain at times; the run retries for up to 3 minutes before falling back to the VIX1D estimate. Cboe's delayed-quote feed blocks automated clients (Cloudflare), so it is not used.",
+  "max_entry": 1.0,
+  "min_entry": 0.1,
+  "target_gain_pct": 100,
+  "under1_note": "User rule 2026-12-01: only options with an ask of $1.00 or less; exit when the option doubles (+100%), else at the close. min_entry 0.10 skips options too far out to price."
 }

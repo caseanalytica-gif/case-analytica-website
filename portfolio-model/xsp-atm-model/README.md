@@ -43,6 +43,21 @@ of hourly S&P 500 and VIX1D data (10:30 and 11:30 entries), in the same bucket
 The verdict is UPSIDE only if fair is at least 10% above the ask plus $0.65
 fees.
 
+## Under-$1 rule with a 100% target (user rule, 2026-12-01)
+
+Every run scans strikes within 8 points of the money for calls and puts whose
+ask is between $0.10 and $1.00 (config: min_entry, max_entry). For each one
+it replays the past days in today's bucket hour by hour: the index path to
+the close, scaled to today's implied move and time left, with the option
+valued along the way at today's market volatility. If the option reaches
+2x the ask (target_gain_pct 100) it is sold there; otherwise it is held to
+the close. The result is the chance of doubling and the average exit value.
+UPSIDE when the average exit, after $1.30 round-trip fees, beats the ask by
+10% or more. The alert's first line leads with this rule, then the ATM read.
+Hourly bars are a rough path (a double inside an hour can be missed or
+counted at the bar's end), and the quote log will show how often the 2x
+target is really hit.
+
 ## Test results
 
 - Real moves to the close averaged about 80% of the VIX1D-implied move (on the

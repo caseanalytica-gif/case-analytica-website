@@ -94,8 +94,14 @@ def history() -> pd.DataFrame:
             S = float(g.Open[t])
             h = 15.5 - hh
             sig = float(gv.Open[t]) / 100 * math.sqrt(h / HPY)
+            after = g[g.index >= t]
+            # path to the close, bar by bar: high and low in units of the implied move,
+            # and hours left when each bar ends (for a take-profit exit)
+            path = [((float(r.High) / S - 1) / sig, (float(r.Low) / S - 1) / sig,
+                     max(15.5 - (ts.hour + ts.minute / 60) - 0.5, 0.0))
+                    for ts, r in after.iterrows()]
             rows.append({"day": day, "hour": hh, "z": (cl / S - 1) / sig, "sig": sig,
-                         "vix_prev": float(prev.iloc[-1]), "morning_up": S >= op})
+                         "vix_prev": float(prev.iloc[-1]), "morning_up": S >= op, "path": path})
     return pd.DataFrame(rows)
 
 
@@ -112,6 +118,58 @@ def fair(z, S, K, sig):
     end = S * (1 + sig * z)
     cp, pp = np.maximum(end - K, 0), np.maximum(K - end, 0)
     return float(cp.mean()), float(pp.mean()), end
+
+
+def double_test(b, S, K, sig, st_mkt, h, ask, call=True):
+    """Buy at `ask`, sell when the option is worth 2x ask, else hold to the close.
+    Replays each past day in the bucket: the index path to the close in units of the
+    implied move, scaled to today; option value along the way from today's market
+    volatility for the time left. Returns (chance of doubling, average exit value)."""
+    target = ask * (1 + CFG["target_gain_pct"] / 100)
+    hits, exits = 0, []
+    for z, path, hh in zip(b.z.values, b.path.values, b.hour.values):
+        h_hist = 15.5 - hh  # hours left at that day's entry; past paths are squeezed to today's time left
+        hit = False
+        for zhi, zlo, hrem in path:
+            hrem = hrem / h_hist * h
+            x = S * (1 + sig * (zhi if call else zlo))   # best price for us in this bar
+            if hrem > 0.05:
+                val = price_st(x, K, st_mkt * math.sqrt(hrem / h), hrem)["call" if call else "put"]
+            else:
+                val = max(x - K, 0) if call else max(K - x, 0)
+            if val >= target:
+                hit = True
+                break
+        end = S * (1 + sig * z)
+        hits += hit
+        exits.append(target if hit else (max(end - K, 0) if call else max(K - end, 0)))
+    return hits / len(exits), float(np.mean(exits))
+
+
+def scan_under(b, S, K0, sig, st_mkt, h, m, est_fn):
+    """Strikes near the money whose ask is at or below max_entry, tested with the
+    100% take-profit exit. m: real chain (or None, then est_fn(K, call) prices)."""
+    out = {"call": [], "put": []}
+    fee2 = 2 * CFG["fees_per_contract"] / 100
+    for K in range(K0 - 8, K0 + 9):
+        for side in ("call", "put"):
+            if m is not None:
+                r = m[m.strike == K]
+                if not len(r):
+                    continue
+                ask = float(r["ask_c" if side == "call" else "ask_p"].iloc[0])
+                bid = float(r["bid_c" if side == "call" else "bid_p"].iloc[0])
+            else:
+                ask, bid = est_fn(K, side == "call"), None
+            if not (CFG["min_entry"] <= ask <= CFG["max_entry"]):
+                continue
+            p2, ex = double_test(b, S, K, sig, st_mkt, h, ask, side == "call")
+            edge = (ex - fee2) / ask - 1
+            out[side].append({"strike": K, "bid": bid, "ask": round(ask, 2), "target": round(ask * (1 + CFG["target_gain_pct"] / 100), 2),
+                              "p_double": round(p2 * 100, 1), "exit_value": round(ex, 2), "edge_pct": round(edge * 100, 0),
+                              "verdict": "UPSIDE" if edge >= CFG["min_edge_pct"] / 100 else "NO UPSIDE"})
+    best = {s: (max(v, key=lambda o: o["edge_pct"]) if v else None) for s, v in out.items()}
+    return best, out
 
 
 def verdict(fair_px, mkt_px):
@@ -250,6 +308,8 @@ def live() -> dict:
         }
     st_use = st_q or st_v
     g = price_st(S, K, st_use, h)
+    est_fn = lambda k, c: price_st(S, k, st_v, h)["call" if c else "put"]
+    best, scan = scan_under(b, S, K, sig, st_use, h, m if q else None, est_fn)
     near = [] if m is None else [
         {"strike": float(r.strike), "call_bid": float(r.bid_c), "call_ask": float(r.ask_c),
          "put_bid": float(r.bid_p), "put_ask": float(r.ask_p)}
@@ -268,6 +328,7 @@ def live() -> dict:
         "realized_vs_implied": round(float(np.abs(b.z).mean() / math.sqrt(2 / math.pi)), 2),
         "up_share": round(float((b.z > 0).mean() * 100), 1),
         "call": sides["call"], "put": sides["put"], "chain_near": near,
+        "under1_best": best, "under1_all": scan,
     }
 
 
@@ -285,6 +346,7 @@ def log_row(a: dict) -> dict:
         "vix1d_est_call": a["call"]["vix1d_estimate"], "vix1d_est_put": a["put"]["vix1d_estimate"],
         "call_verdict": a["call"]["verdict"], "put_verdict": a["put"]["verdict"],
         "chain_near": a["chain_near"], "xsp_close": None,
+        "under1_call": a["under1_best"].get("call"), "under1_put": a["under1_best"].get("put"),
     }
 
 
@@ -294,8 +356,19 @@ def message(a: dict) -> str:
     c, p, gk = a["call"], a["put"], a["greeks"]
     any_up = [n for n, o in (("CALL", c), ("PUT", p)) if o["verdict"] == "UPSIDE"]
     chk = [n for n, o in (("CALL", c), ("PUT", p)) if o["verdict"].startswith("CHECK")]
-    head = f"XSP ATM {a['run_at']}: " + (f"UPSIDE in {' and '.join(any_up)}" if any_up else
-                                         f"CHECK QUOTE on {' and '.join(chk)}" if chk else "NO UPSIDE in either")
+    ub = a["under1_best"]
+    u_up = [f"{n.upper()} {o['strike']} at ${o['ask']:.2f}" for n, o in ub.items() if o and o["verdict"] == "UPSIDE"]
+    head = (f"XSP {a['run_at']}: " + (f"UPSIDE under $1, 2x target: {' and '.join(u_up)}" if u_up else "NO UPSIDE under $1")
+            + " | ATM: " + (f"UPSIDE in {' and '.join(any_up)}" if any_up else
+                            f"CHECK QUOTE on {' and '.join(chk)}" if chk else "no upside"))
+
+    def uline(name, o):
+        if not o:
+            return f"- {name}: no strike with an ask between ${CFG['min_entry']:.2f} and ${CFG['max_entry']:.2f}."
+        q = (f"bid ${o['bid']:.2f} / ask ${o['ask']:.2f}" if o["bid"] is not None else f"estimated ${o['ask']:.2f}")
+        return (f"- Best {name}: {o['strike']} {name}, {q}. Sell at ${o['target']:.2f} (+{CFG['target_gain_pct']:.0f}%). "
+                f"Reached it before the close on {o['p_double']:.0f}% of similar days; average exit ${o['exit_value']:.2f} "
+                f"({o['edge_pct']:+.0f}% after fees). {o['verdict']}.")
 
     def line(name, o):
         if o["ask"] is not None:
@@ -308,6 +381,10 @@ def message(a: dict) -> str:
 
     return "\n".join([
         head,
+        f"Under ${CFG['max_entry']:.2f}, exit at +{CFG['target_gain_pct']:.0f}% or the close:",
+        uline("call", ub.get("call")),
+        uline("put", ub.get("put")),
+        "At the money:",
         f"Quotes: {a['quotes']}; Yahoo runs about 15 minutes behind, so prices are as of {a['price_time']}: XSP {a['xsp']:.2f} {'from the option prices (index print ' + format(a['xsp_index'], '.2f') + '), option IV ' + str(a['option_iv_broker_style']) + '%' if a['option_iv_broker_style'] is not None else '(index print)'}, VIX1D {a['vix1d']:.2f} (now {a['xsp_now']:.2f} and {a['vix1d_now']:.2f}). Open {a['xsp_open']:.2f}, VIX yesterday {a['vix_prev']:.2f}, {a['hours_left']:.1f} hours to the close.",
         f"Expected move to the close: {a['expected_move']:.2f} points (1 std dev). Video formula: ATM call or put about ${a['video_atm']:.2f}, straddle about ${a['video_straddle']:.2f}.",
         f"Greeks at {a['strike']}: delta call {gk['call_delta']:.2f} / put {gk['put_delta']:.2f}, gamma {gk['gamma']:.3f}, vega ${gk['vega_per_pt']*100:.0f} per IV point, time decay about ${-gk['theta_per_hour']*100:.0f} per hour per contract.",
