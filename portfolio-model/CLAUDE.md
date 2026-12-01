@@ -151,6 +151,14 @@ Monday-open entries: do not reintroduce them.
 - 4-hour candles (ES futures, Jul 2024 to Nov 2026, 589 days): the 6-10 AM
   candle predicted the 10 AM-2 PM candle's direction 53% of the time
   (p 0.10), no better than drift. Not a signal.
+- 4-hour direction research (ES futures, Jul 2024 to Nov 2026, 579 days,
+  102 variants, about chance-level hits): trend, breakouts, streaks, RSI,
+  candle shapes and the 6 AM candle do not predict the 10 AM-2 PM candle or
+  the close. Strong overnight rises (0.5%+) raise the up rate to 63-67% but
+  the average move stays near zero. VIX 20+ is the only consistent lean:
+  up from 10 AM about 60% of days in both halves, avg +0.1% (already used
+  by the XSP ATM model's history buckets). Not a signal; do not re-test
+  without longer data.
 - Tested 2026-11-07 and not adopted (do not re-test without a new reason):
   - Rotation: hold SPY (or GLD), switch to SCO on a +5 alert, back after the
     take-profit. 3 years: +109% vs +75% SPY alone; +156% vs +104% GLD alone.
