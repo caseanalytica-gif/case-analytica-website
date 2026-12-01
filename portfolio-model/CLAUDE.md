@@ -64,8 +64,14 @@ the week on the correct, official closing numbers:
    Prices the same-day ATM XSP call and put from real Yahoo quotes (index
    level taken from the options by put-call parity), with greeks, against
    a fair price from two years of moves to the close. UPSIDE only if fair
-   is 10%+ above the ask plus $0.65. Writes each snapshot to the quote log
-   and fills in earlier closes. Does not touch the dashboard.
+   is 10%+ above the ask plus $0.65. Leads with the user's rule (2026-12-01):
+   only calls or puts with an ask of $1.00 or less (and $0.10 or more),
+   sold at +100% or held to the close; replays about 170 similar past days
+   hour by hour and flags UPSIDE when the average exit beats the ask by 10%
+   after $1.30 round-trip fees. Prices are about 15 minutes old, so each
+   line says how fair moves per XSP point. Retries the Yahoo chain for 3
+   minutes (Cboe blocks automated clients). Writes each snapshot to the
+   quote log and fills in earlier closes. Does not touch the dashboard.
 
 The two Friday runs use `main.py --refresh`, upload the new `vix_model_data.json` to the
 dashboard, repoint every dataset at it in one batch, and delete the old file.
@@ -126,6 +132,11 @@ Monday-open entries: do not reintroduce them.
 - Live record starts 2026-11-06 (first live alert: Difference +6.59; SCO bought
   at $18.77, take profit $19.71; XLU at $43.13; exit at the Nov 13 close).
   Earlier weeks are a backtest of rules chosen on the same data.
+- First live XSP trade 2026-12-01: bought the 738 call at $1.78 at 10:03
+  after the 10:03 alert (UPSIDE, fair $2.07 priced as of 9:48), sold at
+  $2.15 about 10:48 (+20.8%, $37 a contract). At the live 737.6 level fair
+  was about $1.57: the alert's prices were stale. The user trades with a
+  take-profit, so judge trades on that exit, not the close.
 - About 80% of -5 weeks come within 4 weeks of a +3 spike.
 - Daily rules (since 2010): QQQ next day after a +3 VIX day won 64% of 117
   (normal 54%), avg +0.58%, walk-forward 64%, worst day -6.3%. GLD over 5 days

@@ -31,6 +31,20 @@ description: Use when the user pastes or screenshots live XSP option quotes (a s
    "SELL at $X or better" or "SKIP: credit $X is below the $Y minimum".
    Spreads need spread approval in a cash account.
 
+## Under-$1 options with a +100% exit (the user's rule)
+6b. For any call or put with an ask of $0.10 to $1.00, use atm_model.py
+   scan_under / double_test (bucket rows include each day's hourly path):
+   chance of doubling before the close, average exit, edge after $1.30
+   fees. UPSIDE at 10%+ edge. Give the sell price (2x the ask).
+
+## Reviewing a trade the user made
+6c. Read entry, exit and times from the chart. Find what that day's
+   scheduled alert said (list_events on the run's session, or the email
+   the user sends). Price fair at the live XSP level at entry, not the
+   alert's 15-minute-old level (adjust by the per-point move). Judge on
+   the user's exit (target and stop), say what the alert got right and
+   what was stale, and add the snapshot to the quote log.
+
 ## Always
 7. Lead with the verdict and the numbers. One snapshot is not an edge: say
    so. No em dashes, no exclamation points. Statistical pattern, not advice.
