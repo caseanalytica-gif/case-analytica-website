@@ -25,8 +25,9 @@ index level is read from the options themselves (strike + call mid - put mid,
 median of the 5 nearest strikes), because the index print lags the quotes.
 The verdict is judged on the ask at the nearest strike. Yahoo's index data and
 option quotes both run about 15 minutes behind, so they line up. If the chain
-is unavailable (Yahoo rate-limits it), the price falls back to a VIX1D estimate
-and the alert says so. If the quote is under 0.6x or over 1.8x the VIX1D
+is unavailable (Yahoo rate-limits it), the run retries for up to 3 minutes,
+then falls back to a VIX1D estimate and says so. Cboe's free delayed feed
+blocks automated clients, so it is not a backup. If the quote is under 0.6x or over 1.8x the VIX1D
 estimate, an UPSIDE becomes CHECK QUOTE.
 
 VIX1D calibration (2026-11-30): VIX1D x sqrt(hours left / 1638) overstated the

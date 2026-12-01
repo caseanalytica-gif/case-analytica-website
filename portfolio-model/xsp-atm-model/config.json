@@ -19,5 +19,12 @@
   ],
   "vix1d_hours_per_year": 3456,
   "vix1d_calibration_note": "VIX1D x sqrt(hours left / 3456) matched the real ATM 0DTE straddle on 2026-11-30 (one snapshot: $3.25 at 11:20 ET, VIX1D 15.06). Provisional: refit from the quote log.",
-  "quote_delay_note": "Yahoo's 1-minute index data and option quotes both run about 15 minutes behind, so they line up without a shift."
+  "quote_delay_note": "Yahoo's 1-minute index data and option quotes both run about 15 minutes behind, so they line up without a shift.",
+  "chain_retry_waits_sec": [
+    20,
+    40,
+    60,
+    60
+  ],
+  "chain_note": "Yahoo rate-limits the option chain at times; the run retries for up to 3 minutes before falling back to the VIX1D estimate. Cboe's delayed-quote feed blocks automated clients (Cloudflare), so it is not used."
 }

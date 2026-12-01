@@ -155,12 +155,13 @@ def chain_today(day):
     import time
     try:
         exp, opts = str(day), ()
-        for attempt in range(3):  # Yahoo returns an empty list when it rate-limits
+        waits = CFG.get("chain_retry_waits_sec", [20, 40, 60, 60])
+        for attempt in range(len(waits) + 1):  # Yahoo returns an empty list when it rate-limits
             t = yf.Ticker("^XSP")
             opts = t.options
-            if opts:
+            if opts or attempt == len(waits):
                 break
-            time.sleep(20)
+            time.sleep(waits[attempt])
         if not opts:
             return None, "Yahoo option chain unavailable (rate limit or outage)"
         if exp not in opts:
