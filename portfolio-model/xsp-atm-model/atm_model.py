@@ -425,7 +425,53 @@ def backtest(scale_hours=None):
               + (f"avg {f.ret.mean()*100:+.0f}% won {(f.ret>0).mean()*100:.0f}% (halves {f.ret[:h2].mean()*100:+.0f}%/{f.ret[h2:].mean()*100:+.0f}%)" if len(f) else ""))
 
 
+def score_chain(csv_path, hhmm):
+    """Score a chain typed from the user's screenshot: CSV with strike,bid_c,ask_c,bid_p,ask_p.
+    Uses live VIX1D and XSP open from Yahoo, today's bucket, and the user's rule
+    (ask $0.10-$1.00, sell at +100%). Prints every candidate ranked by edge and by
+    chance of doubling, plus the ATM read."""
+    now = datetime.now(ET)
+    ch = pd.read_csv(csv_path)
+    t = pd.Timestamp(f"{now.date()} {hhmm}", tz=ET)
+    close_hr = CFG.get("early_close_hour", {}).get(str(now.date()), 16)
+    h = (pd.Timestamp(now.date()).tz_localize(ET) + pd.Timedelta(hours=close_hr) - t).total_seconds() / 3600
+    x = _dl("^XSP", period="1d", interval="1m"); x = x[x.index.date == now.date()]
+    v = _dl("^VIX1D", period="1d", interval="1m"); v = v[v.index.date == now.date()]
+    d = _dl("^VIX", period="10d"); d.index = pd.to_datetime(d.index).date
+    vix_prev = float(d.Close[d.index < now.date()].iloc[-1])
+    S = forward_from_chain(ch, float(x.Close.iloc[-1]) if len(x) else float(ch.strike.median()))
+    op = float(x.Open.iloc[0]) if len(x) else S
+    if len(v):
+        iv = float(v.Close.iloc[-1])
+    else:  # before the open: yesterday's VIX1D close, never the 30-day VIX
+        v1 = _dl("^VIX1D", period="10d"); v1.index = pd.to_datetime(v1.index).date
+        iv = float(v1.Close[v1.index < now.date()].iloc[-1])
+        print("No live VIX1D yet: using yesterday's close.")
+    K0 = round(S)
+    near = ch[(ch.strike >= K0 - 1) & (ch.strike <= K0 + 1)]
+    sts = [implied_st((r.bid_c + r.ask_c) / 2, S, r.strike, h, True) for r in near.itertuples()]
+    st = float(np.mean([z for z in sts if z]))
+    sig = iv / 100 * math.sqrt(h / HPY)
+    b, label = bucket(history(), vix_prev, S >= op)
+    best, allc = scan_under(b, S, K0, sig, st, h, ch, None)
+    fc, fp, _ = fair(b.z.values, S, K0, sig); fc1, fp1, _ = fair(b.z.values, S + 1, K0, sig)
+    r = near[near.strike == K0].iloc[0]
+    print(f"XSP {S:.2f} from the options at {hhmm} (open {op:.2f}), {h:.1f} h left, VIX1D {iv:.2f}, VIX prev {vix_prev:.2f}")
+    print(f"Option-implied move to close {S*st:.2f} pts (IV {st/math.sqrt(h/8760)*100:.1f}%); bucket {label}, {len(b)} days, up {float((b.z>0).mean()*100):.0f}%")
+    cands = [dict(o, side=s) for s, lst in allc.items() for o in lst]
+    print("\nUnder $1, sell at +100% (ranked by edge after fees):")
+    for o in sorted(cands, key=lambda o: -o["edge_pct"]):
+        print(f"  {o['side']:4s} {o['strike']} ask {o['ask']:.2f} -> sell {o['target']:.2f}: doubles {o['p_double']:.0f}%, avg exit {o['exit_value']:.2f}, edge {o['edge_pct']:+.0f}%  {o['verdict']}")
+    if cands:
+        pb = max(cands, key=lambda o: o["p_double"]); eb = max(cands, key=lambda o: o["edge_pct"])
+        print(f"Most likely to double: {pb['side']} {pb['strike']} ({pb['p_double']:.0f}%). Best edge: {eb['side']} {eb['strike']} ({eb['edge_pct']:+.0f}%).")
+    print(f"\nATM {K0}: call ask {r.ask_c:.2f} fair {fc:.2f} ({(fc/r.ask_c-1)*100:+.0f}%, {fc1-fc:+.2f}/pt); put ask {r.ask_p:.2f} fair {fp:.2f} ({(fp/r.ask_p-1)*100:+.0f}%, {fp1-fp:+.2f}/pt)")
+
+
 def main():
+    if "--chain" in sys.argv:  # score a chain typed from a screenshot: --chain file.csv HH:MM
+        i = sys.argv.index("--chain")
+        return score_chain(sys.argv[i + 1], sys.argv[i + 2])
     if "--close" in sys.argv:  # XSP official close for a date, for the quote log
         day = sys.argv[sys.argv.index("--close") + 1]
         d = _dl("^XSP", start=day, end=str((pd.Timestamp(day) + pd.Timedelta(days=1)).date()))
