@@ -179,6 +179,17 @@ Monday-open entries: do not reintroduce them.
   in the first hour): up 62% of 127 days (p 0.05) but avg +0.05%, watch
   only; real vanna needs paid dealer data. Add a strategy only if its
   Sharpe > correlation x current Sharpe.
+- Trading videos reviewed 2026-12-02, set 2 (mean reversion, vol
+  targeting, Ito's lemma, volatility smile, put-call parity). VIX is
+  mean-reverting (half-life 18 days, DF t -9.2); SPY is not. Candidate,
+  not yet a rule: buy SPY when its 20-day z-score is -2 or lower; next
+  week up 70% of 204 days vs 61% normal (p 0.01, halves 67/72), avg +1.11%
+  vs +0.28%; days cluster, so re-test as one trade per signal, walk-forward
+  and against the Difference -5 rule. Vol targeting (15% / VIX, capped at
+  100%) kept Sharpe (0.86-0.90 vs 0.87) and cut the worst drawdown from
+  -32% to -17/-19%. SSO volatility drag: 21.9%/yr vs 27.4% for 2x SPY
+  since 2010. Skew: OTM XSP puts carry about 2.5 IV points more than equal
+  OTM calls (2026-12-01), which is why calls are the cheap side.
 - Tested 2026-11-07 and not adopted (do not re-test without a new reason):
   - Rotation: hold SPY (or GLD), switch to SCO on a +5 alert, back after the
     take-profit. 3 years: +109% vs +75% SPY alone; +156% vs +104% GLD alone.
