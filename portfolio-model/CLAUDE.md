@@ -170,6 +170,15 @@ Monday-open entries: do not reintroduce them.
   up from 10 AM about 60% of days in both halves, avg +0.1% (already used
   by the XSP ATM model's history buckets). Not a signal; do not re-test
   without longer data.
+- Trading videos reviewed 2026-12-02 (stop loss, Kalman filter, vanna,
+  Markowitz strategy mix, linear regression). Stop-loss on same-day XSP
+  options (sell at +100%, 1,386 past mornings): stops at -30/-50/-64%
+  never added return (0 to -8 points depending on intrabar order); they
+  only cap the worst loss. Use position size, not stops, for risk. Kalman
+  trend at 10 AM: no edge (12 variants). Vanna proxy (VIX1D down and S&P up
+  in the first hour): up 62% of 127 days (p 0.05) but avg +0.05%, watch
+  only; real vanna needs paid dealer data. Add a strategy only if its
+  Sharpe > correlation x current Sharpe.
 - Tested 2026-11-07 and not adopted (do not re-test without a new reason):
   - Rotation: hold SPY (or GLD), switch to SCO on a +5 alert, back after the
     take-profit. 3 years: +109% vs +75% SPY alone; +156% vs +104% GLD alone.
