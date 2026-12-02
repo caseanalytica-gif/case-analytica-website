@@ -190,6 +190,19 @@ Monday-open entries: do not reintroduce them.
   -32% to -17/-19%. SSO volatility drag: 21.9%/yr vs 27.4% for 2x SPY
   since 2010. Skew: OTM XSP puts carry about 2.5 IV points more than equal
   OTM calls (2026-12-01), which is why calls are the cheap side.
+- Trading videos reviewed 2026-12-02, set 3 (Kelly, PCA, GARCH, gamma
+  exposure, binomial model). Kelly on the weekly rules since 2010 is
+  194-744% of the account (in-sample), so cash is the limit, not Kelly.
+  XSP option trades: half Kelly 8% at the alert's +13% edge, 3% at +5%,
+  0 with no edge; keep each XSP trade at 3% of the account or less until
+  the quote log proves the edge. PCA: SPY, QQQ, SSO and SVOL are one bet
+  (first component 53%, SSO 1.00 and SVOL 0.70 correlated with SPY); GLD,
+  SCO and XLU are separate. Size same-week SPY/SSO/SVOL alerts as one
+  position. GARCH(1,1) persistence 0.966, half-life 20 days; it gets the
+  size of tomorrow's move right (actual/forecast 0.94) while VIX overstates
+  it by 22% but ranks days slightly better (corr 0.53 vs 0.49). Gamma
+  exposure (biggest call strike above price, calls 3:1 over puts) cannot
+  be backtested free; log it forward before trusting it.
 - Tested 2026-11-07 and not adopted (do not re-test without a new reason):
   - Rotation: hold SPY (or GLD), switch to SCO on a +5 alert, back after the
     take-profit. 3 years: +109% vs +75% SPY alone; +156% vs +104% GLD alone.
