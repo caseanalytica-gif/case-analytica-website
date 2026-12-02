@@ -203,6 +203,15 @@ Monday-open entries: do not reintroduce them.
   it by 22% but ranks days slightly better (corr 0.53 vs 0.49). Gamma
   exposure (biggest call strike above price, calls 3:1 over puts) cannot
   be backtested free; log it forward before trusting it.
+- Live session 2026-12-02: user sends Webull Desktop chain screenshots
+  (8:16, 9:35, 10:19) and TradingView VIX1D; score with
+  `atm_model.py --chain file HH:MM`. Yahoo has no intraday data until
+  about 9:45 and the broker's XSP header can be stale, so take the level
+  from the options and VIX1D from the user. VIX1D fell 14.3 to 11.1; all
+  under-$1 options were 12-38% over fair, no buy. Robinhood has no
+  official stock/options API; Webull's needs approval plus a paid OPRA
+  API subscription (the Mac Remote Control screen capture is the
+  cheapest automation). Delete reviewed videos after analysis.
 - Tested 2026-11-07 and not adopted (do not re-test without a new reason):
   - Rotation: hold SPY (or GLD), switch to SCO on a +5 alert, back after the
     take-profit. 3 years: +109% vs +75% SPY alone; +156% vs +104% GLD alone.

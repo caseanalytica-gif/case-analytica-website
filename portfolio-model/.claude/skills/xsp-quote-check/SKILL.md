@@ -1,50 +1,54 @@
 ---
 name: xsp-quote-check
-description: Use when the user pastes or screenshots live XSP option quotes (a same-day call, put, or put spread) and asks whether the price makes sense.
+description: Use when the user pastes or screenshots live XSP option quotes or a VIX1D reading (a same-day call, put, or put spread) and asks whether to trade.
 ---
 
 # XSP quote check
 
-## Read the quotes
-1. Take bid and ask for the strikes shown. The index price on the broker
-   screen lags: get the real level from put-call parity, strike + call mid
-   - put mid, median of the 5 strikes nearest the money.
-2. Time left: from the screenshot time, or solve it from the ATM option's
-   broker IV (calendar convention: hours / 8760). Half days close at 1 PM.
+## Read the screenshot
+1. Type the 0DTE chain into a CSV in the scratchpad (strike,bid_c,ask_c,
+   bid_p,ask_p), strikes about 8 below to 8 above the money. Note the
+   screen clock: it sets the hours left (half days close at 1 PM).
+2. Skip strikes with wide or crossed quotes (spread over about 10% of the
+   ask, or puts and calls out of line); they are common in the first
+   minutes after the open.
+3. The XSP on the broker screen can be stale (yesterday's close before
+   the open, or an off header). Use the level from the options:
+   forward_from_chain (strike + call mid - put mid, median of 5). Say so
+   when they differ.
 
-## Single call or put (xsp-atm-model)
-3. In portfolio-model/xsp-atm-model, use atm_model.py functions: history(),
-   bucket(hist, vix_prev, market_up_since_open), fair(z, S, K, sig) with
-   sig = live VIX1D / 100 x sqrt(hours left / 1638). Live VIX1D from Yahoo
-   1-minute data at the screenshot time.
-4. For the named strike and its neighbours report ask, fair, edge %,
-   chance of profit, break-even, and the verdict rule: UPSIDE only if fair
-   is 10%+ above the ask plus $0.65.
-5. Add the snapshot to the quote log (artifact
+## Score it
+4. Run `../venv/bin/python atm_model.py --chain <csv> HH:MM` in
+   portfolio-model/xsp-atm-model. Before about 9:45 Yahoo has no intraday
+   data: then use the VIX1D the user shows (TradingView) by scoring in
+   Python with m.scan_under and m.fair and sig = VIX1D/100 x
+   sqrt(hours/1638); run both buckets (market up and down since open) and,
+   if VIX1D is unknown, a range (14, 16, 18) and say which level flips it.
+5. Report: XSP level, option-implied move vs the calibrated VIX1D move
+   (VIX1D x sqrt(hours/3456)), then a table of every ask $0.10-$1.00:
+   sell price (2x), chance of doubling, edge after $1.30 fees, verdict
+   (UPSIDE at 10%+). Name the most likely to double and the best edge.
+   Then the ATM fair and per-point move.
+6. Apply all skills: skew (calls are the cheap side), size about 3% of the
+   account, sell at +100%, no tight stop, adjust "pay at most" by the
+   per-point move for where XSP is now, today's 9:20 spread check and the
+   weekly Difference so far.
+7. Add the snapshot to the quote log (artifact
    https://claude.ai/artifact/TxFpYgXUtituqcCqxMiewo, collection "quotes",
-   same fields as output/quote_log_row.json, source "user screenshot").
+   doc id YYYY-MM-DD_HHMM, source "user screenshot").
+8. A one-line follow-up ("xsp is at 740.06") gets a one-paragraph answer:
+   shift fair by the per-point move, say whether the verdict changes.
 
 ## Bull put spread (xsp_alert.py)
-6. Read dashboard_data/xsp_alert.json for today (run xsp_alert.py if stale).
-   If SKIP, say so first. Otherwise credit at the mid = short put mid minus
-   long put mid, times 100; compare with min_credit for that width; answer
-   "SELL at $X or better" or "SKIP: credit $X is below the $Y minimum".
-   Spreads need spread approval in a cash account.
-
-## Under-$1 options with a +100% exit (the user's rule)
-6b. For any call or put with an ask of $0.10 to $1.00, use atm_model.py
-   scan_under / double_test (bucket rows include each day's hourly path):
-   chance of doubling before the close, average exit, edge after $1.30
-   fees. UPSIDE at 10%+ edge. Give the sell price (2x the ask).
+9. Read dashboard_data/xsp_alert.json for today (run xsp_alert.py if
+   stale). If SKIP, say so first. Otherwise credit at the mid vs
+   min_credit; "SELL at $X or better" or "SKIP". Needs spread approval.
 
 ## Reviewing a trade the user made
-6c. Read entry, exit and times from the chart. Find what that day's
-   scheduled alert said (list_events on the run's session, or the email
-   the user sends). Price fair at the live XSP level at entry, not the
-   alert's 15-minute-old level (adjust by the per-point move). Judge on
-   the user's exit (target and stop), say what the alert got right and
-   what was stale, and add the snapshot to the quote log.
+10. Read entry, exit and times from the chart. Find what that day's
+   scheduled alert said. Price fair at the live XSP level at entry, judge
+   on the user's exit, and add the snapshot to the quote log.
 
 ## Always
-7. Lead with the verdict and the numbers. One snapshot is not an edge: say
-   so. No em dashes, no exclamation points. Statistical pattern, not advice.
+11. Lead with the verdict and the numbers. One snapshot is not an edge.
+   "No trade" is a valid answer. No em dashes, no exclamation points.
