@@ -222,6 +222,13 @@ Monday-open entries: do not reintroduce them.
   5-minute and hourly +100% hit rates matched (49% vs 47%). First scored
   log days: 5 of 7 under-$1 calls the model passed on touched +100% on
   12/1-12/2 rallies, 1 of 6 puts; three days, not yet evidence.
+- Hidden Markov regime model (videos set 4, 2026-12-03), tested and not
+  adopted: 2-state calm/wild fit on SPY daily, walk-forward 2013-2026 (725
+  weeks). Regimes are real (calm 0.61%/day, wild 1.70%, wild spell about
+  19 days) but do not predict next week (calm +0.15%, wild +0.59%, normal
+  +0.28%, p 0.24-0.27). As a risk switch it cut drawdown -32% to -19% but
+  Sharpe fell 0.91 to 0.72; vol targeting does better. Market maker video:
+  real moves run below implied, already in the model.
 - Tested 2026-11-07 and not adopted (do not re-test without a new reason):
   - Rotation: hold SPY (or GLD), switch to SCO on a +5 alert, back after the
     take-profit. 3 years: +109% vs +75% SPY alone; +156% vs +104% GLD alone.
