@@ -253,6 +253,11 @@ def live() -> dict:
         return {"run_at": now.strftime("%Y-%m-%d %H:%M ET"), "status": "NO DATA"}
     op = float(x.Open.iloc[0])
     S_now, iv_now = float(x.Close.iloc[-1]), float(v.Close.iloc[-1])
+    # Live level: the S&P 500 index on Yahoo is about 1 minute behind (XSP and VIX1D about 15).
+    gl = _dl("^GSPC", period="1d", interval="1m")
+    gl = gl[gl.index.date == now.date()]
+    S_live = float(gl.Close.iloc[-1]) / 10 if len(gl) else None
+    t_live = gl.index[-1].strftime("%H:%M") if len(gl) else None
     # Option quotes run about 15 minutes behind: take VIX1D and time at that moment.
     t_ref = x.index[-1] - pd.Timedelta(minutes=CFG["quote_delay_min"])
     xr, vr = x[x.index <= t_ref], v[v.index <= t_ref]
@@ -318,6 +323,7 @@ def live() -> dict:
         "run_at": now.strftime("%Y-%m-%d %H:%M ET"), "status": "OK",
         "quotes": "Yahoo chain" if q else f"VIX1D estimate ({q_err})",
         "xsp_now": round(S_now, 2), "xsp_index": round(S_idx, 2), "xsp": round(S, 2),
+        "xsp_live": None if S_live is None else round(S_live, 2), "live_time": t_live,
         "price_time": t_px.strftime("%H:%M"), "xsp_open": round(op, 2),
         "vix1d_now": round(iv_now, 2), "vix1d": round(iv, 2), "vix_prev": round(vix_prev, 2), "hours_left": round(h, 2),
         "option_iv_broker_style": None if st_q is None else round(st_q / math.sqrt(h / CAL_HPY) * 100, 1),
@@ -348,6 +354,16 @@ def log_row(a: dict) -> dict:
         "chain_near": a["chain_near"], "xsp_close": None,
         "under1_call": a["under1_best"].get("call"), "under1_put": a["under1_best"].get("put"),
     }
+
+
+def live_line(a, c, p):
+    """Pay-at-most moved to the live XSP level (S&P 500 / 10, about 1 minute old)."""
+    if a.get("xsp_live") is None:
+        return "Live XSP level unavailable: adjust 'pay at most' by the per-point move yourself."
+    d = a["xsp_live"] - a["xsp"]
+    cm = max(c["max_pay"] + c["fair_per_point"] * d, 0); pm = max(p["max_pay"] + p["fair_per_point"] * d, 0)
+    return (f"Live XSP {a['xsp_live']:.2f} at {a['live_time']} (S&P 500 / 10, {d:+.2f} vs the priced level): "
+            f"pay at most about ${cm:.2f} for the {a['strike']} call and ${pm:.2f} for the {a['strike']} put.")
 
 
 def message(a: dict) -> str:
@@ -391,7 +407,8 @@ def message(a: dict) -> str:
         line("call", c),
         line("put", p),
         f"Fair is from {a['bucket_days']} past entries ({a['bucket']}): real moves were {a['realized_vs_implied']:.0%} of what VIX1D implied, index higher at the close {a['up_share']:.0f}% of the time.",
-        f"These prices are as of {a['price_time']}, about 15 minutes old. Before buying, adjust 'pay at most' by the per-point move for where XSP is now, then compare with your broker's live ask. Statistical pattern, not investment advice.",
+        live_line(a, c, p),
+        f"These prices are as of {a['price_time']}, about 15 minutes old. Compare the live 'pay at most' with your broker's live ask. Statistical pattern, not investment advice.",
     ])
 
 
@@ -423,6 +440,80 @@ def backtest(scale_hours=None):
         h2 = len(f) // 2
         print(f"  {side}: all avg {g.ret.mean()*100:+.0f}% won {(g.ret>0).mean()*100:.0f}% | flagged UPSIDE {len(f)} "
               + (f"avg {f.ret.mean()*100:+.0f}% won {(f.ret>0).mean()*100:.0f}% (halves {f.ret[:h2].mean()*100:+.0f}%/{f.ret[h2:].mean()*100:+.0f}%)" if len(f) else ""))
+
+
+def fill_results(doc_dir):
+    """For logged snapshots from earlier days (or today after 4:05 PM), replay the
+    S&P 500 minute by minute from the snapshot to the close and score the user's
+    exit: did the option reach 2x the ask, best gain seen, and the result of
+    selling at +100% else at the close. Option values along the way use the
+    snapshot's own implied volatility. Writes fill_updates.json:
+    [{doc_id, data}] for the scheduled run to merge into the quote log."""
+    import glob
+    now = datetime.now(ET)
+    out = []
+    for f in sorted(glob.glob(str(Path(doc_dir) / "**" / "*.json"), recursive=True)):
+        r = json.loads(Path(f).read_text())
+        r = r.get("data", r)
+        if r.get("after_high") is not None or not r.get("date") or not r.get("price_time"):
+            continue
+        day = pd.Timestamp(r["date"]).date()
+        if day > now.date() or (day == now.date() and now.hour * 60 + now.minute < 16 * 60 + 5):
+            continue
+        close_hr = CFG.get("early_close_hour", {}).get(str(day), 16)
+        g = _dl("^GSPC", start=str(day), end=str(day + pd.Timedelta(days=1)), interval="1m")
+        if not len(g):
+            continue
+        t0 = pd.Timestamp(f"{day} {r['price_time']}", tz=ET)
+        end_t = pd.Timestamp(day).tz_localize(ET) + pd.Timedelta(hours=close_hr)
+        p = g[(g.index >= t0) & (g.index < end_t)]
+        if not len(p):
+            continue
+        S0, close = float(r.get("xsp_forward") or p.Open.iloc[0] / 10), float(p.Close.iloc[-1]) / 10
+        h0 = max((end_t - t0).total_seconds() / 3600, 0.1)
+        iv = r.get("option_iv")
+        st0 = (iv / 100 * math.sqrt(h0 / CAL_HPY)) if iv else (r.get("vix1d", 15) / 100 * math.sqrt(h0 / VHPY))
+        hi = p.High.values / 10; lo = p.Low.values / 10
+        # Option volatility follows VIX1D through the day (a fall in VIX1D shrinks option prices).
+        vv = _dl("^VIX1D", start=str(day), end=str(day + pd.Timedelta(days=1)), interval="1m")
+        vv = vv[(vv.index >= t0 - pd.Timedelta(minutes=20)) & (vv.index < end_t)] if len(vv) else vv
+        if len(vv):
+            v0 = float(vv.Close[vv.index <= t0].iloc[-1]) if (vv.index <= t0).any() else float(vv.Close.iloc[0])
+            vscale = vv.Close.reindex(p.index, method="ffill").bfill().values / v0
+        else:
+            vscale = np.ones(len(p))
+        hrem = np.array([max((end_t - ts).total_seconds() / 3600 - 1 / 60, 0) for ts in p.index])
+
+        def score(K, ask, call):
+            if not K or not ask:
+                return None
+            best = 0.0
+            for x_hi, x_lo, hr, vs in zip(hi, lo, hrem, vscale):
+                x = x_hi if call else x_lo
+                val = (price_st(x, K, st0 * vs * math.sqrt(hr / h0), hr)["call" if call else "put"] if hr > 0.02
+                       else (max(x - K, 0) if call else max(K - x, 0)))
+                best = max(best, val)
+            fin = max(close - K, 0) if call else max(K - close, 0)
+            hit = best >= 2 * ask
+            return {"strike": K, "ask": ask, "hit_2x": bool(hit), "best_gain_pct": round((best / ask - 1) * 100),
+                    "exit_pct": 100 if hit else round((fin / ask - 1) * 100), "close_pct": round((fin / ask - 1) * 100)}
+
+        data = {"after_high": round(float(hi.max()), 2), "after_low": round(float(lo.min()), 2),
+                "close_1m": round(close, 2), "level_at_snapshot_gspc": round(float(p.Open.iloc[0]) / 10, 2)}
+        for key, side in (("under1_call", True), ("under1_put", False)):
+            o = r.get(key) or {}
+            data[key + "_result"] = score(o.get("strike"), o.get("ask"), side)
+        data["atm_call_result"] = score(r.get("strike"), r.get("call_ask"), True)
+        data["atm_put_result"] = score(r.get("strike"), r.get("put_ask"), False)
+        out.append({"doc_id": r.get("id") or Path(f).stem, "data": data})
+    dest = BASE / "output" / "fill_updates.json"
+    dest.write_text(json.dumps(out, indent=1))
+    for u in out:
+        d = u["data"]
+        parts = [f"{k.replace('_result','')}: {'HIT 2x' if v['hit_2x'] else 'no'} (best {v['best_gain_pct']:+d}%, exit {v['exit_pct']:+d}%)"
+                 for k, v in d.items() if k.endswith("_result") and v]
+        print(f"{u['doc_id']}: XSP high {d['after_high']}, low {d['after_low']}, close {d['close_1m']} | " + "; ".join(parts))
+    print(f"{len(out)} rows -> {dest}")
 
 
 def score_chain(csv_path, hhmm):
@@ -469,6 +560,8 @@ def score_chain(csv_path, hhmm):
 
 
 def main():
+    if "--fill" in sys.argv:  # score logged snapshots minute by minute: --fill <dir of log JSON files>
+        return fill_results(sys.argv[sys.argv.index("--fill") + 1])
     if "--chain" in sys.argv:  # score a chain typed from a screenshot: --chain file.csv HH:MM
         i = sys.argv.index("--chain")
         return score_chain(sys.argv[i + 1], sys.argv[i + 2])
