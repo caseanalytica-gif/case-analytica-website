@@ -229,6 +229,11 @@ Monday-open entries: do not reintroduce them.
   +0.28%, p 0.24-0.27). As a risk switch it cut drawdown -32% to -19% but
   Sharpe fell 0.91 to 0.72; vol targeting does better. Market maker video:
   real moves run below implied, already in the model.
+- Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
+  loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
+  regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
+  volatility smile, gamma exposure, Kelly, PCA, GARCH, binomial model,
+  Markov chains, hidden Markov models, market makers.
 - Tested 2026-11-07 and not adopted (do not re-test without a new reason):
   - Rotation: hold SPY (or GLD), switch to SCO on a +5 alert, back after the
     take-profit. 3 years: +109% vs +75% SPY alone; +156% vs +104% GLD alone.
