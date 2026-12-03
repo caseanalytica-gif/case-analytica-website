@@ -181,11 +181,13 @@ Monday-open entries: do not reintroduce them.
   Sharpe > correlation x current Sharpe.
 - Trading videos reviewed 2026-12-02, set 2 (mean reversion, vol
   targeting, Ito's lemma, volatility smile, put-call parity). VIX is
-  mean-reverting (half-life 18 days, DF t -9.2); SPY is not. Candidate,
-  not yet a rule: buy SPY when its 20-day z-score is -2 or lower; next
-  week up 70% of 204 days vs 61% normal (p 0.01, halves 67/72), avg +1.11%
-  vs +0.28%; days cluster, so re-test as one trade per signal, walk-forward
-  and against the Difference -5 rule. Vol targeting (15% / VIX, capped at
+  mean-reverting (half-life 18 days, DF t -9.2); SPY is not.
+  SPY 20-day z-score rule tested 2026-12-03 and not adopted: as one trade
+  per signal (since 2010) z <= -2 won 62% of 92 vs 61% normal, avg +0.65%
+  vs +0.28% (p 0.24); walk-forward +0.49%, 61%. Fridays-only z <= -1.5:
+  +1.01%, p 0.03 of 6 variants, watch only. The earlier 70% counted
+  clustered days. Barely overlaps the Difference -5 rule (6 of 92).
+  Vol targeting (15% / VIX, capped at
   100%) kept Sharpe (0.86-0.90 vs 0.87) and cut the worst drawdown from
   -32% to -17/-19%. SSO volatility drag: 21.9%/yr vs 27.4% for 2x SPY
   since 2010. Skew: OTM XSP puts carry about 2.5 IV points more than equal
@@ -212,6 +214,14 @@ Monday-open entries: do not reintroduce them.
   official stock/options API; Webull's needs approval plus a paid OPRA
   API subscription (the Mac Remote Control screen capture is the
   cheapest automation). Delete reviewed videos after analysis.
+- XSP model fixes 2026-12-03: live level from the S&P 500 / 10 (about 1
+  minute old; Yahoo XSP and VIX1D lag 15 minutes); every logged snapshot is
+  scored minute by minute (`--fill`, volatility follows VIX1D). Exit test
+  (2 years hourly, 693 days; 60 days 5-minute): +50%/+75% targets were
+  worse than +100% in every row, both halves; keep +100% (+150% similar).
+  5-minute and hourly +100% hit rates matched (49% vs 47%). First scored
+  log days: 5 of 7 under-$1 calls the model passed on touched +100% on
+  12/1-12/2 rallies, 1 of 6 puts; three days, not yet evidence.
 - Tested 2026-11-07 and not adopted (do not re-test without a new reason):
   - Rotation: hold SPY (or GLD), switch to SCO on a +5 alert, back after the
     take-profit. 3 years: +109% vs +75% SPY alone; +156% vs +104% GLD alone.
