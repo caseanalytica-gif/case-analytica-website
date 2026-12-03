@@ -58,6 +58,22 @@ Hourly bars are a rough path (a double inside an hour can be missed or
 counted at the bar's end), and the quote log will show how often the 2x
 target is really hit.
 
+## Exit tests (2026-12-03)
+
+Options priced at the calibrated VIX1D estimate, sold at a target or held to
+the close, after $1.30 round-trip fees. Two years of hourly bars (693 days,
+10:30 and 11:30 entries) and the last 60 days of 5-minute bars.
+- A +50% or +75% target was worse than +100% in every row (calls and puts,
+  at the money and 0.3%/0.5% out of the money, both halves). Keep +100%;
+  +150% was about the same or slightly better.
+- 5-minute and hourly bars gave nearly the same +100% hit rate on the same
+  entries (49% vs 47%), so the hourly replay is not badly biased.
+- Holding out-of-the-money puts to the close shows big average gains (+51%
+  to +113%) that come from a few crash days; the median is a total loss.
+- The live level now comes from the S&P 500 / 10 (about 1 minute old;
+  Yahoo's XSP and VIX1D run 15 minutes behind), and every logged snapshot is
+  scored minute by minute (`--fill`): 2x hit, best gain, exit result.
+
 ## Test results
 
 - Real moves to the close averaged about 80% of the VIX1D-implied move (on the
