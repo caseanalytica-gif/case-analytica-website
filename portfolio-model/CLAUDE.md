@@ -203,8 +203,13 @@ Monday-open entries: do not reintroduce them.
   position. GARCH(1,1) persistence 0.966, half-life 20 days; it gets the
   size of tomorrow's move right (actual/forecast 0.94) while VIX overstates
   it by 22% but ranks days slightly better (corr 0.53 vs 0.49). Gamma
-  exposure (biggest call strike above price, calls 3:1 over puts) cannot
-  be backtested free; log it forward before trusting it.
+  exposure tested 2026-12-04 through round SPX strikes (where open
+  interest clusters; past OI is not free), 721 days hourly and 58 days
+  5-minute: multiples of 25/50 were reached no more often than other
+  levels the same distance away (1 of 16 cells p < 0.05) and the close did
+  not pin (6.29 pts from the nearest 25 vs 6.25 random). Not a rule. Each
+  XSP run now logs the real OI reading (calls/puts ratio, biggest call
+  strike above price) and `--fill` records whether it was reached.
 - Live session 2026-12-02: user sends Webull Desktop chain screenshots
   (8:16, 9:35, 10:19) and TradingView VIX1D; score with
   `atm_model.py --chain file HH:MM`. Yahoo has no intraday data until
@@ -299,6 +304,9 @@ answer and the numbers.
   real prices contradict an earlier result, say the earlier result was wrong.
 - Dated screenshots ("11/30/26: ...") are live quotes to analyse now: use the
   xsp-quote-check skill.
+- If the user's pictures are not there yet, run the day's checks anyway and
+  score the pictures as soon as they arrive (uploads can lag the message).
+  On Yahoo rate-limit days the user's screenshots are the only real quotes.
 
 ## Running it
 

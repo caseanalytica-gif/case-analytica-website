@@ -32,7 +32,10 @@ description: Use when the user pastes or screenshots live XSP option quotes or a
 6. Apply all skills: skew (calls are the cheap side), size about 3% of the
    account, sell at +100%, no tight stop, adjust "pay at most" by the
    per-point move for where XSP is now, today's 9:20 spread check and the
-   weekly Difference so far.
+   weekly Difference so far. On Fridays give the VIX close that would
+   trigger the weekly rules: SPY/SSO at VIX <= Monday open - 5, SVOL at
+   VIX >= 20 with the Difference negative, nothing in between; size any
+   SPY/SSO/SVOL trade as one position.
 7. Add the snapshot to the quote log (artifact
    https://claude.ai/artifact/TxFpYgXUtituqcCqxMiewo, collection "quotes",
    doc id YYYY-MM-DD_HHMM, source "user screenshot").
