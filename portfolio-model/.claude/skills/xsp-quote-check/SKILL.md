@@ -42,6 +42,17 @@ description: Use when the user pastes or screenshots live XSP option quotes or a
 8. A one-line follow-up ("xsp is at 740.06") gets a one-paragraph answer:
    shift fair by the per-point move, say whether the verdict changes.
 
+## Rescoring ("run the test again", "check again")
+8b. With a new screenshot, rescore it (steps 1-7). Without one, run
+   `../venv/bin/python atm_model.py` live, but if the user's last
+   screenshot is newer than Yahoo's data (Yahoo option quotes are about 15
+   minutes old), trust the screenshot and say how old each source is. A
+   near-UPSIDE from Yahoo in a moving market is not a signal until real
+   quotes confirm it.
+8c. End every verdict with the flip point for the best option: the ask,
+   the VIX1D, or the XSP move that would lift its edge to +10%, so the
+   user knows what to send next.
+
 ## Bull put spread (xsp_alert.py)
 9. Read dashboard_data/xsp_alert.json for today (run xsp_alert.py if
    stale). If SKIP, say so first. Otherwise credit at the mid vs

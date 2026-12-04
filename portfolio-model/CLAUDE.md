@@ -219,6 +219,12 @@ Monday-open entries: do not reintroduce them.
   official stock/options API; Webull's needs approval plus a paid OPRA
   API subscription (the Mac Remote Control screen capture is the
   cheapest automation). Delete reviewed videos after analysis.
+- Live session 2026-12-04 (Friday, down day, VIX1D 14.5 to 15.6): six
+  snapshots, no buy. Yahoo's 15-minute-old quotes showed -8% edge at 10:18
+  while the user's real-time chain two minutes later showed -26%; trust
+  real-time screenshots. As VIX1D rose the gap closed from the put side
+  (729 put -7%, ATM put at fair by 11:03). First real gamma reading:
+  calls/puts OI 0.5, biggest call strike above price 742.
 - XSP model fixes 2026-12-03: live level from the S&P 500 / 10 (about 1
   minute old; Yahoo XSP and VIX1D lag 15 minutes); every logged snapshot is
   scored minute by minute (`--fill`, volatility follows VIX1D). Exit test
