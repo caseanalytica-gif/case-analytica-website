@@ -74,6 +74,22 @@ the close, after $1.30 round-trip fees. Two years of hourly bars (693 days,
   Yahoo's XSP and VIX1D run 15 minutes behind), and every logged snapshot is
   scored minute by minute (`--fill`): 2x hit, best gain, exit result.
 
+## Gamma exposure (2026-12-04)
+
+Past open interest by strike is not free, so the video's rule (price is
+pulled to the biggest call strike above it when calls outweigh puts 3 to 1)
+was tested through round SPX strikes, where open interest clusters:
+2 years hourly (721 days, from 10:30) and 60 days 5-minute (58 days).
+- Round 25/50 levels were reached no more often than other levels the same
+  distance away (for example 4-15 points above: 68-75% vs 72%; 15-40 above:
+  35-37% vs 35%). One cell reached p 0.01 (round 50 below, 4-15 points) out
+  of 16 tests, and it did not repeat in the 5-minute data.
+- No close pinning: the close sat 6.29 points from the nearest 25 strike on
+  average (6.25 with no pin), within 2.5 points 19% of days (20% with no pin).
+- Each run now logs the real reading when Yahoo's chain answers: calls/puts
+  open interest near the money and the biggest call strike above price;
+  `--fill` records whether that strike was reached.
+
 ## Test results
 
 - Real moves to the close averaged about 80% of the VIX1D-implied move (on the

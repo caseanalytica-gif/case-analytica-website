@@ -208,6 +208,25 @@ def implied_st(px, S, K, h, call=True):
         return None
 
 
+GAMMA_OI = None
+
+
+def gamma_read(S):
+    """Gamma exposure reading (video set 3): call vs put open interest within
+    15 points of XSP, and the biggest call strike above the price (the claimed
+    magnet). Logged forward; not a trading rule until the log proves it."""
+    if GAMMA_OI is None or not len(GAMMA_OI):
+        return None
+    g = GAMMA_OI[(GAMMA_OI.strike >= S - 15) & (GAMMA_OI.strike <= S + 15)]
+    c, p = float(g.openInterest_c.sum()), float(g.openInterest_p.sum())
+    above = g[g.strike > S]
+    if not len(above) or c + p == 0:
+        return None
+    top = above.loc[above.openInterest_c.idxmax()]
+    return {"call_put_oi_ratio": round(c / p, 2) if p else None, "magnet_strike": float(top.strike),
+            "magnet_call_oi": int(top.openInterest_c), "positive_gamma": bool(p and c / p >= 3)}
+
+
 def chain_today(day):
     """Today's XSP expiry from Yahoo (about 15 minutes delayed): (calls, puts) or (None, reason)."""
     import time
@@ -225,6 +244,9 @@ def chain_today(day):
         if exp not in opts:
             return None, f"no XSP expiry listed for {exp}"
         ch = t.option_chain(exp)
+        global GAMMA_OI
+        GAMMA_OI = pd.merge(ch.calls[["strike", "openInterest"]], ch.puts[["strike", "openInterest"]],
+                            on="strike", suffixes=("_c", "_p")).fillna(0)
         m = pd.merge(ch.calls[["strike", "bid", "ask"]], ch.puts[["strike", "bid", "ask"]],
                      on="strike", suffixes=("_c", "_p")).fillna(0)
         m = m[(m.ask_c > 0) & (m.ask_p > 0) & (m.ask_c >= m.bid_c) & (m.ask_p >= m.bid_p)]
@@ -334,7 +356,7 @@ def live() -> dict:
         "realized_vs_implied": round(float(np.abs(b.z).mean() / math.sqrt(2 / math.pi)), 2),
         "up_share": round(float((b.z > 0).mean() * 100), 1),
         "call": sides["call"], "put": sides["put"], "chain_near": near,
-        "under1_best": best, "under1_all": scan,
+        "under1_best": best, "under1_all": scan, "gamma": gamma_read(S),
     }
 
 
@@ -353,6 +375,7 @@ def log_row(a: dict) -> dict:
         "call_verdict": a["call"]["verdict"], "put_verdict": a["put"]["verdict"],
         "chain_near": a["chain_near"], "xsp_close": None,
         "under1_call": a["under1_best"].get("call"), "under1_put": a["under1_best"].get("put"),
+        "gamma": a.get("gamma"),
     }
 
 
@@ -408,6 +431,8 @@ def message(a: dict) -> str:
         line("put", p),
         f"Fair is from {a['bucket_days']} past entries ({a['bucket']}): real moves were {a['realized_vs_implied']:.0%} of what VIX1D implied, index higher at the close {a['up_share']:.0f}% of the time.",
         live_line(a, c, p),
+        (f"Gamma (logged, not a rule): calls/puts open interest {a['gamma']['call_put_oi_ratio']} near the money; biggest call strike above price {a['gamma']['magnet_strike']:.0f}."
+         if a.get("gamma") else "Gamma: no open interest data this run."),
         f"These prices are as of {a['price_time']}, about 15 minutes old. Compare the live 'pay at most' with your broker's live ask. Statistical pattern, not investment advice.",
     ])
 
@@ -505,6 +530,10 @@ def fill_results(doc_dir):
             data[key + "_result"] = score(o.get("strike"), o.get("ask"), side)
         data["atm_call_result"] = score(r.get("strike"), r.get("call_ask"), True)
         data["atm_put_result"] = score(r.get("strike"), r.get("put_ask"), False)
+        gm = r.get("gamma") or {}
+        if gm.get("magnet_strike"):
+            data["gamma_result"] = {"magnet_strike": gm["magnet_strike"], "reached": bool(hi.max() >= gm["magnet_strike"]),
+                                    "positive_gamma": gm.get("positive_gamma")}
         out.append({"doc_id": r.get("id") or Path(f).stem, "data": data})
     dest = BASE / "output" / "fill_updates.json"
     dest.write_text(json.dumps(out, indent=1))

@@ -1,13 +1,14 @@
-XSP 2026-12-04 09:47 ET: NO UPSIDE under $1 | ATM: no upside
+XSP 2026-12-04 09:56 ET: NO UPSIDE under $1 | ATM: UPSIDE in PUT
 Under $1.00, exit at +100% or the close:
-- Best call: 741 call, bid $0.66 / ask $0.70. Sell at $1.40 (+100%). Reached it before the close on 38% of similar days; average exit $0.53 (-26% after fees). NO UPSIDE.
-- Best put: 732 put, bid $0.67 / ask $0.69. Sell at $1.38 (+100%). Reached it before the close on 28% of similar days; average exit $0.39 (-45% after fees). NO UPSIDE.
+- Best call: 738 call, estimated $0.77. Sell at $1.53 (+100%). Reached it before the close on 45% of similar days; average exit $0.70 (-11% after fees). NO UPSIDE.
+- Best put: 733 put, estimated $0.74. Sell at $1.48 (+100%). Reached it before the close on 43% of similar days; average exit $0.64 (-16% after fees). NO UPSIDE.
 At the money:
-Quotes: Yahoo chain; Yahoo runs about 15 minutes behind, so prices are as of 09:32: XSP 737.12 from the option prices (index print 736.27), option IV 27.6%, VIX1D 13.99 (now 736.27 and 13.99). Open 735.17, VIX yesterday 18.46, 6.5 hours to the close.
-Expected move to the close: 5.53 points (1 std dev). Video formula: ATM call or put about $2.21, straddle about $4.42.
-Greeks at 737: delta call 0.51 / put -0.49, gamma 0.072, vega $8 per IV point, time decay about $17 per hour per contract.
-- 737 call: bid $2.27 / ask $2.31 ($231), fair $1.89 (-18% vs price). NO UPSIDE. Pay at most $1.89. Profit on 33% of similar days, break-even 739.31. If XSP is now above 737.12, fair moves +0.60 per point higher (and the reverse below).
-- 737 put: bid $2.11 / ask $2.13 ($213), fair $2.02 (-5% vs price). NO UPSIDE. Pay at most $2.02. Profit on 28% of similar days, break-even 734.87. If XSP is now above 737.12, fair moves -0.40 per point higher (and the reverse below).
+Quotes: VIX1D estimate (Yahoo option chain unavailable (rate limit or outage)); Yahoo runs about 15 minutes behind, so prices are as of 09:41: XSP 735.54 (index print), VIX1D 13.73 (now 735.54 and 13.73). Open 735.17, VIX yesterday 18.46, 6.3 hours to the close.
+Expected move to the close: 4.32 points (1 std dev). Video formula: ATM call or put about $1.73, straddle about $3.45.
+Greeks at 736: delta call 0.46 / put -0.54, gamma 0.092, vega $8 per IV point, time decay about $14 per hour per contract.
+- 736 call: estimated $1.50 ($150), fair $1.53 (+2% vs price). NO UPSIDE. Pay at most $1.52. Profit on 34% of similar days, break-even 737.50. If XSP is now above 735.54, fair moves +0.55 per point higher (and the reverse below).
+- 736 put: estimated $1.96 ($196), fair $2.23 (+13% vs price). UPSIDE. Pay at most $2.22. Profit on 33% of similar days, break-even 734.04. If XSP is now above 735.54, fair moves -0.45 per point higher (and the reverse below).
 Fair is from 540 past entries (VIX under 20, market up since open): real moves were 76% of what VIX1D implied, index higher at the close 55% of the time.
-Live XSP 733.51 at 09:47 (S&P 500 / 10, -3.61 vs the priced level): pay at most about $0.00 for the 737 call and $3.46 for the 737 put.
-These prices are as of 09:32, about 15 minutes old. Compare the live 'pay at most' with your broker's live ask. Statistical pattern, not investment advice.
+Live XSP 734.88 at 09:56 (S&P 500 / 10, -0.66 vs the priced level): pay at most about $1.16 for the 736 call and $2.52 for the 736 put.
+Gamma: no open interest data this run.
+These prices are as of 09:41, about 15 minutes old. Compare the live 'pay at most' with your broker's live ask. Statistical pattern, not investment advice.
