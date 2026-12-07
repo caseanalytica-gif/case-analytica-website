@@ -1,50 +1,48 @@
 {
  "xsp_now": [
   {
-   "run_at": "2026-12-04 09:47 ET",
-   "date": "2026-12-04",
-   "status": "SKIP",
-   "reasons": [
-    "SPY is -0.51% versus yesterday's close in premarket: after gaps down of 0.5% or more the $2 break-even rose to $82 to $88"
-   ],
-   "prev_day": "2026-12-03",
-   "spy_prev_close": 739.18,
-   "spy_premarket": 735.4222,
+   "run_at": "2026-12-07 09:57 ET",
+   "date": "2026-12-07",
+   "status": "LOOK",
+   "reasons": [],
+   "prev_day": "2026-12-04",
+   "spy_prev_close": 728.08,
+   "spy_premarket": 725.22,
    "premarket_time": "09:10",
-   "premarket_gap_pct": -0.51,
-   "vix_prev": 18.46,
-   "vix_prev_change": -0.15,
-   "vix_bucket": "15 to 20",
-   "vix1d_prev": 15.13,
-   "xsp_prev_close": 740.6,
-   "xsp_estimate": 736.83,
-   "history_days": 1559,
+   "premarket_gap_pct": -0.39,
+   "vix_prev": 21.67,
+   "vix_prev_change": 0.18,
+   "vix_bucket": "20 to 30",
+   "vix1d_prev": 21.0,
+   "xsp_prev_close": 729.71,
+   "xsp_estimate": 726.84,
+   "history_days": 952,
    "spreads": [
     {
      "width": 2,
-     "short_strike": 737,
-     "long_strike": 735,
-     "keep_pct": 54.6,
-     "full_loss_pct": 28.9,
-     "break_even": 73.61,
-     "min_credit": 80,
-     "vix1d_fair_credit": 90.94,
-     "max_loss": 120
+     "short_strike": 727,
+     "long_strike": 725,
+     "keep_pct": 56.8,
+     "full_loss_pct": 32.2,
+     "break_even": 74.78,
+     "min_credit": 82,
+     "vix1d_fair_credit": 93.54,
+     "max_loss": 118
     },
     {
      "width": 3,
-     "short_strike": 737,
-     "long_strike": 734,
-     "keep_pct": 54.6,
-     "full_loss_pct": 22.6,
-     "break_even": 99.04,
-     "min_credit": 106,
-     "vix1d_fair_credit": 128.08,
-     "max_loss": 194
+     "short_strike": 727,
+     "long_strike": 724,
+     "keep_pct": 56.8,
+     "full_loss_pct": 28.4,
+     "break_even": 105.05,
+     "min_credit": 112,
+     "vix1d_fair_credit": 134.16,
+     "max_loss": 188
     }
    ],
    "entry_window": "9:35 to 9:40 AM ET, at the live XSP level, not the official open print"
   }
  ],
- "generated": "2026-12-04T14:47:41.388750+00:00"
+ "generated": "2026-12-07T14:57:20.825501+00:00"
 }
