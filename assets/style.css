@@ -1030,6 +1030,33 @@ main.fp{padding-top:0;}
   .cv-fx-dates .cv-inner{padding-top:128px; padding-bottom:44px;}
 }
 
+/* counts: the DCJS yearly Certificate of Relief counts drift left behind the figure, with the source line in italics. Ticks every 60px move by exactly one tile;
+   each text row holds its words twice and moves by exactly half, so neither loop has a seam */
+.cv-fx-counts .cv-fx{overflow:hidden;
+  background-image:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16)),repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1px,transparent 1px 60px);
+  background-size:100% 1px,60px 22px; background-repeat:no-repeat,repeat-x; background-position:0 calc(100% - 70px),0 calc(100% - 59px);
+  animation:cv-counts-tick 3s linear infinite;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);}
+@keyframes cv-counts-tick{from{background-position:0 calc(100% - 70px),0 calc(100% - 59px);} to{background-position:0 calc(100% - 70px),-60px calc(100% - 59px);}}
+.cv-fx-counts .cv-fx::before,.cv-fx-counts .cv-fx::after{position:absolute; left:0; white-space:nowrap; width:max-content;
+  font-family:-apple-system,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif; font-weight:700; letter-spacing:-.03em;}
+.cv-fx-counts .cv-fx::before{content:"2018 \00B7  5,260 \00B7  2019 \00B7  4,942 \00B7  2020 \00B7  2,797 \00B7  2021 \00B7  2,296 \00B7  2022 \00B7  2,607 \00B7  2023 \00B7  2,942 \00B7  2024 \00B7  2,887 \00B7  2025 \00B7  2,777 \00B7  2018 \00B7  5,260 \00B7  2019 \00B7  4,942 \00B7  2020 \00B7  2,797 \00B7  2021 \00B7  2,296 \00B7  2022 \00B7  2,607 \00B7  2023 \00B7  2,942 \00B7  2024 \00B7  2,887 \00B7  2025 \00B7  2,777 \00B7  ";
+  bottom:84px; font-size:clamp(28px,3.6vw,52px); color:rgba(255,255,255,.24); animation:pp-drift 70s linear infinite;}
+.cv-fx-counts .cv-fx::after{content:"Total Certificates of Relief issued each year, DCJS count.  \00B7  Total Certificates of Relief issued each year, DCJS count.  \00B7  Total Certificates of Relief issued each year, DCJS count.  \00B7  Total Certificates of Relief issued each year, DCJS count.  \00B7  ";
+  bottom:14px; font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; font-style:italic; font-weight:400; letter-spacing:0;
+  font-size:clamp(20px,2.4vw,32px); color:rgba(41,151,255,.42); animation:pp-drift 110s linear infinite reverse;}
+.cv-fx-counts .cv-inner{padding-bottom:150px;}
+.cv-fx-counts .cv-sub{max-width:24ch; margin-left:auto; margin-right:auto; text-wrap:balance;}
+@media (prefers-reduced-motion:reduce){
+  .cv-fx-counts .cv-fx,.cv-fx-counts .cv-fx::before,.cv-fx-counts .cv-fx::after{animation:none;}
+}
+@media (max-width:640px){
+  .cv-fx-counts .cv-fx::before{bottom:auto; top:14px; font-size:26px;} .cv-fx-counts .cv-fx::after{bottom:auto; top:52px; font-size:17px;}
+  .cv-fx-counts .cv-fx{background-position:0 98px,0 87px; animation:none;}
+  .cv-fx-counts .cv-inner{padding-top:128px; padding-bottom:44px;}
+}
+
 /* Reporting project page (parole-reporting-project.html): the cinematic cover outside
    the front page, plus full-width big-type bands. Always black, whatever the theme. */
 .pp-hero{padding:0;}

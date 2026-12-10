@@ -330,6 +330,17 @@ const VIDEOS = [
 
 const ARTICLES = [
   {
+    slug: "certificate-of-relief-counts-fell-since-2018-dcjs-ny",
+    title: "New York Issued 47% Fewer Certificates of Relief in 2025 Than in 2018. State Prison Releases Fell 55%.",
+    category: "System",
+    stage: "system",
+    date: "2026-12-10",
+    cover: "counts",
+    coverStat: "47% fewer.",
+    coverLine: "Certificates of Relief, 2018 to 2025. State prison releases fell 55%.",
+    excerpt: "DCJS counted 5,260 Certificates of Relief in 2018 and 2,777 in 2025, while DOCCS prison releases fell from 21,603 to 9,798. What the counts show, what DCJS said about them, and what they cannot tell you."
+  },
+  {
     slug: "rikers-closure-plan-2032-population-target-ny",
     title: "The Rikers Plan Sets 2032 for Closing. The Number That Decides It Is Who Gets Held",
     category: "System",
@@ -344,14 +355,6 @@ const ARTICLES = [
     image: "assets/photos/rikers-island-aerial.jpg",
     imageAlt: "Aerial photograph of Rikers Island in the East River with LaGuardia Airport beyond it. No people are visible.",
     imageCredit: "Photo: Cdogsimmons, Wikimedia Commons, public domain"
-  },
-  {
-    slug: "certificate-of-relief-counts-fell-since-2018-dcjs-ny",
-    title: "New York Issued 47% Fewer Certificates of Relief in 2025 Than in 2018. State Prison Releases Fell 55%.",
-    category: "System",
-    stage: "system",
-    date: "2026-12-10",
-    excerpt: "DCJS counted 5,260 Certificates of Relief in 2018 and 2,777 in 2025, while DOCCS prison releases fell from 21,603 to 9,798. What the counts show, what DCJS said about them, and what they cannot tell you."
   },
   {
     slug: "nypd-disbands-srg-protest-arrest-process-ny",
