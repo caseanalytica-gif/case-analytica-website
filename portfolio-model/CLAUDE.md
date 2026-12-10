@@ -59,6 +59,14 @@ the week on the correct, official closing numbers:
    SKIP when VIX closed 30+, SPY premarket is 0.5%+ below the prior close, or
    VIX fell 3+ points the day before. Otherwise gives the minimum credit
    (break-even plus $1.30 fees plus $5). Does not touch the dashboard.
+   The user's main trade (2026-12-10): a $1-wide bull put at a $40-50
+   credit, max loss the rest of $100. The alert names the strike furthest
+   below XSP whose VIX1D fair credit reaches max(break-even + $1.30 + $4,
+   $40) (config xsp.one_wide). Since 2010, non-SKIP days: ATM kept 55%,
+   profitable 61%; 1 below kept 67%, profitable 70%, avg +$12; 3-4 below
+   is the most profitable per trade (+$15, 83-87%) but pays only $28-33.
+   VIX 20-30 thins every edge to about +$7-8. Fill at the mid, never the
+   natural (natural credits ran $5-10 under break-even on 12/10).
 5. **10:02 and 11:02 AM ET weekdays, "XSP ATM call and put check"**
    (`trig_011vJ5YFuNxqx52d7vT6h5Ee`): runs `xsp-atm-model/atm_model.py`.
    Prices the same-day ATM XSP call and put from real Yahoo quotes (index
