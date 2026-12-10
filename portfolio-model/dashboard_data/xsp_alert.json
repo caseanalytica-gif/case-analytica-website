@@ -1,48 +1,100 @@
 {
  "xsp_now": [
   {
-   "run_at": "2026-12-07 09:57 ET",
-   "date": "2026-12-07",
-   "status": "LOOK",
-   "reasons": [],
-   "prev_day": "2026-12-04",
-   "spy_prev_close": 728.08,
-   "spy_premarket": 725.22,
+   "one_wide": [
+    {
+     "short_strike": 718,
+     "long_strike": 717,
+     "below": 0,
+     "keep_pct": 59.8,
+     "full_loss_pct": 35.3,
+     "break_even": 37.9,
+     "min_credit": 44,
+     "vix1d_fair_credit": 46.8,
+     "profit_pct_at_accept": 61.5
+    },
+    {
+     "short_strike": 717,
+     "long_strike": 716,
+     "below": 1,
+     "keep_pct": 64.7,
+     "full_loss_pct": 30.8,
+     "break_even": 32.7,
+     "min_credit": 39,
+     "vix1d_fair_credit": 43.0,
+     "profit_pct_at_accept": 67.0
+    },
+    {
+     "short_strike": 716,
+     "long_strike": 715,
+     "below": 2,
+     "keep_pct": 69.2,
+     "full_loss_pct": 26.5,
+     "break_even": 28.7,
+     "min_credit": 34,
+     "vix1d_fair_credit": 39.1,
+     "profit_pct_at_accept": 70.9
+    }
+   ],
+   "one_wide_pick": {
+    "short_strike": 717,
+    "long_strike": 716,
+    "below": 1,
+    "keep_pct": 64.7,
+    "full_loss_pct": 30.8,
+    "break_even": 32.7,
+    "min_credit": 39,
+    "vix1d_fair_credit": 43.0,
+    "accept": 40
+   },
+   "one_wide_target": [
+    40,
+    50
+   ],
+   "run_at": "2026-12-10 10:10 ET",
+   "date": "2026-12-10",
+   "status": "SKIP",
+   "reasons": [
+    "SPY is -1.02% versus yesterday's close in premarket: after gaps down of 0.5% or more the $2 break-even rose to $82 to $88"
+   ],
+   "prev_day": "2026-12-09",
+   "spy_prev_close": 724.75,
+   "spy_premarket": 717.33,
    "premarket_time": "09:10",
-   "premarket_gap_pct": -0.39,
-   "vix_prev": 21.67,
-   "vix_prev_change": 0.18,
+   "premarket_gap_pct": -1.02,
+   "vix_prev": 20.73,
+   "vix_prev_change": -1.98,
    "vix_bucket": "20 to 30",
-   "vix1d_prev": 21.0,
-   "xsp_prev_close": 729.71,
-   "xsp_estimate": 726.84,
-   "history_days": 952,
+   "vix1d_prev": 22.54,
+   "xsp_prev_close": 725.81,
+   "xsp_estimate": 718.38,
+   "history_days": 955,
    "spreads": [
     {
      "width": 2,
-     "short_strike": 727,
-     "long_strike": 725,
-     "keep_pct": 56.8,
-     "full_loss_pct": 32.2,
-     "break_even": 74.78,
-     "min_credit": 82,
-     "vix1d_fair_credit": 93.54,
-     "max_loss": 118
+     "short_strike": 718,
+     "long_strike": 716,
+     "keep_pct": 56.9,
+     "full_loss_pct": 32.3,
+     "break_even": 74.62,
+     "min_credit": 81,
+     "vix1d_fair_credit": 89.81,
+     "max_loss": 119
     },
     {
      "width": 3,
-     "short_strike": 727,
-     "long_strike": 724,
-     "keep_pct": 56.8,
-     "full_loss_pct": 28.4,
-     "break_even": 105.05,
+     "short_strike": 718,
+     "long_strike": 715,
+     "keep_pct": 56.9,
+     "full_loss_pct": 28.3,
+     "break_even": 104.78,
      "min_credit": 112,
-     "vix1d_fair_credit": 134.16,
+     "vix1d_fair_credit": 128.95,
      "max_loss": 188
     }
    ],
    "entry_window": "9:35 to 9:40 AM ET, at the live XSP level, not the official open print"
   }
  ],
- "generated": "2026-12-07T14:57:20.825501+00:00"
+ "generated": "2026-12-10T15:10:50.671654+00:00"
 }

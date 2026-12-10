@@ -387,6 +387,19 @@
       "min_premarket_gap_pct": -0.5,
       "min_prior_vix_change": -3
     },
-    "entry_window": "9:35 to 9:40 AM ET, at the live XSP level, not the official open print"
+    "entry_window": "9:35 to 9:40 AM ET, at the live XSP level, not the official open print",
+    "one_wide": {
+      "distances_below": [
+        0,
+        1,
+        2
+      ],
+      "target_credit": [
+        40,
+        50
+      ],
+      "safety": 4,
+      "note": "User's main trade (2026-12-10): $1-wide bull put, credit about $40-50, max loss the rest of $100. Picks the strike furthest below XSP whose VIX1D fair credit reaches max(break-even + fees + $4, $40)."
+    }
   }
 }

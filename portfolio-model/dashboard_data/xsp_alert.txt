@@ -1,7 +1,5 @@
-XSP 2026-12-07: LOOK. 50-delta bull put spread, expires today.
-SPY premarket 725.22 at 09:10 ET (-0.39% vs 728.08 close). VIX 21.67 (yesterday +0.18 points close minus open). VIX1D 21.00. XSP about 726.84.
-Sell 9:35 to 9:40 AM ET, at the live XSP level, not the official open print. Short strike is the one nearest the live XSP price (about 727); adjust if XSP has moved.
-Days like today since 2010 (VIX 20 to 30, 952 days):
-- $2 wide, sell 727P / buy 725P: accept only a credit of $82 or more (break-even $75). Kept in full 57% of days, full loss 32%, most you can lose about $118; fair credit from VIX1D about $94.
-- $3 wide, sell 727P / buy 724P: accept only a credit of $112 or more (break-even $105). Kept in full 57% of days, full loss 28%, most you can lose about $188; fair credit from VIX1D about $134.
-If the mid price is below the minimum credit, it makes no sense: skip it. Needs spread approval; a cash account usually cannot sell spreads. Statistical pattern, not investment advice.
+XSP 2026-12-10: SKIP. 50-delta bull put spread, expires today.
+SPY premarket 717.33 at 09:10 ET (-1.02% vs 724.75 close). VIX 20.73 (yesterday -1.98 points close minus open). VIX1D 22.54. XSP about 718.38.
+Makes no sense today:
+- SPY is -1.02% versus yesterday's close in premarket: after gaps down of 0.5% or more the $2 break-even rose to $82 to $88
+Do not sell the spread today.

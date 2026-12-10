@@ -126,7 +126,34 @@ def build(cfg: dict) -> dict:
             "max_loss": round(w * 100 - min_credit, 2),
         })
 
+    # $1-wide spreads (user's main trade, 2026-12-10): credit about $40-50, risk the rest of $100.
+    ow = xc.get("one_wide", {})
+    one = []
+    for dpts in ow.get("distances_below", [0, 1, 2]):
+        K = short_k - dpts
+        pay = np.clip((K - xsp_est * (1 + like.r.values)), 0, 1) * 100
+        be = float(pay.mean())
+        min_c = math.ceil(be + xc["fees_per_spread"] + ow.get("safety", 4))
+        fair = _put_spread_bs(xsp_est, K, 1, v1d_prev / 100) if math.isfinite(v1d_prev) else float("nan")
+        one.append({"short_strike": K, "long_strike": K - 1, "below": dpts,
+                    "keep_pct": round(float((pay == 0).mean() * 100), 1),
+                    "full_loss_pct": round(float((pay >= 99.9).mean() * 100), 1),
+                    "break_even": round(be, 1), "min_credit": min_c,
+                    "vix1d_fair_credit": None if not math.isfinite(fair) else round(fair, 1)})
+    lo_t, hi_t = ow.get("target_credit", [40, 50])
+    pick = None
+    for o in sorted(one, key=lambda o: -o["below"]):      # furthest strike whose fair credit reaches the target
+        need = max(o["min_credit"], lo_t)
+        if o["vix1d_fair_credit"] is not None and o["vix1d_fair_credit"] >= need:
+            pick = dict(o, accept=need); break
+    if pick is None and one:
+        o = min(one, key=lambda o: o["below"]); pick = dict(o, accept=max(o["min_credit"], lo_t))
+    for o in one:
+        c = max(o["min_credit"], lo_t)
+        o["profit_pct_at_accept"] = round(float(((c - np.clip((o["short_strike"] - xsp_est * (1 + like.r.values)), 0, 1) * 100 - xc["fees_per_spread"]) > 0).mean() * 100), 1)
+
     return {
+        "one_wide": one, "one_wide_pick": pick, "one_wide_target": [lo_t, hi_t],
         "run_at": now.strftime("%Y-%m-%d %H:%M ET"), "date": str(now.date()), "status": status, "reasons": reasons,
         "prev_day": str(prev_day.date()), "spy_prev_close": round(prev_close, 2),
         "spy_premarket": pm_price, "premarket_time": pm_time, "premarket_gap_pct": None if not math.isfinite(gap) else round(gap, 2),
@@ -151,7 +178,19 @@ def message(a: dict) -> str:
         lines = [head, "Makes no sense today:"] + [f"- {r}" for r in a["reasons"]]
         lines.append("Do not sell the spread today.")
         return "\n".join(lines)
-    lines = [head, f"Sell {a['entry_window']}. Short strike is the one nearest the live XSP price (about {a['spreads'][0]['short_strike']}); adjust if XSP has moved.",
+    p = a.get("one_wide_pick")
+    one_lines = []
+    if p:
+        lo_t, hi_t = a["one_wide_target"]
+        one_lines.append(f"$1-wide (target credit ${lo_t}-{hi_t}, risk the rest of $100): sell {p['short_strike']}P / buy {p['long_strike']}P "
+                         f"({p['below']} below XSP) only at ${p['accept']} or more, limit order at the mid. "
+                         f"Most you can lose about ${100 - p['accept']}. Kept in full {p['keep_pct']:.0f}% of days like today, profitable "
+                         f"{next(o['profit_pct_at_accept'] for o in a['one_wide'] if o['below'] == p['below']):.0f}% at that credit.")
+        for o in a["one_wide"]:
+            fair = f", fair from VIX1D about ${o['vix1d_fair_credit']:.0f}" if o["vix1d_fair_credit"] is not None else ""
+            one_lines.append(f"  - {o['short_strike']}/{o['long_strike']} ({o['below']} below): break-even ${o['break_even']:.0f}, accept ${max(o['min_credit'], lo_t)}+, "
+                             f"kept {o['keep_pct']:.0f}%, full loss {o['full_loss_pct']:.0f}%{fair}.")
+    lines = [head] + one_lines + [f"Sell {a['entry_window']}. Short strike is the one nearest the live XSP price (about {a['spreads'][0]['short_strike']}); adjust if XSP has moved.",
              f"Days like today since 2010 (VIX {a['vix_bucket']}, {a['history_days']} days):"]
     for s in a["spreads"]:
         fair = f"; fair credit from VIX1D about ${s['vix1d_fair_credit']:.0f}" if s["vix1d_fair_credit"] is not None else ""
