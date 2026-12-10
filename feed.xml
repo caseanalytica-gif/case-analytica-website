@@ -6,7 +6,14 @@
     <description>Reporting on New York's criminal courts, prisons and parole.</description>
     <language>en-us</language>
     <atom:link href="https://www.caseanalytica.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 20 Nov 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <item>
+      <title>New York Issued 47% Fewer Certificates of Relief in 2025 Than in 2018. State Prison Releases Fell 55%.</title>
+      <link>https://www.caseanalytica.com/articles/certificate-of-relief-counts-fell-since-2018-dcjs-ny.html</link>
+      <guid isPermaLink="true">https://www.caseanalytica.com/articles/certificate-of-relief-counts-fell-since-2018-dcjs-ny.html</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
+      <description>DCJS counted 5,260 Certificates of Relief in 2018 and 2,777 in 2025, while DOCCS prison releases fell from 21,603 to 9,798. What the counts show, what DCJS said about them, and what they cannot tell you.</description>
+    </item>
     <item>
       <title>The Rikers Plan Sets 2032 for Closing. The Number That Decides It Is Who Gets Held</title>
       <link>https://www.caseanalytica.com/articles/rikers-closure-plan-2032-population-target-ny.html</link>
@@ -209,13 +216,6 @@
       <guid isPermaLink="true">https://www.caseanalytica.com/articles/second-look-act-ny-resentencing-explained.html</guid>
       <pubDate>Sat, 05 Sep 2026 12:00:00 +0000</pubDate>
       <description>S158 would let someone who served at least ten years ask a different judge to reduce their sentence. It passed the Senate Codes Committee 9-4 in May 2026, the furthest it&#x27;s gotten since first introduced in 2021. Here&#x27;s what the bill actually requires.</description>
-    </item>
-    <item>
-      <title>The Coalition That Won Clean Slate Isn&#x27;t Publicly Fighting to Finish It</title>
-      <link>https://www.caseanalytica.com/articles/clean-slate-coalition-implementation-advocacy-gap-ny.html</link>
-      <guid isPermaLink="true">https://www.caseanalytica.com/articles/clean-slate-coalition-implementation-advocacy-gap-ny.html</guid>
-      <pubDate>Fri, 04 Sep 2026 12:00:00 +0000</pubDate>
-      <description>The groups that spent four years passing New York&#x27;s Clean Slate Act have moved their public campaigns to other bills. Here&#x27;s what their own 2026 priorities say, and what&#x27;s at stake if implementation pressure doesn&#x27;t pick back up.</description>
     </item>
   </channel>
 </rss>

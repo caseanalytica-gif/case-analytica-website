@@ -346,6 +346,14 @@ const ARTICLES = [
     imageCredit: "Photo: Cdogsimmons, Wikimedia Commons, public domain"
   },
   {
+    slug: "certificate-of-relief-counts-fell-since-2018-dcjs-ny",
+    title: "New York Issued 47% Fewer Certificates of Relief in 2025 Than in 2018. State Prison Releases Fell 55%.",
+    category: "System",
+    stage: "system",
+    date: "2026-12-10",
+    excerpt: "DCJS counted 5,260 Certificates of Relief in 2018 and 2,777 in 2025, while DOCCS prison releases fell from 21,603 to 9,798. What the counts show, what DCJS said about them, and what they cannot tell you."
+  },
+  {
     slug: "nypd-disbands-srg-protest-arrest-process-ny",
     title: "The NYPD Is Disbanding the Unit That Polices Protests. What Happens to Someone It Arrests Does Not Change",
     category: "Rights & Process",
