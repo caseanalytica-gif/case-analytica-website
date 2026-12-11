@@ -86,8 +86,8 @@ the week on the correct, official closing numbers:
    No alert, no email. Removes screenshot selection bias.
 7. **4:17 PM ET weekdays, "XSP nightly calibration report"**
    (`trig_017XmC6BMoXn4s9aJjtYpRxr`): fills the day's snapshot results,
-   scores forecasts (Brier vs base rate) with calibration.py, emails the
-   report. The 10:02/11:02 task (5) now also adds an "Events today:" line
+   scores forecasts (Brier vs base rate) with calibration.py. Email and
+   push off at the user's request (2026-12-11); read the report on ask. The 10:02/11:02 task (5) now also adds an "Events today:" line
    from a news and calendar search. First reading 2026-12-11 (20
    snapshots): under-$1 calls doubled 35% vs 46% predicted, puts 53% vs
    34%; real ATM straddle 1.12x the VIX1D estimate.
@@ -365,9 +365,13 @@ answer and the numbers.
 - If the user's pictures are not there yet, run the day's checks anyway and
   score the pictures as soon as they arrive (uploads can lag the message).
   On Yahoo rate-limit days the user's screenshots are the only real quotes.
-- Send every analysis report to ijafri308@gmail.com and to the user's own
-  address, caseanalytica@gmail.com (asked 2026-12-07 and 2026-12-11).
-  Gmail can send since 2026-12-11; if a send fails, say so. Scheduled alerts go only to the account owner; the
+- Email only trade suggestions (asked 2026-12-11), to ijafri308@gmail.com
+  and caseanalytica@gmail.com: a specific option or spread to place, with
+  the price limit, the exit and the size. No email for no-trade results,
+  research, memory changes or anything else. If a send fails, say so.
+- The user sends real-time XSP same-day chain screenshots at about 9:45
+  and 10:00 AM ET. Score each at once with the xsp-quote-check skill.
+  Scheduled alerts go only to the account owner; the
   user can forward them with a Gmail filter.
 - If the session starts in a new container, rebuild portfolio-model/venv
   first; the Mac-folder zip copy lives only in the scratchpad and is lost.
