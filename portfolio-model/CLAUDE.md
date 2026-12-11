@@ -354,9 +354,9 @@ answer and the numbers.
 - If the user's pictures are not there yet, run the day's checks anyway and
   score the pictures as soon as they arrive (uploads can lag the message).
   On Yahoo rate-limit days the user's screenshots are the only real quotes.
-- Send every analysis report also to ijafri308@gmail.com (asked
-  2026-12-07) once Gmail is connected with send permission; until then say
-  it could not be sent. Scheduled alerts go only to the account owner; the
+- Send every analysis report to ijafri308@gmail.com and to the user's own
+  address, caseanalytica@gmail.com (asked 2026-12-07 and 2026-12-11).
+  Gmail can send since 2026-12-11; if a send fails, say so. Scheduled alerts go only to the account owner; the
   user can forward them with a Gmail filter.
 - If the session starts in a new container, rebuild portfolio-model/venv
   first; the Mac-folder zip copy lives only in the scratchpad and is lost.
