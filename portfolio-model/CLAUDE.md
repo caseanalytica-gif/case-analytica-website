@@ -85,7 +85,7 @@ the week on the correct, official closing numbers:
    --source "scheduled log" and writes the real chain to the quote log.
    No alert, no email. Removes screenshot selection bias.
 7. **4:17 PM ET weekdays, "XSP nightly calibration report"**
-   (`trig_017XmC6BMoXn4s9aJjtYpRxr`): fills the day's snapshot results,
+   (`trig_019TWkdcEiyRxDicgyvyUKMb`): fills the day's snapshot results,
    scores forecasts (Brier vs base rate) with calibration.py. Email and
    push off at the user's request (2026-12-11); read the report on ask. The 10:02/11:02 task (5) now also adds an "Events today:" line
    from a news and calendar search. First reading 2026-12-11 (20
