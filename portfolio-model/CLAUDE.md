@@ -264,6 +264,15 @@ Monday-open entries: do not reintroduce them.
   0.63, return lower), 12-month momentum rotation (other lookbacks worse,
   equal weight better), GLD 80-day breakout (p 0.38). Jumps: SPY drops
   beyond 2 VIX-implied sd on 0.6% of days vs 2.3% expected.
+- Stop/target grid on same-day XSP options (2026-12-11; 1,388 entries at
+  10:30/11:30, Feb 2024 to Dec 2026, VIX1D-calibrated prices, $0.02 slip
+  each way, $1.30 fees, hourly paths): 75% stop / 75% target lost 25-36% a
+  trade on under-$1 options (stopped out 71%). Every stop (-25/-50/-75%)
+  was worse than none, in every row, both halves, all four option types.
+  Wider targets beat narrower; picked on the first half, the best setting
+  failed the second (+3.5% to -12.3%). Under-$1 puts held to the close
+  +63%, all from 10 crash days of 688 (without them -14 option-$): crash
+  insurance, not a plan. Use size, not stops.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
