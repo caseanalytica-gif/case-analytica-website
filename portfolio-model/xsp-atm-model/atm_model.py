@@ -376,6 +376,7 @@ def log_row(a: dict) -> dict:
         "chain_near": a["chain_near"], "xsp_close": None,
         "under1_call": a["under1_best"].get("call"), "under1_put": a["under1_best"].get("put"),
         "gamma": a.get("gamma"),
+        "source": SOURCE,
     }
 
 
@@ -586,6 +587,9 @@ def score_chain(csv_path, hhmm):
         pb = max(cands, key=lambda o: o["p_double"]); eb = max(cands, key=lambda o: o["edge_pct"])
         print(f"Most likely to double: {pb['side']} {pb['strike']} ({pb['p_double']:.0f}%). Best edge: {eb['side']} {eb['strike']} ({eb['edge_pct']:+.0f}%).")
     print(f"\nATM {K0}: call ask {r.ask_c:.2f} fair {fc:.2f} ({(fc/r.ask_c-1)*100:+.0f}%, {fc1-fc:+.2f}/pt); put ask {r.ask_p:.2f} fair {fp:.2f} ({(fp/r.ask_p-1)*100:+.0f}%, {fp1-fp:+.2f}/pt)")
+
+
+SOURCE = sys.argv[sys.argv.index("--source") + 1] if "--source" in sys.argv else "scheduled alert"
 
 
 def main():
