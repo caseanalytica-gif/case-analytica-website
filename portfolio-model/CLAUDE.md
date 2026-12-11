@@ -80,6 +80,17 @@ the week on the correct, official closing numbers:
    line says how fair moves per XSP point. Retries the Yahoo chain for 3
    minutes (Cboe blocks automated clients). Writes each snapshot to the
    quote log and fills in earlier closes. Does not touch the dashboard.
+6. **9:47 AM, 12:47 PM, 2:47 PM ET weekdays, "XSP chain log (fixed
+   times)"** (`trig_01UtNCfhS69YirSZk3c9Bgmi`): runs atm_model.py
+   --source "scheduled log" and writes the real chain to the quote log.
+   No alert, no email. Removes screenshot selection bias.
+7. **4:17 PM ET weekdays, "XSP nightly calibration report"**
+   (`trig_017XmC6BMoXn4s9aJjtYpRxr`): fills the day's snapshot results,
+   scores forecasts (Brier vs base rate) with calibration.py, emails the
+   report. The 10:02/11:02 task (5) now also adds an "Events today:" line
+   from a news and calendar search. First reading 2026-12-11 (20
+   snapshots): under-$1 calls doubled 35% vs 46% predicted, puts 53% vs
+   34%; real ATM straddle 1.12x the VIX1D estimate.
 
 The two Friday runs use `main.py --refresh`, upload the new `vix_model_data.json` to the
 dashboard, repoint every dataset at it in one batch, and delete the old file.
