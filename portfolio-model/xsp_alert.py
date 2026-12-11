@@ -74,6 +74,10 @@ def build(cfg: dict) -> dict:
     vprev = vix_c[vix_c.index <= prev_day]
     vix_prev = float(vprev.iloc[-1])
     vix_chg = float(vprev.iloc[-1] - vix_o.reindex(vprev.index).iloc[-1])
+    # Trend caution (videos set 5, 2026-12-11): with VIX 20-30 and SPY below its
+    # 200-day average, the $1 bull put averaged +$2.3 vs +$11.0 above it since 2010.
+    spy_ma200 = float(spy_done.Close.rolling(200).mean().iloc[-1])
+    trend_caution = prev_close < spy_ma200 and 20 <= vix_prev < 30
     v1d_prev = float(v1d[v1d.index <= prev_day].iloc[-1]) if len(v1d) else float("nan")
     xsp_prev = float(xsp[xsp.index <= prev_day].iloc[-1]) if len(xsp) else prev_close
 
@@ -154,6 +158,7 @@ def build(cfg: dict) -> dict:
 
     return {
         "one_wide": one, "one_wide_pick": pick, "one_wide_target": [lo_t, hi_t],
+        "spy_ma200": round(spy_ma200, 2), "trend_caution": bool(trend_caution),
         "run_at": now.strftime("%Y-%m-%d %H:%M ET"), "date": str(now.date()), "status": status, "reasons": reasons,
         "prev_day": str(prev_day.date()), "spy_prev_close": round(prev_close, 2),
         "spy_premarket": pm_price, "premarket_time": pm_time, "premarket_gap_pct": None if not math.isfinite(gap) else round(gap, 2),
@@ -190,6 +195,10 @@ def message(a: dict) -> str:
             fair = f", fair from VIX1D about ${o['vix1d_fair_credit']:.0f}" if o["vix1d_fair_credit"] is not None else ""
             one_lines.append(f"  - {o['short_strike']}/{o['long_strike']} ({o['below']} below): break-even ${o['break_even']:.0f}, accept ${max(o['min_credit'], lo_t)}+, "
                              f"kept {o['keep_pct']:.0f}%, full loss {o['full_loss_pct']:.0f}%{fair}.")
+    if a.get("trend_caution"):
+        one_lines.insert(0, f"TREND CAUTION: SPY closed {a['spy_prev_close']:.2f}, below its 200-day average {a['spy_ma200']:.2f}, with VIX "
+                            f"{a['vix_prev']:.2f}. Since 2010 the $1 spread averaged about +$2 a spread on days like this, against +$11 "
+                            f"above the average (kept 58% vs 66%). Trade one spread at most, at the mid only, or skip.")
     lines = [head] + one_lines + [f"Sell {a['entry_window']}. Short strike is the one nearest the live XSP price (about {a['spreads'][0]['short_strike']}); adjust if XSP has moved.",
              f"Days like today since 2010 (VIX {a['vix_bucket']}, {a['history_days']} days):"]
     for s in a["spreads"]:

@@ -254,6 +254,16 @@ Monday-open entries: do not reintroduce them.
   +0.28%, p 0.24-0.27). As a risk switch it cut drawdown -32% to -19% but
   Sharpe fell 0.91 to 0.72; vol targeting does better. Market maker video:
   real moves run below implied, already in the model.
+- Videos set 5 (2026-12-11): backtest overfitting, Brownian motion, jump
+  diffusion (concepts, already in the method); "every quant strategy".
+  Trend filter on the $1 bull put (1 below, non-SKIP since 2010, credit at
+  0.8x prior-VIX fair): VIX 20-30 with SPY above its 200-day average +$11.0
+  (477 days, halves 10.6/11.4), below it +$2.3 (278 days, halves 2.6/2.0),
+  kept 66% vs 58%. VIX 12-20 shows no penalty. Not adopted: 200-day filter
+  on the weekly -5 rule (halves disagree), golden cross (Sharpe 0.73 vs
+  0.63, return lower), 12-month momentum rotation (other lookbacks worse,
+  equal weight better), GLD 80-day breakout (p 0.38). Jumps: SPY drops
+  beyond 2 VIX-implied sd on 0.6% of days vs 2.3% expected.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
