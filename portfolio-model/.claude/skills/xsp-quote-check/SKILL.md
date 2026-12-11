@@ -57,6 +57,14 @@ description: Use when the user pastes or screenshots live XSP option quotes or a
 9. Read dashboard_data/xsp_alert.json for today (run xsp_alert.py if
    stale). If SKIP, say so first. Otherwise credit at the mid vs
    min_credit; "SELL at $X or better" or "SKIP". Needs spread approval.
+9b. The user's main trade is the $1-wide bull put at a $40-50 credit.
+   From a chain screenshot, give each $1 spread's mid credit (short put
+   mid minus long put mid) for the strikes at, 1 and 2 below XSP, the
+   "accept at least" from the 9:20 alert, and a verdict. The natural price
+   (bid minus ask) is usually $5-10 worse: say to work a limit at the mid.
+9c. If the screenshot shows open interest, compute the gamma reading:
+   calls/puts OI within 15 points of XSP and the biggest call strike above
+   price; log it under "gamma" in the quote log (logged, not a rule).
 
 ## Reviewing a trade the user made
 10. Read entry, exit and times from the chart. Find what that day's

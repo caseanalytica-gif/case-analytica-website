@@ -241,6 +241,12 @@ Monday-open entries: do not reintroduce them.
   5-minute and hourly +100% hit rates matched (49% vs 47%). First scored
   log days: 5 of 7 under-$1 calls the model passed on touched +100% on
   12/1-12/2 rallies, 1 of 6 puts; three days, not yet evidence.
+- Tested 2026-12-10 and not adopted: a +/-$1 bracket on same-day XSP
+  options over $2 hit +$1 first on about 42% of days, avg -$15 a contract
+  (2 years hourly; 60 days 5-minute: following the morning direction 52-53%,
+  +$3 to +$6). $100 a day in options: at real quote levels (15% richer
+  than VIX1D) buying loses about $8 a day and selling the $1 bull put
+  makes about $8; a $100 daily gain is not achievable.
 - Hidden Markov regime model (videos set 4, 2026-12-03), tested and not
   adopted: 2-state calm/wild fit on SPY daily, walk-forward 2013-2026 (725
   weeks). Regimes are real (calm 0.61%/day, wild 1.70%, wild spell about
@@ -321,6 +327,12 @@ answer and the numbers.
 - If the user's pictures are not there yet, run the day's checks anyway and
   score the pictures as soon as they arrive (uploads can lag the message).
   On Yahoo rate-limit days the user's screenshots are the only real quotes.
+- Send every analysis report also to ijafri308@gmail.com (asked
+  2026-12-07) once Gmail is connected with send permission; until then say
+  it could not be sent. Scheduled alerts go only to the account owner; the
+  user can forward them with a Gmail filter.
+- If the session starts in a new container, rebuild portfolio-model/venv
+  first; the Mac-folder zip copy lives only in the scratchpad and is lost.
 
 ## Running it
 
