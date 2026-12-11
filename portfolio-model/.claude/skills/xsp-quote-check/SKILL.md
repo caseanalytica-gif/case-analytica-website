@@ -71,6 +71,18 @@ description: Use when the user pastes or screenshots live XSP option quotes or a
    scheduled alert said. Price fair at the live XSP level at entry, judge
    on the user's exit, and add the snapshot to the quote log.
 
+## Trade suggestion email
+10b. The user sends real-time screenshots at about 9:45 and 10:00 AM ET.
+   Score each at once. Email only when a trade qualifies (an under-$1
+   option at UPSIDE, a $1 bull put at or above its "accept at least"
+   credit, or a weekly rule firing), to ijafri308@gmail.com and
+   caseanalytica@gmail.com, subject "XSP trade: <option> <date> <time>".
+   Body: the option or spread, the price limit, the exit (+100% sell
+   price or hold), the size (about 3% of the account for an option buy,
+   one spread per $100 for the bull put), the trend caution if it
+   applies, and "Statistical pattern, not investment advice." No email
+   for no-trade results. If the send fails, say so in chat.
+
 ## Always
 11. Lead with the verdict and the numbers. One snapshot is not an edge.
    "No trade" is a valid answer. No em dashes, no exclamation points.
