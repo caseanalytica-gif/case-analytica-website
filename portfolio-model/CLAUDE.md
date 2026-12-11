@@ -273,6 +273,14 @@ Monday-open entries: do not reintroduce them.
   failed the second (+3.5% to -12.3%). Under-$1 puts held to the close
   +63%, all from 10 crash days of 688 (without them -14 option-$): crash
   insurance, not a plan. Use size, not stops.
+- Opening burst test (2026-12-11; 694 days, buy ATM at 9:30, sell 10:30,
+  VIX1D re-priced): the first hour carries 22% of the day's variance vs 15%
+  uniform, but real quotes near the open ran 17-37% richer than the VIX1D
+  estimate (user screenshots 12/2-12/10), so the burst is priced. Gap
+  direction looked strong on ^GSPC (57-65%, +19-33% a trade) but that was
+  the stale index open print; on SPY's traded open it was 51% (p 0.62),
+  +2.5% at $0.05 slip and -7% to -9% at $0.15. Never test the open on
+  index prints. No opening trade.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
