@@ -30,5 +30,16 @@
   "max_entry": 1.0,
   "min_entry": 0.1,
   "target_gain_pct": 100,
-  "under1_note": "User rule 2026-12-01: only options with an ask of $1.00 or less; exit when the option doubles (+100%), else at the close. min_entry 0.10 skips options too far out to price."
+  "under1_note": "User rule 2026-12-01: only options with an ask of $1.00 or less; exit when the option doubles (+100%), else at the close. min_entry 0.10 skips options too far out to price.",
+  "regime_scale": {
+    "vix_lo": 20,
+    "vix_hi": 30,
+    "scale": 1.23,
+    "note": "Fix A (2026-12-16): with VIX 20-30 and SPY below its 200-day average, SPY open-to-close moves ran 23% larger relative to VIX than above it (sd 0.75 vs 0.61, 964 days since 2001, both halves). The alert shows the under-$1 scan at this larger size beside the normal one. It never flags a trade on the larger size alone: on 12/15 it would have flagged calls that lost. Source for fix C: the 25-year daily study, since hourly history is only 2 years."
+  },
+  "shadow_calibration": {
+    "file": "output/log_calibration.json",
+    "min_snapshots": 30,
+    "note": "Fix B (2026-12-16): calibration.py fits real exit value / model exit value for under-$1 calls and puts from the quote log. Shown as a shadow edge only; it may flag a trade only after min_snapshots that include both up and down weeks, and only after the user approves."
+  }
 }

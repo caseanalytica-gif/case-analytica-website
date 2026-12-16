@@ -36,6 +36,16 @@ description: Use when the user pastes or screenshots live XSP option quotes or a
    trigger the weekly rules: SPY/SSO at VIX <= Monday open - 5, SVOL at
    VIX >= 20 with the Difference negative, nothing in between; size any
    SPY/SSO/SVOL trade as one position.
+6b. Events (fix D): before giving the verdict, run one web search for
+   today's market news and calendar (Fed decision or speakers, CPI, jobs,
+   PPI, mega-cap earnings, a shock like an oil move). If anything is
+   scheduled or moving the market, say so in an "Events today:" line and
+   size down or skip; the model's history treats every day as normal.
+6c. Regime and shadow lines (fixes A and B): the scorer prints a REGIME
+   line on VIX 20-30 days with SPY below its 200-day average, and a
+   log-calibrated shadow edge. Report both, but the verdict and any email
+   come only from the normal edge. Never flag a call or put on the larger
+   move size or the shadow edge alone.
 7. Add the snapshot to the quote log (artifact
    https://claude.ai/artifact/TxFpYgXUtituqcCqxMiewo, collection "quotes",
    doc id YYYY-MM-DD_HHMM, source "user screenshot").
@@ -62,9 +72,12 @@ description: Use when the user pastes or screenshots live XSP option quotes or a
    mid minus long put mid) for the strikes at, 1 and 2 below XSP, the
    "accept at least" from the 9:20 alert, and a verdict. The natural price
    (bid minus ask) is usually $5-10 worse: say to work a limit at the mid.
-9c. If the screenshot shows open interest, compute the gamma reading:
-   calls/puts OI within 15 points of XSP and the biggest call strike above
-   price; log it under "gamma" in the quote log (logged, not a rule).
+9c. Gamma (fix E): take the calls/puts open-interest reading from the
+   latest scheduled-log snapshot in the quote log (full chain), not from
+   the screenshot, which shows only about 17 strikes and can give the
+   wrong sign (12/15: screenshot 1.54 calls over puts, full chain 0.43).
+   If you also compute the screenshot window, label it "screenshot strikes
+   only". Logged, not a rule.
 
 ## Reviewing a trade the user made
 10. Read entry, exit and times from the chart. Find what that day's

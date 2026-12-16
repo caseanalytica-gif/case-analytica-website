@@ -265,6 +265,70 @@ def forward_from_chain(m, S_guess):
     return float(f.median())
 
 
+def regime_now(vix_prev, day):
+    """Fix A: True when VIX closed 20-30 and SPY closed below its 200-day average the day before."""
+    rc = CFG.get("regime_scale")
+    if not rc or not (rc["vix_lo"] <= vix_prev < rc["vix_hi"]):
+        return False
+    try:
+        sp = _dl("SPY", period="2y")
+        sp.index = pd.to_datetime(sp.index).date
+        c = sp["Close"]; ma = c.rolling(200).mean()
+        prev = c[c.index < day]
+        return bool(float(prev.iloc[-1]) < float(ma[ma.index < day].iloc[-1]))
+    except Exception:
+        return False
+
+
+def scaled(b, k):
+    """History bucket with every move to the close and every path scaled by k."""
+    b = b.copy()
+    b["z"] = b.z * k
+    b["path"] = [[(a * k, c * k, t) for a, c, t in p] for p in b.path]
+    return b
+
+
+def regime_scan(b, S, K0, sig, st, h, m, est_fn, vix_prev, day):
+    """Under-$1 scan at the regime's larger move size, or None outside the regime."""
+    if not regime_now(vix_prev, day):
+        return None
+    k = CFG["regime_scale"]["scale"]
+    best, _ = scan_under(scaled(b, k), S, K0, sig, st, h, m, est_fn)
+    return {"scale": k, "call": best.get("call"), "put": best.get("put")}
+
+
+def shadow_calibration():
+    """Fix B: log-fitted exit multipliers per side, or {} if none fitted yet."""
+    sc = CFG.get("shadow_calibration")
+    try:
+        return json.loads((BASE / sc["file"]).read_text()) if sc else {}
+    except Exception:
+        return {}
+
+
+def shadow_lines(best, regime):
+    out = []
+    if regime:
+        def f(n):
+            o = regime.get(n)
+            return f"{n} {o['strike']} at ${o['ask']:.2f}: doubles {o['p_double']:.0f}%, edge {o['edge_pct']:+.0f}%" if o else f"{n}: none"
+        out.append(f"REGIME: VIX 20-30 with SPY below its 200-day average. Since 2001 these days moved {regime['scale']:.2f}x what VIX implies, "
+                   f"both ways. At that size: best {f('call')}; best {f('put')}. Verdicts above use the normal size; "
+                   f"the larger size alone never flags a trade. Direction is still a coin flip (no tested signal).")
+    cal = shadow_calibration()
+    fee2 = 2 * CFG["fees_per_contract"] / 100
+    parts = []
+    for n in ("call", "put"):
+        o, c = best.get(n), cal.get(n)
+        if o and c and c.get("n"):
+            e = (o["exit_value"] * c["mult"] - fee2) / o["ask"] - 1
+            parts.append(f"{n} {o['strike']} edge {e*100:+.0f}% (log x{c['mult']:.2f}, {c['n']} snapshots)")
+    if parts:
+        need = CFG["shadow_calibration"]["min_snapshots"]
+        out.append("Log-calibrated (shadow, not a signal until " + str(need) + "+ snapshots over up and down weeks): " + "; ".join(parts) + ".")
+    return out
+
+
 def live() -> dict:
     now = datetime.now(ET)
     x = _dl("^XSP", period="1d", interval="1m")
@@ -337,6 +401,7 @@ def live() -> dict:
     g = price_st(S, K, st_use, h)
     est_fn = lambda k, c: price_st(S, k, st_v, h)["call" if c else "put"]
     best, scan = scan_under(b, S, K, sig, st_use, h, m if q else None, est_fn)
+    regime = regime_scan(b, S, K, sig, st_use, h, m if q else None, est_fn, vix_prev, now.date())
     near = [] if m is None else [
         {"strike": float(r.strike), "call_bid": float(r.bid_c), "call_ask": float(r.ask_c),
          "put_bid": float(r.bid_p), "put_ask": float(r.ask_p)}
@@ -356,7 +421,7 @@ def live() -> dict:
         "realized_vs_implied": round(float(np.abs(b.z).mean() / math.sqrt(2 / math.pi)), 2),
         "up_share": round(float((b.z > 0).mean() * 100), 1),
         "call": sides["call"], "put": sides["put"], "chain_near": near,
-        "under1_best": best, "under1_all": scan, "gamma": gamma_read(S),
+        "under1_best": best, "under1_all": scan, "gamma": gamma_read(S), "regime": regime,
     }
 
 
@@ -424,6 +489,7 @@ def message(a: dict) -> str:
         f"Under ${CFG['max_entry']:.2f}, exit at +{CFG['target_gain_pct']:.0f}% or the close:",
         uline("call", ub.get("call")),
         uline("put", ub.get("put")),
+        *shadow_lines(ub, a.get("regime")),
         "At the money:",
         f"Quotes: {a['quotes']}; Yahoo runs about 15 minutes behind, so prices are as of {a['price_time']}: XSP {a['xsp']:.2f} {'from the option prices (index print ' + format(a['xsp_index'], '.2f') + '), option IV ' + str(a['option_iv_broker_style']) + '%' if a['option_iv_broker_style'] is not None else '(index print)'}, VIX1D {a['vix1d']:.2f} (now {a['xsp_now']:.2f} and {a['vix1d_now']:.2f}). Open {a['xsp_open']:.2f}, VIX yesterday {a['vix_prev']:.2f}, {a['hours_left']:.1f} hours to the close.",
         f"Expected move to the close: {a['expected_move']:.2f} points (1 std dev). Video formula: ATM call or put about ${a['video_atm']:.2f}, straddle about ${a['video_straddle']:.2f}.",
@@ -575,6 +641,7 @@ def score_chain(csv_path, hhmm):
     sig = iv / 100 * math.sqrt(h / HPY)
     b, label = bucket(history(), vix_prev, S >= op)
     best, allc = scan_under(b, S, K0, sig, st, h, ch, None)
+    regime = regime_scan(b, S, K0, sig, st, h, ch, None, vix_prev, now.date())
     fc, fp, _ = fair(b.z.values, S, K0, sig); fc1, fp1, _ = fair(b.z.values, S + 1, K0, sig)
     r = near[near.strike == K0].iloc[0]
     print(f"XSP {S:.2f} from the options at {hhmm} (open {op:.2f}), {h:.1f} h left, VIX1D {iv:.2f}, VIX prev {vix_prev:.2f}")
@@ -586,6 +653,8 @@ def score_chain(csv_path, hhmm):
     if cands:
         pb = max(cands, key=lambda o: o["p_double"]); eb = max(cands, key=lambda o: o["edge_pct"])
         print(f"Most likely to double: {pb['side']} {pb['strike']} ({pb['p_double']:.0f}%). Best edge: {eb['side']} {eb['strike']} ({eb['edge_pct']:+.0f}%).")
+    for ln in shadow_lines(best, regime):
+        print(ln)
     print(f"\nATM {K0}: call ask {r.ask_c:.2f} fair {fc:.2f} ({(fc/r.ask_c-1)*100:+.0f}%, {fc1-fc:+.2f}/pt); put ask {r.ask_p:.2f} fair {fp:.2f} ({(fp/r.ask_p-1)*100:+.0f}%, {fp1-fp:+.2f}/pt)")
 
 

@@ -109,6 +109,30 @@ def forecasts_section(rows):
     return lines, updates
 
 
+def fit_shadow(rows):
+    """Fix B: real exit value / model exit value for the logged under-$1 call and put.
+    Written to output/log_calibration.json; the alert shows it as a shadow edge only."""
+    out, lines = {}, []
+    for side, key in (("call", "under1_call"), ("put", "under1_put")):
+        pr = []
+        for r in rows:
+            o, res = r.get(key), r.get(key + "_result")
+            mv = (o or {}).get("exit_value", (o or {}).get("avg_exit"))
+            if o and res and mv and o.get("ask"):
+                pr.append((str(r.get("id", ""))[:10], o["ask"] * (1 + res["exit_pct"] / 100), mv))
+        if not pr:
+            continue
+        real, model = np.array([x[1] for x in pr]), np.array([x[2] for x in pr])
+        h = len(pr) // 2
+        m1 = real[:h].sum() / model[:h].sum() if h else float("nan")
+        m2 = real[h:].sum() / model[h:].sum()
+        out[side] = {"mult": round(float(real.sum() / model.sum()), 3), "n": len(pr), "days": len({x[0] for x in pr}),
+                     "halves": [round(float(m1), 3), round(float(m2), 3)]}
+        lines.append(f"- Shadow fit, under-$1 {side}s: real exit {out[side]['mult']:.2f}x the model's ({len(pr)} snapshots, "
+                     f"{out[side]['days']} days, halves {m1:.2f}/{m2:.2f}). Shadow only.")
+    return out, lines
+
+
 def main():
     qdir, fdir = sys.argv[1], sys.argv[2]
     q, f = load(qdir), load(fdir)
@@ -117,7 +141,9 @@ def main():
     (BASE / "output" / "forecast_updates.json").write_text(json.dumps(updates, indent=1))
     now = datetime.now(ET)
     print(f"XSP calibration report {now:%Y-%m-%d %H:%M} ET")
-    for ln in quotes_section(q) + [""] + flines:
+    cal, clines = fit_shadow(q)
+    (BASE / "output" / "log_calibration.json").write_text(json.dumps(cal, indent=1))
+    for ln in quotes_section(q) + clines + [""] + flines:
         print(ln)
     print("Judged on real logged quotes and closes. Statistical pattern, not investment advice.")
 

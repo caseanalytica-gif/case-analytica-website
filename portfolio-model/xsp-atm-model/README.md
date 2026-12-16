@@ -106,6 +106,30 @@ was tested through round SPX strikes, where open interest clusters:
   $1.40 vs fair $1.77 (UPSIDE), 735 put ask $1.85 vs fair $1.73.
 - Half days (1:00 PM close) are listed in config.json under early_close_hour.
 
+## Regime and shadow lines (2026-12-16)
+
+Two context lines, never signals on their own:
+
+- REGIME (fix A): on days after VIX closed 20-30 with SPY below its 200-day
+  average, SPY's open-to-close moves since 2001 ran 1.23x what VIX implied
+  (964 days, both halves), with big down days 10.2% and big up days 8.4%.
+  The alert reruns the under-$1 scan at that larger size and prints it. It
+  never flags a trade on it: on 12/15 the larger size alone would have
+  flagged calls that lost. The 1.23 factor comes from the 25-year daily
+  study (fix C), since hourly history only covers two years.
+- Log-calibrated shadow edge (fix B): `calibration.py` fits real exit value
+  over model exit value for the under-$1 call and put from the quote log and
+  writes `output/log_calibration.json`; the 4:17 PM task stores it in the
+  quote log (collection "calibration", doc "shadow") and the 10:02/11:02 task
+  copies it back before running. First fit (13 snapshots each, 7 days, a
+  falling market): calls 0.95x, puts 1.64x. It may become a signal only
+  after 30+ snapshots that include up and down weeks, and only with the
+  user's approval.
+
+Direction research (2026-12-16) found no daily direction signal in free data;
+see portfolio-model/CLAUDE.md. Screenshot scoring also runs a news check
+(fix D) and takes gamma from the full chain in the scheduled log (fix E).
+
 ## Quote log
 
 https://claude.ai/artifact/TxFpYgXUtituqcCqxMiewo, collection "quotes". Each
