@@ -1,0 +1,15 @@
+{
+  "dataset": "GLBX.MDP3",
+  "symbol": "ES.v.0",
+  "stype_in": "continuous",
+  "start": "2024-01-02",
+  "end": null,
+  "windows_et": {"open30": ["09:30", "10:00"], "preopen": ["08:30", "09:30"]},
+  "decision_time_et": "10:00",
+  "close_time_et": "16:00",
+  "big_trade_contracts": 20,
+  "lookback_days_for_quintiles": 120,
+  "max_cost_usd": 10.0,
+  "cost_sample_days": 10,
+  "note": "Research only. Downloads cost money on Databento; the script prices the request first and downloads only with --download and only under max_cost_usd."
+}
