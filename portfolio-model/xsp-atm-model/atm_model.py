@@ -454,9 +454,36 @@ def open30():
             v = r(win(sym)); out[key] = None if v is None else round(v * 100, 3)
         for sym, key in (("^VIX1D", "vix1d_chg"), ("^VIX", "vix_chg")):
             x = win(sym); out[key] = round(float(x.Close.iloc[-1] - x.Open.iloc[0]), 2) if len(x) >= 3 else None
+        out.update(prior_day_levels(now))
         return out
     except Exception:
         return None
+
+
+def prior_day_levels(now) -> dict:
+    """SPY prior-day high/low vs today so far, unadjusted (CLAUDE.md 2026-12-16: never compare
+    dividend-adjusted daily levels with intraday prices). Empty dict on any failure."""
+    try:
+        d = _dl("SPY", period="10d", interval="1d")
+        prev = d[d.index.date < now.date()].dropna(subset=["High", "Low"])
+        if prev.empty:
+            return {}
+        pdh, pdl, pdc = float(prev.High.iloc[-1]), float(prev.Low.iloc[-1]), float(prev.Close.iloc[-1])
+        pdc = None if math.isnan(pdc) else round(pdc, 2)
+        t930 = pd.Timestamp(now.date()).tz_localize(ET) + pd.Timedelta(hours=9.5)
+        x = _dl("SPY", period="1d", interval="5m")
+        x = x[(x.index >= t930) & (x.index <= now)]
+        if len(x) < 3:
+            return {}
+        op, last = float(x.Open.iloc[0]), float(x.Close.iloc[-1])
+        hi, lo = float(x.High.max()), float(x.Low.min())
+        return {"pdh_spy": round(pdh, 2), "pdl_spy": round(pdl, 2), "pdc_spy": pdc,
+                "open_vs_pdh_pct": round((op / pdh - 1) * 100, 3), "open_vs_pdl_pct": round((op / pdl - 1) * 100, 3),
+                "last_vs_pdh_pct": round((last / pdh - 1) * 100, 3), "last_vs_pdl_pct": round((last / pdl - 1) * 100, 3),
+                "took_pdh": hi >= pdh, "broke_pdl": lo <= pdl,
+                "levels_as_of": x.index[-1].strftime("%H:%M")}
+    except Exception:
+        return {}
 
 
 def log_row(a: dict) -> dict:
