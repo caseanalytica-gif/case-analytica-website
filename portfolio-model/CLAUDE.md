@@ -377,6 +377,15 @@ Monday-open entries: do not reintroduce them.
   prices: always use auto_adjust=False when comparing daily levels with
   intraday prices. Puts are favored by the regime and the log fit, not
   this level.
+- Videos set 6 (2026-12-16): NQ/ES/ZN stat-arb residual gap, NQ GEX +
+  order flow recap, GEX for beginners (net premium flow), weight decay,
+  trading psychology, LeetCode 121. Residual gap on SPY vs QQQ+TLT
+  (5-min, 60 days, 403 gaps beyond P90): reverted 46-50%, chance, and
+  0.03-0.05 XSP pts, below one option spread. Cboe SKEW (since 2011): no
+  direction edge (top 20% next day down 46% vs 45%); high SKEW means
+  smaller moves vs VIX at every VIX level, both halves (t -5.1), but
+  vs VIX1D it adds nothing (t 0.1, 695 days): VIX1D already prices it.
+  Net premium flow needs paid options trade data. No model change.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
