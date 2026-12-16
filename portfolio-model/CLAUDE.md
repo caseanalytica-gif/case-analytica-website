@@ -80,6 +80,12 @@ the week on the correct, official closing numbers:
    line says how fair moves per XSP point. Retries the Yahoo chain for 3
    minutes (Cboe blocks automated clients). Writes each snapshot to the
    quote log and fills in earlier closes. Does not touch the dashboard.
+   Since 2026-12-16 the alert also prints a REGIME line (VIX 20-30 with SPY
+   below its 200-day: under-$1 scan at 1.23x moves) and a log-calibrated
+   shadow edge (calibration.py fit, stored in the quote log collection
+   "calibration", doc "shadow", by task 7 and loaded by task 5). Both are
+   context only: never flag or email a trade from them. First fit
+   (13 snapshots, 7 down-market days): calls 0.95x, puts 1.64x.
 6. **9:47 AM, 12:47 PM, 2:47 PM ET weekdays, "XSP chain log (fixed
    times)"** (`trig_01UtNCfhS69YirSZk3c9Bgmi`): runs atm_model.py
    --source "scheduled log" and writes the real chain to the quote log.
@@ -314,6 +320,13 @@ Monday-open entries: do not reintroduce them.
   +0.42%), hint for the weekly rules only. Trend persistence: past 5/10/20
   /60-day direction does not carry into the next day; after 5 down days
   the next week averaged +0.38% (mild snap-back, not adopted).
+- Opening 30 minutes (2026-12-16): 15 inputs at 10:00 (SPY move, range,
+  range position, VWAP, relative volume, QQQ/IWM/RSP/SMH vs SPY, TLT, HYG,
+  UUP, VIX and VIX1D change), 60 days of 5-minute data: 0 of 30 tests
+  significant for direction or move size. Opening-range breakout: 60 days
+  down-breaks closed beyond 57% (falling market); 2 years with the 9:30-
+  10:30 range up 55% (p 0.09), down 51% (p 0.73), chance. Each snapshot
+  from 10:02 now logs these inputs ("open30"); retest at about 120 days.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
