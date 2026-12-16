@@ -97,6 +97,10 @@ the week on the correct, official closing numbers:
    from a news and calendar search. First reading 2026-12-11 (20
    snapshots): under-$1 calls doubled 35% vs 46% predicted, puts 53% vs
    34%; real ATM straddle 1.12x the VIX1D estimate.
+8. **3:27 PM ET weekdays, "XSP chain log 3:27 PM (late-day reversal
+   check)"** (`trig_011u8JwgSzgA4csibJFU2EtA`, added 2026-12-16): same as
+   task 6 with source "scheduled log 1527". No alert, no email. Builds real
+   late-day option prices to recheck the late-day reversal.
 
 The two Friday runs use `main.py --refresh`, upload the new `vix_model_data.json` to the
 dashboard, repoint every dataset at it in one batch, and delete the old file.
@@ -327,6 +331,13 @@ Monday-open entries: do not reintroduce them.
   down-breaks closed beyond 57% (falling market); 2 years with the 9:30-
   10:30 range up 55% (p 0.09), down 51% (p 0.73), chance. Each snapshot
   from 10:02 now logs these inputs ("open30"); retest at about 120 days.
+- Intraday momentum / late-day reversal (2026-12-16; SPY hourly, 720
+  days): the published first-half-hour -> last-half-hour momentum has
+  reversed. Last 30 min went against the 10:30-15:30 move 55% (p 0.002,
+  halves 52/58%), 62% on the biggest 20% of days (halves 61/62%), +0.44
+  XSP pts; 2024 47%, 2025 60%, 2026 57%. As a 3:30 ATM fade option priced
+  on those days' volatility it lost about 12% a trade after fees. Real
+  but too small; recheck only with real 3:30 option quotes.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
