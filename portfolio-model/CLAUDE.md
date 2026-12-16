@@ -425,6 +425,7 @@ Monday-open entries: do not reintroduce them.
   - JEPI after +5 weeks won 11 of 13, avg +1.53%, worst week -0.6%: watch only,
     too few trades.
   - SVOL and SSO added as trade alerts on 2026-11-07.
+
 ## Standards for any new signal or rule
 
 - Test against the normal week, not against zero, and check both halves of the
