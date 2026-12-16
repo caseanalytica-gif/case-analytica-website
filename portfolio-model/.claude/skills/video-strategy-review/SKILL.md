@@ -5,6 +5,11 @@ description: Use when the user uploads trading videos and asks for skills, rules
 
 # Video strategy review
 
+0. Find the videos: list /root/.claude/uploads/*/ for .mp4 and .mov
+   files, then mcp__claude-code-remote__list_computer_folders. If neither
+   has them, ask the user to attach them in chat with @ (about five at a
+   time). If deleting reviewed videos is refused, delete the frames and
+   say the uploads could not be removed.
 1. Check for repeats first. The reviewed topics are listed in
    portfolio-model/CLAUDE.md (video review notes). Compare each upload's
    name and ffprobe length with them; a repeat is deleted without

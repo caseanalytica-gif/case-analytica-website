@@ -102,6 +102,12 @@ the week on the correct, official closing numbers:
    task 6 with source "scheduled log 1527". No alert, no email. Builds real
    late-day option prices to recheck the late-day reversal.
 
+- Rate-limited days log little: on 2026-12-16 only 1 of 6 scheduled
+  snapshots (12:48) reached the quote log; the 11:03 run priced from
+  VIX1D estimates because Yahoo's chain was rate-limited. A run that
+  shows estimates is not a real-quote snapshot; the user's screenshots
+  are the fallback.
+
 The two Friday runs use `main.py --refresh`, upload the new `vix_model_data.json` to the
 dashboard, repoint every dataset at it in one batch, and delete the old file.
 
@@ -419,7 +425,6 @@ Monday-open entries: do not reintroduce them.
   - JEPI after +5 weeks won 11 of 13, avg +1.53%, worst week -0.6%: watch only,
     too few trades.
   - SVOL and SSO added as trade alerts on 2026-11-07.
-
 ## Standards for any new signal or rule
 
 - Test against the normal week, not against zero, and check both halves of the
