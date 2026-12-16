@@ -331,6 +331,9 @@ Monday-open entries: do not reintroduce them.
   down-breaks closed beyond 57% (falling market); 2 years with the 9:30-
   10:30 range up 55% (p 0.09), down 51% (p 0.73), chance. Each snapshot
   from 10:02 now logs these inputs ("open30"); retest at about 120 days.
+  Since 2026-12-16 open30 also logs SPY prior-day high/low/close
+  (unadjusted) and, at each snapshot's time, took_pdh / broke_pdl and
+  distance from each level; retest the failed-PDH put idea at 120 days.
 - Intraday momentum / late-day reversal (2026-12-16; SPY hourly, 720
   days): the published first-half-hour -> last-half-hour momentum has
   reversed. Last 30 min went against the 10:30-15:30 move 55% (p 0.002,
