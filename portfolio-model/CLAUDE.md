@@ -363,6 +363,17 @@ Monday-open entries: do not reintroduce them.
   the 0.60 gate never fired. 94% of signals repeat the prior bar, labels
   overlap the test set, and it predicts index barriers, not option payoffs.
   Not adopted. Revisit meta-labeling on the quote log at 100+ UPSIDE picks.
+- Failed prior-day high (2026-12-16; SPY hourly, 720 days, unadjusted
+  prices): opened below the PDH and still under it at 10:30/11:30/12:30
+  fell to the close 46-48% vs 46% all days; taking it out 46-48% too.
+  0 of 32 variants significant (below open, below prior close, near the
+  low, gap down, prior day down, broke the PDL, VIX 20+, below 200-day).
+  Best hint: below open + below 200-day + VIX 20+ 62% down (24 days, p
+  0.15), avg move still slightly positive. A first run showing 65% (p
+  0.001) came from mixing adjusted daily highs with unadjusted hourly
+  prices: always use auto_adjust=False when comparing daily levels with
+  intraday prices. Puts are favored by the regime and the log fit, not
+  this level.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
