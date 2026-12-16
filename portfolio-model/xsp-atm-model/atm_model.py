@@ -425,6 +425,40 @@ def live() -> dict:
     }
 
 
+def open30():
+    """9:30-10:00 inputs for today, logged so they can be retested on real days
+    (free 5-minute history is only 60 days). None before 10:00 or without data."""
+    try:
+        now = datetime.now(ET)
+        t930 = pd.Timestamp(now.date()).tz_localize(ET) + pd.Timedelta(hours=9.5)
+        t10 = t930 + pd.Timedelta(minutes=30)
+        if now < t10:
+            return None
+        def win(sym):
+            x = _dl(sym, period="1d", interval="5m")
+            return x[(x.index >= t930) & (x.index < t10)]
+        a = win("SPY")
+        if len(a) < 5:
+            return None
+        op, c10 = float(a.Open.iloc[0]), float(a.Close.iloc[-1])
+        hi, lo = float(a.High.max()), float(a.Low.min())
+        vw = float((a.Close * a.Volume).sum() / max(float(a.Volume.sum()), 1.0))
+        r = lambda x: float(x.Close.iloc[-1] / x.Open.iloc[0] - 1) if len(x) >= 5 else None
+        spy_r = c10 / op - 1
+        out = {"spy_30m_pct": round(spy_r * 100, 3), "range_pct": round((hi / lo - 1) * 100, 3),
+               "close_in_range": round((c10 - lo) / max(hi - lo, 1e-9), 2), "vs_vwap_pct": round((c10 / vw - 1) * 100, 3),
+               "volume": int(a.Volume.sum()), "or_high_spy": round(hi, 2), "or_low_spy": round(lo, 2)}
+        for sym, key in (("QQQ", "qqq_vs_spy"), ("IWM", "iwm_vs_spy"), ("RSP", "rsp_vs_spy"), ("SMH", "smh_vs_spy")):
+            v = r(win(sym)); out[key] = None if v is None else round((v - spy_r) * 100, 3)
+        for sym, key in (("TLT", "tlt_pct"), ("HYG", "hyg_pct"), ("UUP", "uup_pct")):
+            v = r(win(sym)); out[key] = None if v is None else round(v * 100, 3)
+        for sym, key in (("^VIX1D", "vix1d_chg"), ("^VIX", "vix_chg")):
+            x = win(sym); out[key] = round(float(x.Close.iloc[-1] - x.Open.iloc[0]), 2) if len(x) >= 3 else None
+        return out
+    except Exception:
+        return None
+
+
 def log_row(a: dict) -> dict:
     """One record for the quote log (artifact database, collection 'quotes')."""
     if a.get("status") != "OK" or a["call"]["ask"] is None:
@@ -441,7 +475,7 @@ def log_row(a: dict) -> dict:
         "chain_near": a["chain_near"], "xsp_close": None,
         "under1_call": a["under1_best"].get("call"), "under1_put": a["under1_best"].get("put"),
         "gamma": a.get("gamma"),
-        "source": SOURCE,
+        "source": SOURCE, "open30": open30(),
     }
 
 
