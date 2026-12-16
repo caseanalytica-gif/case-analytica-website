@@ -292,6 +292,28 @@ Monday-open entries: do not reintroduce them.
   the stale index open print; on SPY's traded open it was 51% (p 0.62),
   +2.5% at $0.05 slip and -7% to -9% at $0.15. Never test the open on
   index prints. No opening trade.
+- Daily direction deep dive (2026-12-16): 92 pre-open signals since 2001
+  and 33 at 10:30 (2 years hourly) were at chance (4 and 1 at p<0.05);
+  walk-forward logistic and boosted models had negative Brier skill vs the
+  base rate (53.5% and 51.8% vs 54.3% always-up; 10:30 rolling 51.6% vs
+  54.1%). OPEX Friday (up 40-44% 2001-2021) and gap-up 0.66%+ (52-72%)
+  faded to chance since 2022. 60% hit-rate signals average near zero.
+  Tails beyond one VIX move: down/up 6.0/3.4% (VIX<20), 10.2/8.4% (VIX
+  20-30 below 200d), 7.6/9.5% (VIX 30+). Do not re-test direction without
+  paid data (dealer gamma, put/call, flow) or option-price history.
+- 4-hour chart levels (2026-12-16; ES hourly, 585 days, 10:00 to close):
+  6-10 AM and 2-6 AM candle highs/lows, overnight and prior-day highs/lows
+  were reached as often as random levels at the same distance (p 0.13 to
+  0.86) and rejected no more often. Hint only: prior-day high, once
+  reached, closed above it 63% vs 53% random (about 116 days, 1 of 24
+  comparisons). Do not re-test without 10+ years of 4-hour data.
+- Pattern matching (2026-12-16): 30 nearest past days on 20-day shape,
+  trend, VIX, 200-day distance and drawdown, walk-forward 2006-2026: next
+  day right 50-51% vs 54-55% always-up (no skill). Weekly, one trade a
+  week: analogs UP 61.9% vs 56.9% (252 weeks, halves 60/63%, p 0.11, avg
+  +0.42%), hint for the weekly rules only. Trend persistence: past 5/10/20
+  /60-day direction does not carry into the next day; after 5 down days
+  the next week averaged +0.38% (mild snap-back, not adopted).
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
