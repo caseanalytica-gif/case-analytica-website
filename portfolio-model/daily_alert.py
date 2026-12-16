@@ -103,6 +103,33 @@ def _held_positions(cfg, drules, wrules, close, opn, days, diff) -> list[dict]:
     return out
 
 
+def overnight_watch(vix_diff: float) -> str | None:
+    """Watch-only line for the overnight bounce (CLAUDE.md, 2026-12-16): SPY 10:30-3:30 move in the
+    worst 20% of earlier days and no VIX +3 day. Research signal, never an order. None when quiet."""
+    try:
+        h = yf.download("SPY", period="730d", interval="1h", auto_adjust=True, progress=False)
+        if isinstance(h.columns, pd.MultiIndex):
+            h.columns = h.columns.get_level_values(0)
+        h.index = h.index.tz_convert(ET)
+        op = h["Open"]
+        a = op[(op.index.hour == 10) & (op.index.minute == 30)]
+        b = op[(op.index.hour == 15) & (op.index.minute == 30)]
+        a.index, b.index = a.index.date, b.index.date
+        mv = (b / a - 1).dropna()
+        if len(mv) < 120 or mv.index[-1] != datetime.now(ET).date():
+            return None
+        today, past = float(mv.iloc[-1]), mv.iloc[:-1]
+        cut = float(past.quantile(0.2))
+        if today > cut or vix_diff >= 3:
+            return None
+        return (f"WATCH ONLY, not a trade: overnight bounce setup. SPY 10:30-3:30 {today:+.2%} "
+                f"(worst 20% cut {cut:+.2%}), VIX Difference {vix_diff:+.2f} (below +3). Since 2024 SPY rose from "
+                f"this close to the next open on 69% of such days (+0.21% avg); before 2023 there was no edge. "
+                f"No order.")
+    except Exception:
+        return None
+
+
 def build(cfg: dict | None = None) -> dict:
     cfg = cfg or json.loads((BASE / "config.json").read_text())
     dc = cfg["daily"]
@@ -205,6 +232,9 @@ def build(cfg: dict | None = None) -> dict:
         lines.append(h["text"])
     if not orders and not held:
         lines.append(headline)
+    watch = overnight_watch(d0)
+    if watch:
+        lines.append(watch)
     lines.append("Cash only: buy with settled funds, and do not reuse today's sale proceeds for a trade you sell before they settle.")
 
     return {"text": "\n".join(lines),

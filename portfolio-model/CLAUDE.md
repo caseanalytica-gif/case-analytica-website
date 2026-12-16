@@ -344,6 +344,25 @@ Monday-open entries: do not reintroduce them.
   Range only: in weeks down 2%+ by Wednesday, Friday closed above the
   Mon-Wed high 4% of the time and below the Mon-Wed low 36% (n106). Use
   it to cap targets and place spread strikes, never for direction.
+- Overnight bounce after a big midday drop (2026-12-16): buy SPY at 3:30
+  (or the close) when 10:30-3:30 falls into the worst 20% of earlier days,
+  sell at the next open. Hourly walk-forward (600 days): 65% up, +0.161%
+  vs 57%, +0.024% other days (p 0.001); without a VIX +3 day 69%, +0.213%
+  (114 days, halves 72/67%); with VIX +3 40% (20 days, the QQQ rule's
+  days). Daily proxy since 2001: no edge 2001-2022 (55% vs 54%, p 0.13),
+  only 2023-2026 (63%, +0.147% vs 56%, +0.024%). Recent-era effect: watch
+  only. 3-7 day XSP calls priced at VIX made about +6-7% a trade before IV
+  changes; shares are the cleaner vehicle. daily_alert.py prints a "WATCH
+  ONLY, not a trade" line on these days (overnight_watch); no order, no
+  email. Promote only after about 3 months of live signals still winning
+  60%+ with a positive average.
+- Dollar-bar / Kalman / triple-barrier / meta-labeling pipeline (user code,
+  2026-12-16), run on SPY and ES 5-minute (60 days): taking every signal
+  won 33-35% (break-even 33% for its 2:1 barrier), the random-forest filter's
+  top 25% won 23% (SPY) and 41% (ES) vs 35% +/- 10 with shuffled labels;
+  the 0.60 gate never fired. 94% of signals repeat the prior bar, labels
+  overlap the test set, and it predicts index barriers, not option payoffs.
+  Not adopted. Revisit meta-labeling on the quote log at 100+ UPSIDE picks.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
@@ -427,6 +446,10 @@ answer and the numbers.
   user can forward them with a Gmail filter.
 - If the session starts in a new container, rebuild portfolio-model/venv
   first; the Mac-folder zip copy lives only in the scratchpad and is lost.
+- When the user says picks were wrong, run the xsp-postmortem skill: own
+  the miss with numbers, separate skipped winners from losing picks, and
+  propose fixes. Direction has no free-data edge (2026-12-16 notes);
+  improve pricing and sizing instead of forecasting direction.
 
 ## Running it
 

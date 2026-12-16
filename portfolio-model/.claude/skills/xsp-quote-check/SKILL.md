@@ -46,6 +46,12 @@ description: Use when the user pastes or screenshots live XSP option quotes or a
    log-calibrated shadow edge. Report both, but the verdict and any email
    come only from the normal edge. Never flag a call or put on the larger
    move size or the shadow edge alone.
+6d. End every screenshot score with the five quick checks, each marked
+   pass or fail: (1) true XSP level and live ask; (2) ask at or below the
+   adjusted "pay at most"; (3) edge +10% or more after fees; (4) bid-ask
+   spread under 10% of the ask; (5) no major event today. All five pass:
+   buy at the mid, about 3% of the account, sell order at +100%, no stop.
+   Any fail: no trade.
 7. Add the snapshot to the quote log (artifact
    https://claude.ai/artifact/TxFpYgXUtituqcCqxMiewo, collection "quotes",
    doc id YYYY-MM-DD_HHMM, source "user screenshot").
