@@ -338,6 +338,12 @@ Monday-open entries: do not reintroduce them.
   XSP pts; 2024 47%, 2025 60%, 2026 57%. As a 3:30 ATM fade option priced
   on those days' volatility it lost about 12% a trade after fees. Real
   but too small; recheck only with real 3:30 option quotes.
+- Weekly Power of Three (PO3) test, 2026-12-16 (SPY weekly since 2000,
+  1,158 weeks, Wed close to Fri close): 0 of 9 direction claims beat
+  chance (bearish PO3 down 47% vs 46% normal, bullish up 53% vs 54%).
+  Range only: in weeks down 2%+ by Wednesday, Friday closed above the
+  Mon-Wed high 4% of the time and below the Mon-Wed low 36% (n106). Use
+  it to cap targets and place spread strikes, never for direction.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
