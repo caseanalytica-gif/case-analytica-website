@@ -392,6 +392,28 @@ Monday-open entries: do not reintroduce them.
   smaller moves vs VIX at every VIX level, both halves (t -5.1), but
   vs VIX1D it adds nothing (t 0.1, 695 days): VIX1D already prices it.
   Net premium flow needs paid options trade data. No model change.
+- Webull OpenAPI for real-time XSP quotes (checked 2026-12-17,
+  developer.webull.com docs): the market data FAQ lists "US options,
+  including SPX and SPXW (0DTE included)" under OPRA Real-Time
+  Non-Display; XSP is not named, confirm with one contract-list call.
+  Endpoints: option contract list (index options, INDEX_CALL_OPTION type),
+  option snapshot (bid/ask, volume, greeks), ticks, bars; 300 requests
+  per 60s in production. Needs a funded Webull account, an API
+  application in the Developer Console (1-2 business days), and a
+  separate paid OPRA Non-Display subscription for the API (app and desktop
+  data do not carry over; price not in the docs); without it, quotes are
+  15 minutes delayed. Requests are signed with the App Secret, so it goes
+  in an environment variable, not a network secret; leave the IP
+  whitelist off (cloud runs have no fixed IP); allow the API host in the
+  environment. Status: not applied for; screenshots remain the real-time
+  source.
+- ES futures order flow test (2026-12-16): es-orderflow/ (own config and
+  output, no alert). Databento GLBX.MDP3, ES.v.0; aggressor imbalance
+  8:30-9:30 and 9:30-10:00 (all trades and 20+ contracts) vs the 10:00 to
+  close move, walk-forward quintiles, divergence check. --cost prices it
+  first, --download refuses anything over $10 (config max_cost_usd).
+  hist.databento.com is allowed; waiting on the Databento key as a
+  network secret (basic auth: key as username, empty password). Not run.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
