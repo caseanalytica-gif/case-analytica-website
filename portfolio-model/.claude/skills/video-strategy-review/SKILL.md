@@ -10,10 +10,12 @@ description: Use when the user uploads trading videos and asks for skills, rules
    has them, ask the user to attach them in chat with @ (about five at a
    time). If deleting reviewed videos is refused, delete the frames and
    say the uploads could not be removed.
-1. Check for repeats first. The reviewed topics are listed in
-   portfolio-model/CLAUDE.md (video review notes). Compare each upload's
-   name and ffprobe length with them; a repeat is deleted without
-   re-reading and named in the reply.
+1. Check for repeats first, by content, not name: md5sum every file in
+   the uploads folder and treat any upload whose md5 matches an earlier
+   upload as already reviewed (on 2026-12-18, 7 of 8 uploads were exact
+   copies under new names). For files with no md5 match, compare the
+   topic with the review notes in portfolio-model/CLAUDE.md. Name each
+   repeat and the set it came from in the reply; do not re-read it.
 2. For each new video: extract one frame every 3 seconds (ffmpeg fps=1/3,
    scale 240), tile into 7x2 contact sheets, read every sheet. Note the
    on-screen formulas, code, charts and captions. Say plainly when the

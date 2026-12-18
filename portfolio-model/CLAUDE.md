@@ -436,6 +436,10 @@ Monday-open entries: do not reintroduce them.
   not direction. Idea to test at about 40 more snapshot days (mid-Feb):
   lean put only when the put gap minus the call gap is above -10 (usual
   -15 to -30); 12/2 and 12/4 fit, too few to trust. Not a signal.
+- Video set 9 (2026-12-18): "Can Every Seed Learn?" (ML concept: a 2-hidden-
+  neuron net failed XOR on 809 of 1,000 random seeds, 16 neurons on 3).
+  No trading rule. Habit: any ML signal must hold across many seeds
+  before it is trusted. No model change.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
@@ -519,6 +523,17 @@ answer and the numbers.
   user can forward them with a Gmail filter.
 - If the session starts in a new container, rebuild portfolio-model/venv
   first; the Mac-folder zip copy lives only in the scratchpad and is lost.
+  Rebuild it from the branch (layout: top-level CLAUDE.md with paths
+  prefixed portfolio-model-code/, .claude/skills, and the full folder in
+  portfolio-model-code/):
+  F="<scratchpad>/maczip/Portfolio model ai"; mkdir -p "$F/portfolio-model-code"
+  git archive HEAD . | tar -x -C "$F/portfolio-model-code"
+  sed 's#^- `main.py`: entry point#- `portfolio-model-code/main.py`: entry point#' CLAUDE.md > "$F/CLAUDE.md"
+  mkdir -p "$F/.claude" && cp -r .claude/skills "$F/.claude/"; then zip the
+  folder and send it with SendUserFile.
+- "Save", "save to memory", "approve and save" and "approve both" mean
+  write the change now, commit, push and refresh the Mac zip; no second
+  preview is needed.
 - When the user says picks were wrong, run the xsp-postmortem skill: own
   the miss with numbers, separate skipped winners from losing picks, and
   propose fixes. Direction has no free-data edge (2026-12-16 notes);
