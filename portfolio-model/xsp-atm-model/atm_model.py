@@ -693,8 +693,8 @@ def score_chain(csv_path, hhmm):
         iv = float(v.Close.iloc[-1])
     else:  # before the open: yesterday's VIX1D close, never the 30-day VIX
         v1 = _dl("^VIX1D", period="10d"); v1.index = pd.to_datetime(v1.index).date
-        iv = float(v1.Close[v1.index < now.date()].iloc[-1])
-        print("No live VIX1D yet: using yesterday's close.")
+        iv = 0.8 * float(v1.Close[v1.index < now.date()].iloc[-1])  # 9:30 bar is a median 0.79x the prior close
+        print("No live VIX1D yet: using 0.8 x yesterday's close (typical drop by the open).")
     K0 = round(S)
     near = ch[(ch.strike >= K0 - 1) & (ch.strike <= K0 + 1)]
     sts = [implied_st((r.bid_c + r.ask_c) / 2, S, r.strike, h, True) for r in near.itertuples()]

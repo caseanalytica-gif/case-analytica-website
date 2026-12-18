@@ -24,6 +24,12 @@ description: Use when the user pastes or screenshots live XSP option quotes or a
    Python with m.scan_under and m.fair and sig = VIX1D/100 x
    sqrt(hours/1638); run both buckets (market up and down since open) and,
    if VIX1D is unknown, a range (14, 16, 18) and say which level flips it.
+4b. Pre-open screenshots (before 9:30): quotes are not tradable and
+   reprice at the open. Score at VIX1D = 0.8 x the prior close (2 years
+   hourly: the 9:30 bar was a median 0.79x the prior close, middle 60%
+   0.66-0.90x; 12/18 went 23.12 to 14.8 and erased four UPSIDE calls),
+   plus 0.65x and 0.9x for the range. Label the verdict provisional and
+   say the 9:45 screenshot decides. Never email from a pre-open score.
 5. Report: XSP level, option-implied move vs the calibrated VIX1D move
    (VIX1D x sqrt(hours/3456)), then a table of every ask $0.10-$1.00:
    sell price (2x), chance of doubling, edge after $1.30 fees, verdict

@@ -454,6 +454,10 @@ Monday-open entries: do not reintroduce them.
   +0.03%, halves disagree. Far below means bigger moves (1.00% vs 0.45-
   0.65%), already in VIX1D. An expiring option's own chart sits below
   its average from time decay. Not a signal.
+- VIX1D at the open (2026-12-18; 2 years hourly, 500 days): the 9:30 bar
+  was a median 0.79x the prior close (middle 60% 0.66-0.90x), 0.82x by
+  10:30. Pre-open scores use 0.8x; at the prior close they overstate the
+  move (12/18: 23.12 to 14.8 turned four UPSIDE calls into NO UPSIDE).
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
