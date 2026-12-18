@@ -1,5 +1,5 @@
-XSP 2026-12-10: SKIP. 50-delta bull put spread, expires today.
-SPY premarket 717.33 at 09:10 ET (-1.02% vs 724.75 close). VIX 20.73 (yesterday -1.98 points close minus open). VIX1D 22.54. XSP about 718.38.
+XSP 2026-12-18: SKIP. 50-delta bull put spread, expires today.
+SPY premarket 715.14 at 09:10 ET (-0.56% vs 719.14 close). VIX 20.38 (yesterday -2.38 points close minus open). VIX1D 23.12. XSP about 715.66.
 Makes no sense today:
-- SPY is -1.02% versus yesterday's close in premarket: after gaps down of 0.5% or more the $2 break-even rose to $82 to $88
+- SPY is -0.56% versus yesterday's close in premarket: after gaps down of 0.5% or more the $2 break-even rose to $82 to $88
 Do not sell the spread today.
