@@ -414,6 +414,13 @@ Monday-open entries: do not reintroduce them.
   first, --download refuses anything over $10 (config max_cost_usd).
   hist.databento.com is allowed; waiting on the Databento key as a
   network secret (basic auth: key as username, empty password). Not run.
+- Videos set 7 (2026-12-17): GEX for beginners (exact repeat of set 6),
+  back propagation (concept), three-timeframe prior-day-low sweep and
+  reclaim with 4H rejection and 15M order block (BTC, one example).
+  Reclaim tested: same day (SPY hourly, 720 days, 184 reclaims) up to the
+  close 52% vs 52% from any hour, avg -0.01 XSP pts; next day (SPY daily
+  since 2000, 1,458 days) up 54% vs 54%, open-to-close 54% vs 53%.
+  Chance. No model change.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
