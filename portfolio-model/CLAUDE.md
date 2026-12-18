@@ -448,6 +448,12 @@ Monday-open entries: do not reintroduce them.
   fifth, 2 years) did not mean bigger moves (0.64 vs 0.62 implied, up 60%
   vs 52%, p 0.11); day after SPY +2.5% (since 2001) up 53% vs 53%.
   No model change.
+- 7-day moving average (2026-12-18; SPY since 2001, 6,530 days): open vs
+  the prior 7 closes' average, in five equal groups, closed above the
+  open 52.5-54.2% vs 53.3% all days (p 0.54-0.89), avg move +0.00 to
+  +0.03%, halves disagree. Far below means bigger moves (1.00% vs 0.45-
+  0.65%), already in VIX1D. An expiring option's own chart sits below
+  its average from time decay. Not a signal.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
