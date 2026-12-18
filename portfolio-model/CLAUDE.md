@@ -440,6 +440,13 @@ Monday-open entries: do not reintroduce them.
   neuron net failed XOR on 809 of 1,000 random seeds, 16 neurons on 3).
   No trading rule. Habit: any ML signal must hold across many seeds
   before it is trusted. No model change.
+- 12/18 miss: passed the 725 call at $0.84 (9:45, VIX1D 14.8, doubles
+  37%, edge -26%); XSP rallied 721.4 to 725.2 by 10:30, call $1.51
+  (+80%, high $1.61 vs $1.68 target). Log calls calibrated (49% predicted
+  vs 50% real; passed calls 43% vs 37%). VIX1D overnight drops (worst
+  fifth, 2 years) did not mean bigger moves (0.64 vs 0.62 implied, up 60%
+  vs 52%, p 0.11); day after SPY +2.5% (since 2001) up 53% vs 53%.
+  No model change.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
