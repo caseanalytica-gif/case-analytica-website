@@ -137,7 +137,7 @@ def double_test(b, S, K, sig, st_mkt, h, ask, call=True):
                 val = price_st(x, K, st_mkt * math.sqrt(hrem / h), hrem)["call" if call else "put"]
             else:
                 val = max(x - K, 0) if call else max(K - x, 0)
-            if val >= target:
+            if val >= target + CFG.get("fill_margin", 0.0):   # a touch is not a fill
                 hit = True
                 break
         end = S * (1 + sig * z)
@@ -647,7 +647,7 @@ def fill_results(doc_dir):
                        else (max(x - K, 0) if call else max(K - x, 0)))
                 best = max(best, val)
             fin = max(close - K, 0) if call else max(K - close, 0)
-            hit = best >= 2 * ask
+            hit = best >= 2 * ask + CFG.get("fill_margin", 0.0)   # must trade past the target to fill
             return {"strike": K, "ask": ask, "hit_2x": bool(hit), "best_gain_pct": round((best / ask - 1) * 100),
                     "exit_pct": 100 if hit else round((fin / ask - 1) * 100), "close_pct": round((fin / ask - 1) * 100)}
 

@@ -421,6 +421,14 @@ Monday-open entries: do not reintroduce them.
   close 52% vs 52% from any hour, avg -0.01 XSP pts; next day (SPY daily
   since 2000, 1,458 days) up 54% vs 54%, open-to-close 54% vs 53%.
   Chance. No model change.
+- Videos set 8 (2026-12-18): seven exact repeats of sets 6-7; one new,
+  "How to Short the Top" (ES sell limit at the day's high hedged with a
+  call; a touch is not a fill, the order fills only if volume traded
+  exceeds the queue ahead). Fill test on the +100% exit (695 mornings at
+  10:30, option nearest $0.50, hourly paths): needing the option to trade
+  $0.02 past the target cut calls from -3.5% to -6.0% a trade (fills
+  50.5% to 49.2%), puts -0.7% to -1.2%; $0.05 past, calls -9.0%, puts
+  -3.8%. Both halves agree. Touch-based exits overstate by 2-6 points.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,

@@ -66,6 +66,10 @@ the close, after $1.30 round-trip fees. Two years of hourly bars (693 days,
 - A +50% or +75% target was worse than +100% in every row (calls and puts,
   at the money and 0.3%/0.5% out of the money, both halves). Keep +100%;
   +150% was about the same or slightly better.
+- A touch is not a fill (2026-12-18): the +100% exit counts only when the
+  option trades `fill_margin` ($0.02, config.json) past the target, in both
+  the alert's double test and the logged-trade scoring. On 695 past mornings
+  that cut calls from -3.5% to -6.0% a trade and puts from -0.7% to -1.2%.
 - 5-minute and hourly bars gave nearly the same +100% hit rate on the same
   entries (49% vs 47%), so the hourly replay is not badly biased.
 - Holding out-of-the-money puts to the close shows big average gains (+51%
