@@ -429,6 +429,13 @@ Monday-open entries: do not reintroduce them.
   $0.02 past the target cut calls from -3.5% to -6.0% a trade (fills
   50.5% to 49.2%), puts -0.7% to -1.2%; $0.05 past, calls -9.0%, puts
   -3.8%. Both halves agree. Touch-based exits overstate by 2-6 points.
+- Fair-vs-ask gap as a put/call picker (2026-12-18; quote log, 13 days,
+  31 snapshots): the side with the bigger gap won on 6 of 13 days vs
+  always-put 8 and always-call 5. The gap leans call on 10 of 13 days
+  because the model's fair leaves out put skew, so it mostly shows skew,
+  not direction. Idea to test at about 40 more snapshot days (mid-Feb):
+  lean put only when the put gap minus the call gap is above -10 (usual
+  -15 to -30); 12/2 and 12/4 fit, too few to trust. Not a signal.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
