@@ -441,8 +441,9 @@ Monday-open entries: do not reintroduce them.
   No trading rule. Habit: any ML signal must hold across many seeds
   before it is trusted. No model change.
 - 12/18 miss: passed the 725 call at $0.84 (9:45, VIX1D 14.8, doubles
-  37%, edge -26%); XSP rallied 721.4 to 725.2 by 10:30, call $1.51
-  (+80%, high $1.61 vs $1.68 target). Log calls calibrated (49% predicted
+  37%, edge -26%); XSP rallied 721.4 to 725.2 by 10:30; the call
+  reached $2.06, so the +100% sell at $1.68 would have filled (about
+  +$84 a contract after fees). Log calls calibrated (49% predicted
   vs 50% real; passed calls 43% vs 37%). VIX1D overnight drops (worst
   fifth, 2 years) did not mean bigger moves (0.64 vs 0.62 implied, up 60%
   vs 52%, p 0.11); day after SPY +2.5% (since 2001) up 53% vs 53%.
