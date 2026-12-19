@@ -74,7 +74,8 @@ the week on the correct, official closing numbers:
    level taken from the options by put-call parity), with greeks, against
    a fair price from two years of moves to the close. UPSIDE only if fair
    is 10%+ above the ask plus $0.65. Leads with the user's rule (2026-12-01):
-   only calls or puts with an ask of $1.00 or less (and $0.10 or more),
+   only calls or puts with an ask of $1.00 or less (and $0.10 or more;
+   puts $0.50 or more since 2026-12-19),
    sold at +100% or held to the close; replays about 170 similar past days
    hour by hour and flags UPSIDE when the average exit beats the ask by 10%
    after $1.30 round-trip fees. Prices are about 15 minutes old, so each
@@ -484,6 +485,18 @@ Monday-open entries: do not reintroduce them.
   day: since 2010 +$56/month (median +$38, 40% losing months, worst
   -$589), last 24 months +$23, last 12 months +$1 (58% losing).
   Realistic month on $100 a day: about $0 to +$60.
+- Single options only (2026-12-19): the user's spreads do not get
+  filled, so improve option buys, not spreads. 694 mornings at 10:30
+  (+100% or close, fees, $0.02 fill rule): asks near $0.80 calls -1.7%,
+  puts +0.2%; near $0.50 calls -6.6%, puts -1.8%; near $0.25 calls
+  -15.9%, puts -10.6% (both halves); doubling 48-51% at every price.
+  Puts get a $0.50 minimum ask (skew makes cheap puts dearer than
+  modeled); calls keep $0.10-$1.00, prefer the strike nearest $1.
+  Selling at 12:30/1:30/2:30 if not doubled was worse than holding
+  (calls -8.3 to -9.1% vs -6.6%, puts -4.1 to -7.0% vs -1.8%). Expiry
+  Fridays: down-reach 44% vs 42% (2023+), up-reach 29% vs 43% (since
+  2010 12% vs 14%), no rule. Term structure (VIX9D, VIX3M, VVIX): no
+  rule. 10:30 vs 11:30 entry conflicts with the log, no rule.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,

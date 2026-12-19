@@ -161,7 +161,8 @@ def scan_under(b, S, K0, sig, st_mkt, h, m, est_fn):
                 bid = float(r["bid_c" if side == "call" else "bid_p"].iloc[0])
             else:
                 ask, bid = est_fn(K, side == "call"), None
-            if not (CFG["min_entry"] <= ask <= CFG["max_entry"]):
+            lo = CFG.get("min_entry_put", CFG["min_entry"]) if side == "put" else CFG["min_entry"]
+            if not (lo <= ask <= CFG["max_entry"]):  # puts: skew makes cheap puts dearer than modeled
                 continue
             p2, ex = double_test(b, S, K, sig, st_mkt, h, ask, side == "call")
             edge = (ex - fee2) / ask - 1
@@ -535,7 +536,8 @@ def message(a: dict) -> str:
 
     def uline(name, o):
         if not o:
-            return f"- {name}: no strike with an ask between ${CFG['min_entry']:.2f} and ${CFG['max_entry']:.2f}."
+            lo = CFG.get("min_entry_put", CFG["min_entry"]) if name == "put" else CFG["min_entry"]
+            return f"- {name}: no strike with an ask between ${lo:.2f} and ${CFG['max_entry']:.2f}."
         q = (f"bid ${o['bid']:.2f} / ask ${o['ask']:.2f}" if o["bid"] is not None else f"estimated ${o['ask']:.2f}")
         return (f"- Best {name}: {o['strike']} {name}, {q}. Sell at ${o['target']:.2f} (+{CFG['target_gain_pct']:.0f}%). "
                 f"Reached it before the close on {o['p_double']:.0f}% of similar days; average exit ${o['exit_value']:.2f} "
