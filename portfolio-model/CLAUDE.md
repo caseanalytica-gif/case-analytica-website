@@ -60,7 +60,9 @@ the week on the correct, official closing numbers:
    VIX fell 3+ points the day before, or it is a monthly options expiry
    Friday (added 2026-12-19). Otherwise gives the minimum credit
    (break-even plus $1.30 fees plus $5). Does not touch the dashboard.
-   The user's main trade (2026-12-10): a $1-wide bull put at a $40-50
+   Spreads do not get filled for the user (2026-12-19): single option
+   buys are the main trade. The spread check still runs for reference.
+   Earlier main trade (2026-12-10): a $1-wide bull put at a $40-50
    credit, max loss the rest of $100. The alert names the strike furthest
    below XSP whose VIX1D fair credit reaches max(break-even + $1.30 + $4,
    $40) (config xsp.one_wide). Since 2010, non-SKIP days: ATM kept 55%,
@@ -595,6 +597,10 @@ answer and the numbers.
   the miss with numbers, separate skipped winners from losing picks, and
   propose fixes. Direction has no free-data edge (2026-12-16 notes);
   improve pricing and sizing instead of forecasting direction.
+- XSP option buys (user, 2026-12-19): recommend single calls or puts
+  only, never spreads. Hold each one until the +100% sell fills or it
+  expires at the close (cash-settled: its value in the money, $0 out
+  of it). No stops, no midday exits; risk is set by size (about 3%).
 
 ## Running it
 
