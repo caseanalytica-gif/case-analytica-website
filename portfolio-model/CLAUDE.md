@@ -56,8 +56,9 @@ the week on the correct, official closing numbers:
    (`trig_015RRSJ8Lp6zhjKpgp9vBFUB`): runs `xsp_alert.py` (settings in
    config.json under "xsp"). Same-day XSP bull put spread at 50 delta (short
    strike at the open), $2 or $3 wide, sold 9:35 to 9:40, held to the close.
-   SKIP when VIX closed 30+, SPY premarket is 0.5%+ below the prior close, or
-   VIX fell 3+ points the day before. Otherwise gives the minimum credit
+   SKIP when VIX closed 30+, SPY premarket is 0.5%+ below the prior close,
+   VIX fell 3+ points the day before, or it is a monthly options expiry
+   Friday (added 2026-12-19). Otherwise gives the minimum credit
    (break-even plus $1.30 fees plus $5). Does not touch the dashboard.
    The user's main trade (2026-12-10): a $1-wide bull put at a $40-50
    credit, max loss the rest of $100. The alert names the strike furthest
@@ -458,6 +459,20 @@ Monday-open entries: do not reintroduce them.
   was a median 0.79x the prior close (middle 60% 0.66-0.90x), 0.82x by
   10:30. Pre-open scores use 0.8x; at the prior close they overstate the
   move (12/18: 23.12 to 14.8 turned four UPSIDE calls into NO UPSIDE).
+- Expiry Fridays (2026-12-19): $1 bull put 1 below the open, SPY since
+  2010 in XSP points: monthly OPEX Fridays paid back $10.1 more per
+  spread than VIX-matched days (198 days, t 2.9, halves +7.0/+13.1,
+  2010-21 +9.2, 2022-26 +12.3); quad witching +$15.1. VIX1D does not
+  price it (2023-26: same VIX1D as other Fridays, moves 1.2x, close
+  -0.32 implied vs open). 0-2 below +$8.5-10.1, 3-4 below +$3-4. 9
+  calendar groups tested; other weekdays and month ends no effect.
+  xsp_alert.py now SKIPs third Fridays (skip_rules.skip_monthly_opex);
+  atm_model.py prints an EXPIRY FRIDAY context line.
+- Quote log by side (2026-12-19; 13 days, 66 picks): calls 52% doubled
+  vs 49% predicted, edge ranks exits (rank corr +0.30; edge >= -10%
+  avg +18% real, below -8%); puts 48% vs 37%, edge does not rank
+  (-0.01), miss mostly in morning snapshots (56% vs 31%). Both sides
+  average near zero real return.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
