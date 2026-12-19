@@ -541,7 +541,9 @@ def message(a: dict) -> str:
         q = (f"bid ${o['bid']:.2f} / ask ${o['ask']:.2f}" if o["bid"] is not None else f"estimated ${o['ask']:.2f}")
         return (f"- Best {name}: {o['strike']} {name}, {q}. Sell at ${o['target']:.2f} (+{CFG['target_gain_pct']:.0f}%). "
                 f"Reached it before the close on {o['p_double']:.0f}% of similar days; average exit ${o['exit_value']:.2f} "
-                f"({o['edge_pct']:+.0f}% after fees). {o['verdict']}.")
+                f"({o['edge_pct']:+.0f}% after fees). {o['verdict']}. "
+                f"If ${o['target']:.2f} is not reached, hold to the close (4:00 PM, 1:00 PM on half days): XSP settles in cash, "
+                f"so in the money it pays its value, out of the money it expires at $0. No midday exit (tested worse).")
 
     def line(name, o):
         if o["ask"] is not None:
