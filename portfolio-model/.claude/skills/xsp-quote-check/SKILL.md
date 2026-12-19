@@ -102,11 +102,12 @@ description: Use when the user pastes or screenshots live XSP option quotes or a
    option at UPSIDE, a $1 bull put at or above its "accept at least"
    credit, or a weekly rule firing), to ijafri308@gmail.com and
    caseanalytica@gmail.com, subject "XSP trade: <option> <date> <time>".
-   Body: the option or spread, the price limit, the exit (+100% sell
-   price or hold), the size (about 3% of the account for an option buy,
-   one spread per $100 for the bull put), the trend caution if it
-   applies, and "Statistical pattern, not investment advice." No email
-   for no-trade results. If the send fails, say so in chat.
+   Body: the option or spread, the price limit, the exit (the +100% sell
+   price, and if it is not reached, hold to the close: 4:00 PM, 1:00 PM
+   on half days; XSP settles in cash, no midday exit), the size (about
+   3% of the account for an option buy, one spread per $100 for the bull
+   put), the trend caution if it applies, and "Statistical pattern, not
+   investment advice." No email for no-trade results. If the send fails, say so in chat.
 
 ## Always
 11. Lead with the verdict and the numbers. One snapshot is not an edge.
