@@ -473,6 +473,17 @@ Monday-open entries: do not reintroduce them.
   avg +18% real, below -8%); puts 48% vs 37%, edge does not rank
   (-0.01), miss mostly in morning snapshots (56% vs 31%). Both sides
   average near zero real return.
+- $100 a day, month view (2026-12-19). Real quote log Dec 1-18 (13
+  days, +100% or close, $1.30 fees): the model's UPSIDE under-$1 picks
+  (all calls, excluding the 12/18 pre-open one) 7 trades, 6 won, about
+  +$475; best call every day +$60 (13), best put -$120 (13). Most picks
+  came from 12:47 logging runs on 15-minute-old Yahoo quotes with no
+  alert sent, exits scored before the $0.02 fill rule, in-sample: not
+  evidence until 30+ live picks. $1 bull put 1 below, all skip rules
+  incl. expiry Fridays, credit 0.8x VIX fair (avg $34), one spread a
+  day: since 2010 +$56/month (median +$38, 40% losing months, worst
+  -$589), last 24 months +$23, last 12 months +$1 (58% losing).
+  Realistic month on $100 a day: about $0 to +$60.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
