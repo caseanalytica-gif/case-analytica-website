@@ -9,7 +9,8 @@ The script does not see option prices. It says:
 
 * SKIP, with the reason, on days the history says the trade makes no sense:
   VIX closed 30 or higher, SPY is 0.5% or more below yesterday's close in
-  premarket, or VIX fell 3+ points (close minus open) yesterday. On those days
+  premarket, VIX fell 3+ points (close minus open) yesterday, or it is a
+  monthly options expiry Friday (third Friday, added 2026-12-19). On those days
   the break-even credit rose to $83 to $100 for a $2 spread, above what the
   market usually pays.
 * Otherwise LOOK, with the minimum credit to accept for each width: the average
@@ -110,6 +111,9 @@ def build(cfg: dict) -> dict:
         reasons.append(f"SPY is {gap:+.2f}% versus yesterday's close in premarket: after gaps down of 0.5% or more the $2 break-even rose to $82 to $88")
     if vix_chg <= sk["min_prior_vix_change"]:
         reasons.append(f"VIX fell {vix_chg:+.2f} points yesterday (close minus open): the next day the $2 break-even was about $100 and the spread was kept 47% of the time")
+    d0 = now.date()
+    if sk.get("skip_monthly_opex") and d0.weekday() == 4 and 15 <= d0.day <= 21:
+        reasons.append("Monthly options expiry Friday (third Friday): since 2010 the $1 bull put 1 below paid back about $10 more per spread than days with the same VIX (t 2.9, both halves, both eras; quad witching +$15), and VIX1D does not price it (2023-2026: same VIX1D as other Fridays, real moves 1.2x and skewed down). Only 3-4+ strikes below is safe, and pays too little")
     if not market_open_today:
         status = "NO DATA"
     else:

@@ -315,6 +315,11 @@ def shadow_lines(best, regime):
         out.append(f"REGIME: VIX 20-30 with SPY below its 200-day average. Since 2001 these days moved {regime['scale']:.2f}x what VIX implies, "
                    f"both ways. At that size: best {f('call')}; best {f('put')}. Verdicts above use the normal size; "
                    f"the larger size alone never flags a trade. Direction is still a coin flip (no tested signal).")
+    d0 = datetime.now(ET).date()
+    if d0.weekday() == 4 and 15 <= d0.day <= 21:
+        out.append("EXPIRY FRIDAY (monthly options expiry): since 2023 these days had the same VIX1D as other Fridays but moved "
+                   "1.2x as far, with the close averaging 0.3 implied moves below the open (41 days); since 2010 the $1 bull put "
+                   "lost about $10 more per spread. Context only: verdicts above do not include it, and it never flags a trade alone.")
     cal = shadow_calibration()
     fee2 = 2 * CFG["fees_per_contract"] / 100
     parts = []

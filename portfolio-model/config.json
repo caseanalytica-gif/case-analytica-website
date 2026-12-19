@@ -385,7 +385,8 @@
     "skip_rules": {
       "max_vix": 30,
       "min_premarket_gap_pct": -0.5,
-      "min_prior_vix_change": -3
+      "min_prior_vix_change": -3,
+      "skip_monthly_opex": true
     },
     "entry_window": "9:35 to 9:40 AM ET, at the live XSP level, not the official open print",
     "one_wide": {
