@@ -553,8 +553,17 @@ Monday-open entries: do not reintroduce them.
   balance: 56-62% positive vs 50-59%, average +$22 to +$115 vs +$38
   to +$143, median usually higher; +$100 gave 65-79% positive but cut
   the average by half or more ($1.00 puts went negative). Worst month
-  stays about -$460 (set by the loss stop). Plan: stop for the month
-  at -$400 or +$300.
+  stays about -$460 (set by the loss stop). Replaced the same day by
+  the give-back-half rule below.
+- Monthly stops, revised (2026-12-20): the fixed +$300 lock capped the
+  best month at $418-513 while the worst stayed -$431 to -$495. Rule
+  now: stop at -$400; after +$300, keep trading and stop if the month
+  falls to half its peak. Six entry groups, 34 months: best month
+  +$609 to +$1,228, worst -$431 to -$495, avg winning month +$255 to
+  +$429 vs avg losing -$199 to -$334, positive 56-62% (same as the
+  lock); average month up in 4 of 6 groups (down for $0.80 and $1.00
+  calls). Tighter loss stops (-$200 to -$300) cut the worst month to
+  about -$250 to -$400 but one half's average fell to about zero.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
