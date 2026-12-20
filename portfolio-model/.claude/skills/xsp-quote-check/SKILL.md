@@ -109,6 +109,10 @@ description: Use when the user pastes or screenshots live XSP option quotes or a
    3% of the account for an option buy, one spread per $100 for the bull
    put), the trend caution if it applies, and "Statistical pattern, not
    investment advice." No email for no-trade results. If the send fails, say so in chat.
+   Size comes from the account tracker: 2 contracts if net since start is
+   $1,500 or more, else 1; no suggestion if the month has hit -$400 or has
+   fallen to half a peak of +$300 or more. If the tracker is empty, use 1
+   contract and say the account was not checked.
 
 ## Always
 11. Lead with the verdict and the numbers. One snapshot is not an edge.

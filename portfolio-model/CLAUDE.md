@@ -666,6 +666,14 @@ answer and the numbers.
   only, never spreads. Hold each one until the +200% sell fills or it
   expires at the close (cash-settled: its value in the money, $0 out
   of it). No stops, no midday exits; risk is set by size (about 3%).
+- Account tracker (2026-12-20): https://claude.ai/artifact/PPc6PpSJWGCTU4qd8udved,
+  collections account (doc settings: start_balance, start_date) and trades
+  (date, option, buy, sell or null if open, qty, fees). Read it with
+  ArtifactData before stating balance, the month's stop status or contract
+  count; if it is empty, say so and ask for numbers, never assume them.
+- A /goal that only the user's input can meet (an account balance, a
+  screenshot, a choice): say so once, name what is needed and that
+  /goal clear ends it, then stop. Do not re-check or repeat the message.
 
 ## Running it
 

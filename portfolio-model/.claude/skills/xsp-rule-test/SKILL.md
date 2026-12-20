@@ -23,3 +23,7 @@ description: Use when the user asks to test a trading rule, exit, stop, entry ti
 6. Propose the memory note as exact text; save only on approval. Email
    nothing unless it produces a trade suggestion. No em dashes, no
    exclamation points.
+- For an exit, entry or stop rule, also report monthly P&L: best, worst and
+  median month from resampled months and real rolling 12-month windows, with
+  the monthly stops applied. Judge it by whether the bad months shrink, not
+  by the average alone.
