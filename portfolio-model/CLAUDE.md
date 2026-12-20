@@ -564,6 +564,11 @@ Monday-open entries: do not reintroduce them.
   lock); average month up in 4 of 6 groups (down for $0.80 and $1.00
   calls). Tighter loss stops (-$200 to -$300) cut the worst month to
   about -$250 to -$400 but one half's average fell to about zero.
+- Video set 11 (2026-12-20): 0DTE dealer exposure sheet (gamma line, put
+  wall, max volume strike, net DEX/vanna, GEX/VEX shift) and a flow-tool
+  ranking (static walls mid, 4 PM levels miss 0DTE, intraday GEX map and
+  Cboe Open-Close rated best; both paid). Logged biggest-call-OI strike
+  above price reached 2 of 9 days (12/4-12/18). No model change.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
