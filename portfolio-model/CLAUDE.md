@@ -499,6 +499,16 @@ Monday-open entries: do not reintroduce them.
   Fridays: down-reach 44% vs 42% (2023+), up-reach 29% vs 43% (since
   2010 12% vs 14%), no rule. Term structure (VIX9D, VIX3M, VVIX): no
   rule. 10:30 vs 11:30 entry conflicts with the log, no rule.
+- Trailing stop on under-$1 XSP options (2026-12-20; 10:30 entries,
+  2 years hourly, 58 days 5-minute, 18 days 1-minute, 110 variants,
+  fees, $0.02 fill rule, both bar orders): stop to breakeven at +50%
+  then trail did not beat +100% or close. Kept with the +100% target
+  (stop up 25% per 25%): calls -6/-5/+11% vs -2/+4/+13% now, puts
+  -2/-11/-10% vs -1/+4/-2% (hourly/5-min/1-min); total losses 45% to
+  31%. Trails with no target won on hourly bars (+24% calls, +45% puts)
+  but faded at 5-minute and 1-minute resolution and rested on the top
+  10 days; coarse bars hide the dips a real stop hits. 76% of options
+  that reached +50% went on to double. Keep +100% or close, no stop.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
