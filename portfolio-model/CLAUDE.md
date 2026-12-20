@@ -569,6 +569,15 @@ Monday-open entries: do not reintroduce them.
   ranking (static walls mid, 4 PM levels miss 0DTE, intraday GEX map and
   Cboe Open-Close rated best; both paid). Logged biggest-call-OI strike
   above price reached 2 of 9 days (12/4-12/18). No model change.
+- Webull connector (2026-12-20): real-time XSP chain (bid/ask, greeks, IV,
+  OI, 0 delay) via mcp__Webull__get_option_snapshot, and 1-minute bars for
+  expired same-day contracts for about one week (12/14 yes, 12/11 gone).
+  Archive in option-archive/ (archive.py plan/build, one csv.gz per
+  expiry, 12/14-12/18 backfilled); task 9, 4:23 PM ET weekdays, "XSP
+  option archive" (trig_01G7yCRKgBC2uQKX1kMq6KtB) needs the Webull
+  connector added in its settings. Retest +200%, the $0.50 minimum and
+  entry times on archived prices at about 30 days. Never call Webull
+  order or account tools unless the user asks.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
