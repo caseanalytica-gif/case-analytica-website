@@ -46,8 +46,9 @@ fees.
 ## Under-$1 rule with a +200% target (user rule 2026-12-01, target raised 2026-12-20)
 
 Every run scans strikes within 8 points of the money for calls and puts whose
-ask is between $0.10 and $1.00 (config: min_entry, max_entry; puts need $0.50
-or more, min_entry_put, since 2026-12-19: cheap puts lost 10.6% a trade in
+ask is between $0.50 and $1.00 (config: min_entry, max_entry; calls $0.10 until
+2026-12-20, when $0.20-$0.40 calls lost $285-468 a month at +100%; puts $0.50
+since 2026-12-19, min_entry_put: cheap puts lost 10.6% a trade in
 the backtest before skew, which makes them dearer still). For each one
 it replays the past days in today's bucket hour by hour: the index path to
 the close, scaled to today's implied move and time left, with the option

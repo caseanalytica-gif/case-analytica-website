@@ -689,7 +689,7 @@ def fill_results(doc_dir):
 def score_chain(csv_path, hhmm):
     """Score a chain typed from the user's screenshot: CSV with strike,bid_c,ask_c,bid_p,ask_p.
     Uses live VIX1D and XSP open from Yahoo, today's bucket, and the user's rule
-    (ask $0.10-$1.00, sell at the target gain). Prints every candidate ranked by edge and by
+    (ask $0.50-$1.00, sell at the target gain). Prints every candidate ranked by edge and by
     chance of doubling, plus the ATM read."""
     now = datetime.now(ET)
     ch = pd.read_csv(csv_path)

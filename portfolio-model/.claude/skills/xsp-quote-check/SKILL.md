@@ -31,7 +31,7 @@ description: Use when the user pastes or screenshots live XSP option quotes or a
    plus 0.65x and 0.9x for the range. Label the verdict provisional and
    say the 9:45 screenshot decides. Never email from a pre-open score.
 5. Report: XSP level, option-implied move vs the calibrated VIX1D move
-   (VIX1D x sqrt(hours/3456)), then a table of every ask $0.10-$1.00:
+   (VIX1D x sqrt(hours/3456)), then a table of every ask $0.50-$1.00:
    sell price (3x, the +200% target since 2026-12-20), chance of reaching
    it, edge after $1.30 fees, verdict (UPSIDE at 10%+). Name the most
    likely to reach the target and the best edge.

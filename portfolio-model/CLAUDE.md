@@ -76,8 +76,8 @@ the week on the correct, official closing numbers:
    level taken from the options by put-call parity), with greeks, against
    a fair price from two years of moves to the close. UPSIDE only if fair
    is 10%+ above the ask plus $0.65. Leads with the user's rule (2026-12-01):
-   only calls or puts with an ask of $1.00 or less (and $0.10 or more;
-   puts $0.50 or more since 2026-12-19),
+   only calls or puts with an ask of $1.00 or less (and $0.50 or more
+   since 2026-12-20; puts since 2026-12-19, calls were $0.10),
    sold at the target (+100% until 2026-12-20, +200% since) or held to
    the close; replays about 170 similar past days
    hour by hour and flags UPSIDE when the average exit beats the ask by 10%
@@ -537,6 +537,16 @@ Monday-open entries: do not reintroduce them.
   days. Real log (13 days): calls better at +200%, puts worse. Target
   switched to +200% (config target_gain_pct 200). Expect streaks: 43%
   chance of 8 losses in a row in 60 trades (12% at +100%).
+- Entry price x exit target, monthly P&L (2026-12-20; 694 days hourly,
+  34 months, one option a day at 10:30, contracts under $100, fees):
+  at +200% calls $0.20 -$285/mo, $0.40 -$6, $0.60 +$102, $0.80 +$33,
+  $1.00 +$184; puts $0.20 -$2, $0.40 +$117, $0.60 +$145, $0.80 +$129,
+  $1.00 +$120; $0.60-1.00 positive in both halves, losing months
+  38-50%. Calls min ask raised to $0.50 (puts already $0.50). Monthly
+  stop at -$400 cut the worst month to about -$460 at little cost
+  (tighter caps raised losing months). Quote log ATM gap (14 days):
+  calls fair 10%+ over ask +12% at +200% vs -80% under (3 days); puts
+  inverted (rich puts +51%, 7 falling days), watch only.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
