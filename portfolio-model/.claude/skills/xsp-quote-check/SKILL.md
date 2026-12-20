@@ -5,6 +5,15 @@ description: Use when the user pastes or screenshots live XSP option quotes or a
 
 # XSP quote check
 
+## Webull first
+0. If the Webull connector is in the session, pull the chain yourself
+   instead of reading a screenshot: `../venv/bin/python webull_chain.py
+   plan YYYY-MM-DD LEVEL` gives three batches of 20 symbols; call
+   mcp__Webull__get_option_snapshot on each, then `webull_chain.py build
+   <csv> <files>` and score with `atm_model.py --quotes <csv>`. Read
+   only market data: never call order, account or watchlist tools.
+   Use screenshots when Webull is not connected.
+
 ## Read the screenshot
 1. Type the 0DTE chain into a CSV in the scratchpad (strike,bid_c,ask_c,
    bid_p,ask_p), strikes about 8 below to 8 above the money. Note the

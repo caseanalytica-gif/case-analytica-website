@@ -91,6 +91,11 @@ the week on the correct, official closing numbers:
    "calibration", doc "shadow", by task 7 and loaded by task 5). Both are
    context only: never flag or email a trade from them. First fit
    (13 snapshots, 7 down-market days): calls 0.95x, puts 1.64x.
+   Since 2026-12-20 it pulls the real-time chain from Webull first
+   (webull_chain.py plan/build, then atm_model.py --quotes FILE) and
+   falls back to Yahoo; the last line names the source. Fair now scales
+   by time of day (config richness_by_time) and UPSIDE lines carry an
+   unproven caution (config upside_caution).
 6. **9:47 AM, 12:47 PM, 2:47 PM ET weekdays, "XSP chain log (fixed
    times)"** (`trig_01UtNCfhS69YirSZk3c9Bgmi`): runs atm_model.py
    --source "scheduled log" and writes the real chain to the quote log.
@@ -574,8 +579,9 @@ Monday-open entries: do not reintroduce them.
   expired same-day contracts for about one week (12/14 yes, 12/11 gone).
   Archive in option-archive/ (archive.py plan/build, one csv.gz per
   expiry, 12/14-12/18 backfilled); task 9, 4:23 PM ET weekdays, "XSP
-  option archive" (trig_01G7yCRKgBC2uQKX1kMq6KtB) needs the Webull
-  connector added in its settings. Retest +200%, the $0.50 minimum and
+  option archive" (trig_01G7yCRKgBC2uQKX1kMq6KtB) has the Webull
+  connector (added by the user 2026-12-20; the trigger's mcp_connections
+  field still shows empty, so confirm from the first run's reply). Retest +200%, the $0.50 minimum and
   entry times on archived prices at about 30 days. Never call Webull
   order or account tools unless the user asks.
 - Blind-spot review, current rules (2026-12-20). Quote log Dec 1-18,
