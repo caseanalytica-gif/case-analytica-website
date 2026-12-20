@@ -547,6 +547,14 @@ Monday-open entries: do not reintroduce them.
   (tighter caps raised losing months). Quote log ATM gap (14 days):
   calls fair 10%+ over ask +12% at +200% vs -80% under (3 days); puts
   inverted (rich puts +51%, 7 falling days), watch only.
+- Monthly profit stop (2026-12-20; same setup as the entry x exit test,
+  with the -$400 loss stop): stopping after +$100/+200/+300/+400/+600
+  never raised the average; it raised months positive. +$300 is the
+  balance: 56-62% positive vs 50-59%, average +$22 to +$115 vs +$38
+  to +$143, median usually higher; +$100 gave 65-79% positive but cut
+  the average by half or more ($1.00 puts went negative). Worst month
+  stays about -$460 (set by the loss stop). Plan: stop for the month
+  at -$400 or +$300.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
