@@ -509,6 +509,16 @@ Monday-open entries: do not reintroduce them.
   but faded at 5-minute and 1-minute resolution and rested on the top
   10 days; coarse bars hide the dips a real stop hits. 76% of options
   that reached +50% went on to double. Keep +100% or close, no stop.
+- +200% target with breakeven stop after +50% (2026-12-20; same setup
+  as the trailing stop test): worse than +200% with no stop in every
+  resolution, mixed vs +100% (calls -25/+7/+36% vs -2/+4/+13% now,
+  puts -11/-1/-9% vs -1/+4/-2%, hourly/5-min/1-min, worse bar order).
+  Of 431 calls that reached +50% (hourly), 274 hit breakeven, 65 of
+  them later reached +200%. +200% or close with no stop: calls
+  +4/+22/+69%, puts +11/+21/-2%, both hourly halves positive. Real log
+  (13 days, 33 picks a side): calls +200% about 0% vs -9% at +100%,
+  puts -23% vs -3%. Keep +100%; re-check +200% on calls at 30+ live
+  picks.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
