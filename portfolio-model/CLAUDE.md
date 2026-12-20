@@ -578,6 +578,15 @@ Monday-open entries: do not reintroduce them.
   connector added in its settings. Retest +200%, the $0.50 minimum and
   entry times on archived prices at about 30 days. Never call Webull
   order or account tools unless the user asks.
+- Blind-spot review, current rules (2026-12-20). Quote log Dec 1-18,
+  asks $0.50-1.00, +200% or close: calls -$6 (20), puts -$20 (31);
+  UPSIDE picks -$8 calls (7), -$77 put (1); several NO UPSIDE options
+  reached +200%. Webull archive 12/14-12/18 (5 days, 3 rallies): one
+  side won every strike each day, so it measures direction, not the
+  rules. Real price vs VIX1D estimate: 1.53x at 9:45, 1.35x at 10:00,
+  1.20x at 10:30, 1.07x at 11:00. Fixes: Webull quotes in the alerts,
+  time-of-day richness in fair, UPSIDE as context until 30+ live picks,
+  retest entries and targets on about 30 archive days.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,

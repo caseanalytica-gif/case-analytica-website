@@ -44,5 +44,41 @@
     "file": "output/log_calibration.json",
     "min_snapshots": 30,
     "note": "Fix B (2026-12-16): calibration.py fits real exit value / model exit value for under-$1 calls and puts from the quote log. Shown as a shadow edge only; it may flag a trade only after min_snapshots that include both up and down weeks, and only after the user approves."
-  }
+  },
+  "richness_by_time": [
+    [
+      9.75,
+      1.53
+    ],
+    [
+      10.0,
+      1.35
+    ],
+    [
+      10.5,
+      1.2
+    ],
+    [
+      11.0,
+      1.07
+    ],
+    [
+      12.0,
+      0.95
+    ],
+    [
+      13.0,
+      0.88
+    ],
+    [
+      14.0,
+      0.85
+    ],
+    [
+      15.0,
+      0.91
+    ]
+  ],
+  "richness_note": "Real 0DTE trade price / VIX1D estimate (market scale) by ET clock hour, Webull archive 12/14-12/18 (5 days, options $0.30-$3, medians). double_test values the option later in the day at that hour's richness. Refit as the archive grows.",
+  "upside_caution": " (unproven: the 8 UPSIDE picks in the Dec 1-18 log averaged a loss; size small)"
 }

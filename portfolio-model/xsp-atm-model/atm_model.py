@@ -120,6 +120,16 @@ def fair(z, S, K, sig):
     return float(cp.mean()), float(pp.mean()), end
 
 
+def rich_at(clock_hr):
+    """Real 0DTE price vs the VIX1D estimate at a clock hour (ET), from the Webull archive
+    (config richness_by_time). Interpolated; flat before the first and after the last point."""
+    pts = CFG.get("richness_by_time")
+    if not pts:
+        return 1.0
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    return float(np.interp(clock_hr, xs, ys))
+
+
 def double_test(b, S, K, sig, st_mkt, h, ask, call=True):
     """Buy at `ask`, sell when the option is worth 2x ask, else hold to the close.
     Replays each past day in the bucket: the index path to the close in units of the
@@ -127,6 +137,9 @@ def double_test(b, S, K, sig, st_mkt, h, ask, call=True):
     volatility for the time left. Returns (chance of doubling, average exit value)."""
     target = ask * (1 + CFG["target_gain_pct"] / 100)
     hits, exits = 0, []
+    # Morning quotes carry extra premium that bleeds out by midday: value the option later in
+    # the day at that hour's richness, not at today's (rich_at). 16 = the usual close.
+    r_now = rich_at(16 - h)
     for z, path, hh in zip(b.z.values, b.path.values, b.hour.values):
         h_hist = 15.5 - hh  # hours left at that day's entry; past paths are squeezed to today's time left
         hit = False
@@ -134,7 +147,7 @@ def double_test(b, S, K, sig, st_mkt, h, ask, call=True):
             hrem = hrem / h_hist * h
             x = S * (1 + sig * (zhi if call else zlo))   # best price for us in this bar
             if hrem > 0.05:
-                val = price_st(x, K, st_mkt * math.sqrt(hrem / h), hrem)["call" if call else "put"]
+                val = price_st(x, K, st_mkt * math.sqrt(hrem / h) * rich_at(16 - hrem) / r_now, hrem)["call" if call else "put"]
             else:
                 val = max(x - K, 0) if call else max(K - x, 0)
             if val >= target + CFG.get("fill_margin", 0.0):   # a touch is not a fill
@@ -226,6 +239,23 @@ def gamma_read(S):
     top = above.loc[above.openInterest_c.idxmax()]
     return {"call_put_oi_ratio": round(c / p, 2) if p else None, "magnet_strike": float(top.strike),
             "magnet_call_oi": int(top.openInterest_c), "positive_gamma": bool(p and c / p >= 3)}
+
+
+QUOTES_FILE = sys.argv[sys.argv.index("--quotes") + 1] if "--quotes" in sys.argv else None
+
+
+def chain_file(path):
+    """Real-time chain written from the Webull connector (webull_chain.py): strike,bid_c,ask_c,
+    bid_p,ask_p and optionally oi_c,oi_p. Returns (chain, None) or (None, reason)."""
+    try:
+        m = pd.read_csv(path)
+        global GAMMA_OI
+        if {"oi_c", "oi_p"} <= set(m.columns):
+            GAMMA_OI = m[["strike", "oi_c", "oi_p"]].rename(columns={"oi_c": "openInterest_c", "oi_p": "openInterest_p"})
+        m = m[(m.ask_c > 0) & (m.ask_p > 0) & (m.ask_c >= m.bid_c) & (m.ask_p >= m.bid_p)]
+        return (m[["strike", "bid_c", "ask_c", "bid_p", "ask_p"]].reset_index(drop=True), None) if len(m) else (None, "no two-sided quotes in the Webull file")
+    except Exception as e:
+        return None, f"Webull quotes file unreadable: {e}"
 
 
 def chain_today(day):
@@ -351,7 +381,7 @@ def live() -> dict:
     S_live = float(gl.Close.iloc[-1]) / 10 if len(gl) else None
     t_live = gl.index[-1].strftime("%H:%M") if len(gl) else None
     # Option quotes run about 15 minutes behind: take VIX1D and time at that moment.
-    t_ref = x.index[-1] - pd.Timedelta(minutes=CFG["quote_delay_min"])
+    t_ref = x.index[-1] - pd.Timedelta(minutes=0 if QUOTES_FILE else CFG["quote_delay_min"])
     xr, vr = x[x.index <= t_ref], v[v.index <= t_ref]
     if not len(xr) or not len(vr):
         xr, vr = x.iloc[:1], v.iloc[:1]
@@ -362,7 +392,10 @@ def live() -> dict:
     d.index = pd.to_datetime(d.index).date
     vix_prev = float(d.Close[d.index < now.date()].iloc[-1])
 
-    m, q_err = chain_today(now.date())
+    m, q_err = chain_file(QUOTES_FILE) if QUOTES_FILE else chain_today(now.date())
+    if QUOTES_FILE and len(gl):  # real-time quotes: price them against the live index time
+        t_px = gl.index[-1]
+        h = max((pd.Timestamp(now.date()).tz_localize(ET) + pd.Timedelta(hours=close_hr) - t_px).total_seconds() / 3600, 0.25)
     S = forward_from_chain(m, S_idx) if m is not None else S_idx
     K = round(S)
     row = None if m is None else m[m.strike == K]
@@ -414,7 +447,7 @@ def live() -> dict:
         for r in m[(m.strike >= K - 3) & (m.strike <= K + 3)].itertuples()]
     return {
         "run_at": now.strftime("%Y-%m-%d %H:%M ET"), "status": "OK",
-        "quotes": "Yahoo chain" if q else f"VIX1D estimate ({q_err})",
+        "quotes": ("Webull real-time" if QUOTES_FILE else "Yahoo chain") if q else f"VIX1D estimate ({q_err})",
         "xsp_now": round(S_now, 2), "xsp_index": round(S_idx, 2), "xsp": round(S, 2),
         "xsp_live": None if S_live is None else round(S_live, 2), "live_time": t_live,
         "price_time": t_px.strftime("%H:%M"), "xsp_open": round(op, 2),
@@ -541,7 +574,7 @@ def message(a: dict) -> str:
         q = (f"bid ${o['bid']:.2f} / ask ${o['ask']:.2f}" if o["bid"] is not None else f"estimated ${o['ask']:.2f}")
         return (f"- Best {name}: {o['strike']} {name}, {q}. Sell at ${o['target']:.2f} (+{CFG['target_gain_pct']:.0f}%). "
                 f"Reached it before the close on {o['p_double']:.0f}% of similar days; average exit ${o['exit_value']:.2f} "
-                f"({o['edge_pct']:+.0f}% after fees). {o['verdict']}. "
+                f"({o['edge_pct']:+.0f}% after fees). {o['verdict']}{CFG.get('upside_caution', '') if o['verdict'] == 'UPSIDE' else ''}. "
                 f"If ${o['target']:.2f} is not reached, hold to the close (4:00 PM, 1:00 PM on half days): XSP settles in cash, "
                 f"so in the money it pays its value, out of the money it expires at $0. No midday exit (tested worse). " + CFG.get("size_rule", ""))
 
@@ -561,7 +594,7 @@ def message(a: dict) -> str:
         uline("put", ub.get("put")),
         *shadow_lines(ub, a.get("regime")),
         "At the money:",
-        f"Quotes: {a['quotes']}; Yahoo runs about 15 minutes behind, so prices are as of {a['price_time']}: XSP {a['xsp']:.2f} {'from the option prices (index print ' + format(a['xsp_index'], '.2f') + '), option IV ' + str(a['option_iv_broker_style']) + '%' if a['option_iv_broker_style'] is not None else '(index print)'}, VIX1D {a['vix1d']:.2f} (now {a['xsp_now']:.2f} and {a['vix1d_now']:.2f}). Open {a['xsp_open']:.2f}, VIX yesterday {a['vix_prev']:.2f}, {a['hours_left']:.1f} hours to the close.",
+        f"Quotes: {a['quotes']}; " + ("real-time, " if a['quotes'].startswith("Webull") else "Yahoo runs about 15 minutes behind, so ") + f"prices are as of {a['price_time']}: XSP {a['xsp']:.2f} {'from the option prices (index print ' + format(a['xsp_index'], '.2f') + '), option IV ' + str(a['option_iv_broker_style']) + '%' if a['option_iv_broker_style'] is not None else '(index print)'}, VIX1D {a['vix1d']:.2f} (now {a['xsp_now']:.2f} and {a['vix1d_now']:.2f}). Open {a['xsp_open']:.2f}, VIX yesterday {a['vix_prev']:.2f}, {a['hours_left']:.1f} hours to the close.",
         f"Expected move to the close: {a['expected_move']:.2f} points (1 std dev). Video formula: ATM call or put about ${a['video_atm']:.2f}, straddle about ${a['video_straddle']:.2f}.",
         f"Greeks at {a['strike']}: delta call {gk['call_delta']:.2f} / put {gk['put_delta']:.2f}, gamma {gk['gamma']:.3f}, vega ${gk['vega_per_pt']*100:.0f} per IV point, time decay about ${-gk['theta_per_hour']*100:.0f} per hour per contract.",
         line("call", c),
@@ -570,7 +603,7 @@ def message(a: dict) -> str:
         live_line(a, c, p),
         (f"Gamma (logged, not a rule): calls/puts open interest {a['gamma']['call_put_oi_ratio']} near the money; biggest call strike above price {a['gamma']['magnet_strike']:.0f}."
          if a.get("gamma") else "Gamma: no open interest data this run."),
-        f"These prices are as of {a['price_time']}, about 15 minutes old. Compare the live 'pay at most' with your broker's live ask. Statistical pattern, not investment advice.",
+        f"These prices are as of {a['price_time']}" + ("." if a['quotes'].startswith("Webull") else ", about 15 minutes old.") + f" Compare the live 'pay at most' with your broker's live ask. Statistical pattern, not investment advice.",
     ])
 
 

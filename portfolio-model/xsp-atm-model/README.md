@@ -159,3 +159,18 @@ once closes are in, the result of buying at the ask.
 
 Scheduled task "XSP ATM call and put check" runs it at 10:02 and 11:02 ET on
 weekdays and sends the result by phone and email.
+
+## Real-time quotes and morning richness (2026-12-20)
+
+- `webull_chain.py plan DATE LEVEL` lists today's symbols; fetch them with the
+  Webull connector's get_option_snapshot, then `webull_chain.py build OUT.csv
+  FILES` and run `atm_model.py --quotes OUT.csv`. Quotes are then real-time
+  (no 15-minute lag) and include open interest. Yahoo stays the fallback.
+- `richness_by_time` (config): real same-day option prices vs the VIX1D
+  estimate by clock hour, from the Webull archive (1.53x at 9:45, 1.07x at
+  11:00, 0.85-0.95x in the afternoon). The under-$1 replay values the option
+  later in the day at that hour's richness, so the morning premium bleeds out
+  as it does in real prices.
+- `upside_caution` (config): UPSIDE lines carry a note that the flag is
+  unproven (its 8 log picks Dec 1-18 averaged a loss). Remove it once 30+
+  live UPSIDE picks show a positive average.
