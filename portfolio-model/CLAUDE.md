@@ -78,7 +78,8 @@ the week on the correct, official closing numbers:
    is 10%+ above the ask plus $0.65. Leads with the user's rule (2026-12-01):
    only calls or puts with an ask of $1.00 or less (and $0.10 or more;
    puts $0.50 or more since 2026-12-19),
-   sold at +100% or held to the close; replays about 170 similar past days
+   sold at the target (+100% until 2026-12-20, +200% since) or held to
+   the close; replays about 170 similar past days
    hour by hour and flags UPSIDE when the average exit beats the ask by 10%
    after $1.30 round-trip fees. Prices are about 15 minutes old, so each
    line says how fair moves per XSP point. Retries the Yahoo chain for 3
@@ -519,6 +520,23 @@ Monday-open entries: do not reintroduce them.
   (13 days, 33 picks a side): calls +200% about 0% vs -9% at +100%,
   puts -23% vs -3%. Keep +100%; re-check +200% on calls at 30+ live
   picks.
+- Video set 10 (2026-12-20): "Gamma Fragility" (Barbon and Buraschi
+  2021): short dealer gamma means intraday momentum, long gamma mean
+  reversion. Free proxy, 58 days 5-minute: 9:30-11:00 autocorrelation
+  did not change the rest of the day's move (0.90 vs 0.88 of implied,
+  p 0.95); momentum-like mornings continued the morning direction 41% vs
+  66% for reverting mornings, the opposite of the claim. Real dealer
+  gamma needs paid data. No model change.
+- Exit target in dollars (2026-12-20; under-$1, about $77 a trade, 10:30,
+  fees, $0.02 fill rule; hourly 2 years / 5-min 58 days / 1-min 18 days):
+  +100% wins 49-50%, avg win $75 vs avg loss $73, about break-even
+  (-$1/-$1 hourly calls/puts). +200% wins 37-41%, avg win $130-155,
+  avg loss $72-78: calls +$3/+$17/+$57, puts +$8/+$19/-$2 a trade, both
+  hourly halves positive, positive at asks 15% richer and without the
+  top 10 days. +300% and hold-to-close average more but lean on a few
+  days. Real log (13 days): calls better at +200%, puts worse. Target
+  switched to +200% (config target_gain_pct 200). Expect streaks: 43%
+  chance of 8 losses in a row in 60 trades (12% at +100%).
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
@@ -618,7 +636,7 @@ answer and the numbers.
   propose fixes. Direction has no free-data edge (2026-12-16 notes);
   improve pricing and sizing instead of forecasting direction.
 - XSP option buys (user, 2026-12-19): recommend single calls or puts
-  only, never spreads. Hold each one until the +100% sell fills or it
+  only, never spreads. Hold each one until the +200% sell fills or it
   expires at the close (cash-settled: its value in the money, $0 out
   of it). No stops, no midday exits; risk is set by size (about 3%).
 

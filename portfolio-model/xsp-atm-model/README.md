@@ -43,7 +43,7 @@ of hourly S&P 500 and VIX1D data (10:30 and 11:30 entries), in the same bucket
 The verdict is UPSIDE only if fair is at least 10% above the ask plus $0.65
 fees.
 
-## Under-$1 rule with a 100% target (user rule, 2026-12-01)
+## Under-$1 rule with a +200% target (user rule 2026-12-01, target raised 2026-12-20)
 
 Every run scans strikes within 8 points of the money for calls and puts whose
 ask is between $0.10 and $1.00 (config: min_entry, max_entry; puts need $0.50
@@ -52,8 +52,9 @@ the backtest before skew, which makes them dearer still). For each one
 it replays the past days in today's bucket hour by hour: the index path to
 the close, scaled to today's implied move and time left, with the option
 valued along the way at today's market volatility. If the option reaches
-2x the ask (target_gain_pct 100) it is sold there; otherwise it is held to
-the close. The result is the chance of doubling and the average exit value.
+3x the ask (target_gain_pct 200; +100% until 2026-12-20) it is sold there;
+otherwise it is held to the close. The result is the chance of reaching the
+target and the average exit value.
 UPSIDE when the average exit, after $1.30 round-trip fees, beats the ask by
 10% or more. The alert's first line leads with this rule, then the ATM read.
 Hourly bars are a rough path (a double inside an hour can be missed or
@@ -68,6 +69,12 @@ the close, after $1.30 round-trip fees. Two years of hourly bars (693 days,
 - A +50% or +75% target was worse than +100% in every row (calls and puts,
   at the money and 0.3%/0.5% out of the money, both halves). Keep +100%;
   +150% was about the same or slightly better.
+- Exit target in dollars (2026-12-20; 694 mornings hourly, 58 days 5-minute,
+  18 days 1-minute): +100% wins about 50% and breaks even (avg win $75 vs
+  avg loss $73 on a $77 option). +200% wins 37-41% with avg win $130-155,
+  +$3 calls / +$8 puts a trade hourly, positive in both halves for both
+  sides and with asks 15% richer. Target raised to +200%. Logged results
+  keep hit_2x and add hit_target (the target each snapshot was scored with).
 - A touch is not a fill (2026-12-18): the +100% exit counts only when the
   option trades `fill_margin` ($0.02, config.json) past the target, in both
   the alert's double test and the logged-trade scoring. On 695 past mornings

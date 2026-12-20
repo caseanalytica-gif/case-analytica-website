@@ -312,7 +312,7 @@ def shadow_lines(best, regime):
     if regime:
         def f(n):
             o = regime.get(n)
-            return f"{n} {o['strike']} at ${o['ask']:.2f}: doubles {o['p_double']:.0f}%, edge {o['edge_pct']:+.0f}%" if o else f"{n}: none"
+            return f"{n} {o['strike']} at ${o['ask']:.2f}: reaches target {o['p_double']:.0f}%, edge {o['edge_pct']:+.0f}%" if o else f"{n}: none"
         out.append(f"REGIME: VIX 20-30 with SPY below its 200-day average. Since 2001 these days moved {regime['scale']:.2f}x what VIX implies, "
                    f"both ways. At that size: best {f('call')}; best {f('put')}. Verdicts above use the normal size; "
                    f"the larger size alone never flags a trade. Direction is still a coin flip (no tested signal).")
@@ -530,7 +530,7 @@ def message(a: dict) -> str:
     chk = [n for n, o in (("CALL", c), ("PUT", p)) if o["verdict"].startswith("CHECK")]
     ub = a["under1_best"]
     u_up = [f"{n.upper()} {o['strike']} at ${o['ask']:.2f}" for n, o in ub.items() if o and o["verdict"] == "UPSIDE"]
-    head = (f"XSP {a['run_at']}: " + (f"UPSIDE under $1, 2x target: {' and '.join(u_up)}" if u_up else "NO UPSIDE under $1")
+    head = (f"XSP {a['run_at']}: " + (f"UPSIDE under $1, +{CFG['target_gain_pct']:.0f}% target: {' and '.join(u_up)}" if u_up else "NO UPSIDE under $1")
             + " | ATM: " + (f"UPSIDE in {' and '.join(any_up)}" if any_up else
                             f"CHECK QUOTE on {' and '.join(chk)}" if chk else "no upside"))
 
@@ -608,7 +608,7 @@ def fill_results(doc_dir):
     """For logged snapshots from earlier days (or today after 4:05 PM), replay the
     S&P 500 minute by minute from the snapshot to the close and score the user's
     exit: did the option reach 2x the ask, best gain seen, and the result of
-    selling at +100% else at the close. Option values along the way use the
+    selling at the target (config target_gain_pct) else at the close. Option values along the way use the
     snapshot's own implied volatility. Writes fill_updates.json:
     [{doc_id, data}] for the scheduled run to merge into the quote log."""
     import glob
@@ -646,7 +646,7 @@ def fill_results(doc_dir):
             vscale = np.ones(len(p))
         hrem = np.array([max((end_t - ts).total_seconds() / 3600 - 1 / 60, 0) for ts in p.index])
 
-        def score(K, ask, call):
+        def score(K, ask, call, tgt=None):
             if not K or not ask:
                 return None
             best = 0.0
@@ -656,15 +656,19 @@ def fill_results(doc_dir):
                        else (max(x - K, 0) if call else max(K - x, 0)))
                 best = max(best, val)
             fin = max(close - K, 0) if call else max(K - close, 0)
-            hit = best >= 2 * ask + CFG.get("fill_margin", 0.0)   # must trade past the target to fill
-            return {"strike": K, "ask": ask, "hit_2x": bool(hit), "best_gain_pct": round((best / ask - 1) * 100),
-                    "exit_pct": 100 if hit else round((fin / ask - 1) * 100), "close_pct": round((fin / ask - 1) * 100)}
+            tgt = tgt or ask * (1 + CFG["target_gain_pct"] / 100)   # the target the snapshot was scored with
+            fm = CFG.get("fill_margin", 0.0)
+            hit = best >= tgt + fm   # must trade past the target to fill
+            return {"strike": K, "ask": ask, "target": round(tgt, 2), "hit_target": bool(hit),
+                    "hit_2x": bool(best >= 2 * ask + fm), "best_gain_pct": round((best / ask - 1) * 100),
+                    "exit_pct": round((tgt / ask - 1) * 100) if hit else round((fin / ask - 1) * 100),
+                    "close_pct": round((fin / ask - 1) * 100)}
 
         data = {"after_high": round(float(hi.max()), 2), "after_low": round(float(lo.min()), 2),
                 "close_1m": round(close, 2), "level_at_snapshot_gspc": round(float(p.Open.iloc[0]) / 10, 2)}
         for key, side in (("under1_call", True), ("under1_put", False)):
             o = r.get(key) or {}
-            data[key + "_result"] = score(o.get("strike"), o.get("ask"), side)
+            data[key + "_result"] = score(o.get("strike"), o.get("ask"), side, o.get("target"))
         data["atm_call_result"] = score(r.get("strike"), r.get("call_ask"), True)
         data["atm_put_result"] = score(r.get("strike"), r.get("put_ask"), False)
         gm = r.get("gamma") or {}
@@ -676,7 +680,7 @@ def fill_results(doc_dir):
     dest.write_text(json.dumps(out, indent=1))
     for u in out:
         d = u["data"]
-        parts = [f"{k.replace('_result','')}: {'HIT 2x' if v['hit_2x'] else 'no'} (best {v['best_gain_pct']:+d}%, exit {v['exit_pct']:+d}%)"
+        parts = [f"{k.replace('_result','')}: {'HIT target' if v.get('hit_target', v['hit_2x']) else 'no'} (best {v['best_gain_pct']:+d}%, exit {v['exit_pct']:+d}%)"
                  for k, v in d.items() if k.endswith("_result") and v]
         print(f"{u['doc_id']}: XSP high {d['after_high']}, low {d['after_low']}, close {d['close_1m']} | " + "; ".join(parts))
     print(f"{len(out)} rows -> {dest}")
@@ -685,7 +689,7 @@ def fill_results(doc_dir):
 def score_chain(csv_path, hhmm):
     """Score a chain typed from the user's screenshot: CSV with strike,bid_c,ask_c,bid_p,ask_p.
     Uses live VIX1D and XSP open from Yahoo, today's bucket, and the user's rule
-    (ask $0.10-$1.00, sell at +100%). Prints every candidate ranked by edge and by
+    (ask $0.10-$1.00, sell at the target gain). Prints every candidate ranked by edge and by
     chance of doubling, plus the ATM read."""
     now = datetime.now(ET)
     ch = pd.read_csv(csv_path)
@@ -717,12 +721,12 @@ def score_chain(csv_path, hhmm):
     print(f"XSP {S:.2f} from the options at {hhmm} (open {op:.2f}), {h:.1f} h left, VIX1D {iv:.2f}, VIX prev {vix_prev:.2f}")
     print(f"Option-implied move to close {S*st:.2f} pts (IV {st/math.sqrt(h/8760)*100:.1f}%); bucket {label}, {len(b)} days, up {float((b.z>0).mean()*100):.0f}%")
     cands = [dict(o, side=s) for s, lst in allc.items() for o in lst]
-    print("\nUnder $1, sell at +100% (ranked by edge after fees):")
+    print(f"\nUnder $1, sell at +{CFG['target_gain_pct']:.0f}% (ranked by edge after fees):")
     for o in sorted(cands, key=lambda o: -o["edge_pct"]):
-        print(f"  {o['side']:4s} {o['strike']} ask {o['ask']:.2f} -> sell {o['target']:.2f}: doubles {o['p_double']:.0f}%, avg exit {o['exit_value']:.2f}, edge {o['edge_pct']:+.0f}%  {o['verdict']}")
+        print(f"  {o['side']:4s} {o['strike']} ask {o['ask']:.2f} -> sell {o['target']:.2f}: reaches it {o['p_double']:.0f}%, avg exit {o['exit_value']:.2f}, edge {o['edge_pct']:+.0f}%  {o['verdict']}")
     if cands:
         pb = max(cands, key=lambda o: o["p_double"]); eb = max(cands, key=lambda o: o["edge_pct"])
-        print(f"Most likely to double: {pb['side']} {pb['strike']} ({pb['p_double']:.0f}%). Best edge: {eb['side']} {eb['strike']} ({eb['edge_pct']:+.0f}%).")
+        print(f"Most likely to reach the target: {pb['side']} {pb['strike']} ({pb['p_double']:.0f}%). Best edge: {eb['side']} {eb['strike']} ({eb['edge_pct']:+.0f}%).")
     for ln in shadow_lines(best, regime):
         print(ln)
     print(f"\nATM {K0}: call ask {r.ask_c:.2f} fair {fc:.2f} ({(fc/r.ask_c-1)*100:+.0f}%, {fc1-fc:+.2f}/pt); put ask {r.ask_p:.2f} fair {fp:.2f} ({(fp/r.ask_p-1)*100:+.0f}%, {fp1-fp:+.2f}/pt)")

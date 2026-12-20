@@ -32,11 +32,12 @@ description: Use when the user pastes or screenshots live XSP option quotes or a
    say the 9:45 screenshot decides. Never email from a pre-open score.
 5. Report: XSP level, option-implied move vs the calibrated VIX1D move
    (VIX1D x sqrt(hours/3456)), then a table of every ask $0.10-$1.00:
-   sell price (2x), chance of doubling, edge after $1.30 fees, verdict
-   (UPSIDE at 10%+). Name the most likely to double and the best edge.
+   sell price (3x, the +200% target since 2026-12-20), chance of reaching
+   it, edge after $1.30 fees, verdict (UPSIDE at 10%+). Name the most
+   likely to reach the target and the best edge.
    Then the ATM fair and per-point move.
 6. Apply all skills: skew (calls are the cheap side), size about 3% of the
-   account, sell at +100%, no tight stop, adjust "pay at most" by the
+   account, sell at +200%, no tight stop, adjust "pay at most" by the
    per-point move for where XSP is now, today's 9:20 spread check and the
    weekly Difference so far. On Fridays give the VIX close that would
    trigger the weekly rules: SPY/SSO at VIX <= Monday open - 5, SVOL at
@@ -56,7 +57,7 @@ description: Use when the user pastes or screenshots live XSP option quotes or a
    pass or fail: (1) true XSP level and live ask; (2) ask at or below the
    adjusted "pay at most"; (3) edge +10% or more after fees; (4) bid-ask
    spread under 10% of the ask; (5) no major event today. All five pass:
-   buy at the mid, about 3% of the account, sell order at +100%, no stop.
+   buy at the mid, about 3% of the account, sell order at +200%, no stop.
    Any fail: no trade.
 7. Add the snapshot to the quote log (artifact
    https://claude.ai/artifact/TxFpYgXUtituqcCqxMiewo, collection "quotes",
@@ -102,7 +103,7 @@ description: Use when the user pastes or screenshots live XSP option quotes or a
    option at UPSIDE, a $1 bull put at or above its "accept at least"
    credit, or a weekly rule firing), to ijafri308@gmail.com and
    caseanalytica@gmail.com, subject "XSP trade: <option> <date> <time>".
-   Body: the option or spread, the price limit, the exit (the +100% sell
+   Body: the option or spread, the price limit, the exit (the +200% sell
    price, and if it is not reached, hold to the close: 4:00 PM, 1:00 PM
    on half days; XSP settles in cash, no midday exit), the size (about
    3% of the account for an option buy, one spread per $100 for the bull

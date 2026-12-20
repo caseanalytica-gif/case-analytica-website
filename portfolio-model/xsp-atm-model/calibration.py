@@ -51,7 +51,7 @@ def quotes_section(rows):
             lines.append(f"- {side}: no scored snapshots yet.")
             continue
         pred = np.mean([o.get("p_double", np.nan) for o, _ in pr])
-        hit = np.mean([res["hit_2x"] for _, res in pr]) * 100
+        hit = np.mean([res.get("hit_target", res["hit_2x"]) for _, res in pr]) * 100
         ex = np.mean([res["exit_pct"] for _, res in pr])
         edge = np.mean([o.get("edge_pct", np.nan) for o, _ in pr])
         up = [res["exit_pct"] for o, res in pr if o.get("verdict") == "UPSIDE"]
