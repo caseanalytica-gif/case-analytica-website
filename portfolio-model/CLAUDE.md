@@ -675,8 +675,8 @@ answer and the numbers.
 - If the user's pictures are not there yet, run the day's checks anyway and
   score the pictures as soon as they arrive (uploads can lag the message).
   On Yahoo rate-limit days the user's screenshots are the only real quotes.
-- Email only trade suggestions (asked 2026-12-11), to ijafri308@gmail.com
-  and caseanalytica@gmail.com: a specific option or spread to place, with
+- Email only trade suggestions (asked 2026-12-11), to ijafri308@gmail.com,
+  catherinejsidoti@gmail.com (added 2026-12-22) and caseanalytica@gmail.com: a specific option or spread to place, with
   the price limit, the exit and the size. No email for no-trade results,
   research, memory changes or anything else. If a send fails, say so.
 - The user sends real-time XSP same-day chain screenshots at about 9:45

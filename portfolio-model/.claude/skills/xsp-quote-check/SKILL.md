@@ -110,8 +110,8 @@ description: Use when the user pastes or screenshots live XSP option quotes or a
 10b. The user sends real-time screenshots at about 9:45 and 10:00 AM ET.
    Score each at once. Email only when a trade qualifies (an under-$1
    option at UPSIDE, a $1 bull put at or above its "accept at least"
-   credit, or a weekly rule firing), to ijafri308@gmail.com and
-   caseanalytica@gmail.com, subject "XSP trade: <option> <date> <time>".
+   credit, or a weekly rule firing), to ijafri308@gmail.com,
+   catherinejsidoti@gmail.com and caseanalytica@gmail.com, subject "XSP trade: <option> <date> <time>".
    Body: the option or spread, the price limit, the exit (the +200% sell
    price, and if it is not reached, hold to the close: 4:00 PM, 1:00 PM
    on half days; XSP settles in cash, no midday exit), the size (about
