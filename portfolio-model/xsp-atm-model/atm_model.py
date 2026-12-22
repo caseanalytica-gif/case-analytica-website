@@ -371,6 +371,14 @@ def live() -> dict:
     v = _dl("^VIX1D", period="1d", interval="1m")
     x = x[x.index.date == now.date()]
     v = v[v.index.date == now.date()]
+    if not len(x):
+        # Yahoo's ^XSP feed sometimes fails (rate limits): fall back to the S&P 500 / 10.
+        g = _dl("^GSPC", period="1d", interval="1m")
+        g = g[g.index.date == now.date()]
+        if len(g):
+            x = g.copy()
+            for c in ("Open", "High", "Low", "Close"):
+                x[c] = x[c] / 10
     if not len(x) or not len(v) or now.weekday() >= 5:
         return {"run_at": now.strftime("%Y-%m-%d %H:%M ET"), "status": "NO DATA"}
     op = float(x.Open.iloc[0])
