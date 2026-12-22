@@ -571,7 +571,13 @@ def message(a: dict) -> str:
     chk = [n for n, o in (("CALL", c), ("PUT", p)) if o["verdict"].startswith("CHECK")]
     ub = a["under1_best"]
     u_up = [f"{n.upper()} {o['strike']} at ${o['ask']:.2f}" for n, o in ub.items() if o and o["verdict"] == "UPSIDE"]
-    head = (f"XSP {a['run_at']}: " + (f"UPSIDE under $1, +{CFG['target_gain_pct']:.0f}% target: {' and '.join(u_up)}" if u_up else "NO UPSIDE under $1")
+    # Tie-breaker (2026-12-22): when both sides flag UPSIDE, name the call. In the quote log the
+    # call edge ranked real exits (rank corr +0.30) and the put edge did not (-0.01). Not a direction call.
+    tie = ""
+    if len(u_up) == 2 and CFG.get("prefer_call_on_tie", True):
+        u_up = [u for u in u_up if u.startswith("CALL")]
+        tie = " (both sides UPSIDE: call preferred, tie-breaker)"
+    head = (f"XSP {a['run_at']}: " + (f"UPSIDE under $1, +{CFG['target_gain_pct']:.0f}% target: {' and '.join(u_up)}{tie}" if u_up else "NO UPSIDE under $1")
             + " | ATM: " + (f"UPSIDE in {' and '.join(any_up)}" if any_up else
                             f"CHECK QUOTE on {' and '.join(chk)}" if chk else "no upside"))
 

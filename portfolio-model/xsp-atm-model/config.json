@@ -80,5 +80,6 @@
     ]
   ],
   "richness_note": "Real 0DTE trade price / VIX1D estimate (market scale) by ET clock hour, Webull archive 12/14-12/18 (5 days, options $0.30-$3, medians). double_test values the option later in the day at that hour's richness. Refit as the archive grows.",
-  "upside_caution": " (unproven: the 8 UPSIDE picks in the Dec 1-18 log averaged a loss; size small)"
+  "upside_caution": " (unproven: the 8 UPSIDE picks in the Dec 1-18 log averaged a loss; size small)",
+  "prefer_call_on_tie": true
 }

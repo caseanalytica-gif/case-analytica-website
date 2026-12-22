@@ -593,6 +593,15 @@ Monday-open entries: do not reintroduce them.
   1.20x at 10:30, 1.07x at 11:00. Fixes: Webull quotes in the alerts,
   time-of-day richness in fair, UPSIDE as context until 30+ live picks,
   retest entries and targets on about 30 archive days.
+- Midday reversal (2026-12-22; SPY hourly, 720 days, 12:30 to close by the
+  open-to-12:30 move in fifths): closed above 12:30 51-55% vs 53.8% all
+  days (p 0.62-0.93), worst-fifth mornings avg -0.05%, up mornings
+  reversed 46-47%. Chance. Call tie-breaker (added to atm_model.py, config
+  prefer_call_on_tie): when both under-$1 options flag UPSIDE, the
+  headline names only the call (log: call edge ranks exits +0.30, put
+  edge -0.01). Not a direction call. 12/22: 729 call and put both UPSIDE at
+  12:42; the put was emailed and fell to $0.20; the user bought the call
+  at $0.54 and sold at $1.60 (+$104.70 net, first trade in the tracker).
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
