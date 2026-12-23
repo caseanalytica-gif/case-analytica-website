@@ -628,6 +628,31 @@ Monday-open entries: do not reintroduce them.
   56% of days. Round numbers: after crossing a 50-point level (hourly, 2
   years, n1164) the next bar continued 51%; 25-point (5-min, 60 days,
   n970) 49%, same as non-crossing moves. No change.
+- First-hour heat (2026-12-23; S&P 500 hourly, 674 days, 10:30 entry,
+  option nearest $0.80 in $0.50-1.00, +200% or close, fees, $0.02 fill
+  rule, VIX1D-priced at 10:30 richness): the 9:30-10:30 range as a
+  multiple of VIX1D's implied one-hour move ranks the rest of the day's
+  reach (rho +0.10, halves +0.08/+0.13). Walk-forward top 20%: calls
+  +$2.7 vs -$14.4 other days, puts +$9.4 vs -$4.1; call plus put +$12
+  vs -$18 (shuffle p 0.004; top 10-40% p 0.000-0.019; both halves;
+  every VIX1D third). At 1.15x/1.30x richer entries the gap held
+  ($12-18 a side) but all groups lost. 11:30 entry about half the edge
+  (VIX1D rose 0.5 vs 0.2 by 11:30). Prior realized/implied (1, 5, 20
+  days), VIX1D change and level: no ranking (rho -0.05 to +0.05). FOMC
+  days 1.23x reach (19), Friday calls -$22 vs -$8: watch only. Real
+  checks: Webull archive 6 days, no extra markup on hot days; quote log
+  4 hot days, 8 picks -$29 vs +$4 (13), mostly 12:30 entries.
+  atm_model.py prints a FIRST HOUR context line from 10:30 (config
+  first_hour_heat) and logs first_hour; never flags or emails from it.
+  Retest on real quotes at about 20 hot days.
+- Richness refit (2026-12-23; Webull archive 12/14-12/22, 7 days, 686
+  trades $0.30-3): the current time-of-day curve held on days it never
+  saw (12/21-22 error 0.168 vs 0.231 uncorrected); a 7-day refit was no
+  better (leave-one-day-out 0.192 vs 0.188), so config is unchanged.
+  Puts run richer than calls in the morning (1.67x vs 1.37x at 9:45,
+  1.25x vs 1.09x at 10:30); separate curves cut error only to 0.187 and
+  would deepen the morning-put pessimism the log already shows, so not
+  adopted. 12/22 archived by hand from chat (the 4:23 PM task missed it).
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
