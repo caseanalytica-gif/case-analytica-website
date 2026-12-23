@@ -84,6 +84,8 @@
   "prefer_call_on_tie": true,
   "first_hour_heat": {
     "hot_pctile": 80,
-    "note": "Backtest (2 years hourly, VIX1D-priced, walk-forward): after a top-20% first hour, 10:30 option buys did about $30 a day better (call plus put) than other days, both halves, every VIX1D level; the edge halves by 11:30 as VIX1D catches up. Not yet confirmed on real quotes (4 logged hot days so far lost)."
+    "note": "Since 2026-12-23 a hot first hour (top 20%) prices the under-$1 scan from past hot-first-hour days (walk-forward 488 days: put UPSIDE picks -$6.0 a trade vs -$16.5 before, both halves better, still a loss on average). Not yet confirmed on real quotes.",
+    "use_in_fair": true,
+    "min_days": 30
   }
 }

@@ -144,6 +144,24 @@ def first_hour_heat(now):
             "hot": pct is not None and pct >= fh["hot_pctile"] / 100, "days": len(past)}
 
 
+def heat_bucket(b, hist, heat, day):
+    """Heat-aware fair (2026-12-23): on a hot first hour, price the under-$1 scan from past days
+    whose first hour was also in the top 20%. Walk-forward, 488 days: put UPSIDE picks -$6.0 a
+    trade vs -$16.5 (halves -6.3/-5.7 vs -15.3/-24.5), edge ranking better on both sides."""
+    fh = CFG.get("first_hour_heat") or {}
+    if not fh.get("use_in_fair") or not heat or not heat.get("hot"):
+        return b
+    past = {d: x for d, x in HEAT_HIST.items() if d < day}
+    if not past:
+        return b
+    thr = float(np.quantile(list(past.values()), fh["hot_pctile"] / 100))
+    hot_days = {d for d, x in past.items() if x > thr}
+    bh = b[b.day.isin(hot_days)]
+    if len(bh) < fh.get("min_days", 30):
+        bh = hist[hist.day.isin(hot_days)]
+    return bh if len(bh) >= fh.get("min_days", 30) else b
+
+
 def bucket(hist: pd.DataFrame, vix_prev: float, morning_up: bool):
     hi = vix_prev >= CFG["split_vix"]
     b = hist[((hist.vix_prev >= CFG["split_vix"]) == hi) & (hist.morning_up == morning_up)]
@@ -486,9 +504,12 @@ def live() -> dict:
     st_use = st_q or st_v
     g = price_st(S, K, st_use, h)
     est_fn = lambda k, c: price_st(S, k, st_v, h)["call" if c else "put"]
-    best, scan = scan_under(b, S, K, sig, st_use, h, m if q else None, est_fn)
-    regime = regime_scan(b, S, K, sig, st_use, h, m if q else None, est_fn, vix_prev, now.date())
     heat = first_hour_heat(now)
+    b_scan = heat_bucket(b, hist, heat, now.date())
+    if heat is not None:
+        heat["fair_days"] = int(len(b_scan)) if b_scan is not b else None
+    best, scan = scan_under(b_scan, S, K, sig, st_use, h, m if q else None, est_fn)
+    regime = regime_scan(b_scan, S, K, sig, st_use, h, m if q else None, est_fn, vix_prev, now.date())
     near = [] if m is None else [
         {"strike": float(r.strike), "call_bid": float(r.bid_c), "call_ask": float(r.ask_c),
          "put_bid": float(r.bid_p), "put_ask": float(r.ask_p)}
@@ -609,8 +630,11 @@ def heat_lines(fh):
     if not fh:
         return []
     tag = "HOT FIRST HOUR" if fh["hot"] else "First hour"
-    return [f"{tag} (context, not a rule): 9:30-10:30 range {fh['ratio']:.2f}x the move VIX1D implied for that hour, "
-            f"percentile {fh['pctile']} of {fh['days']} past days. " + CFG["first_hour_heat"]["note"]]
+    kind = "sets the under-$1 fair" if fh.get("fair_days") else "context, not a rule"
+    return [f"{tag} ({kind}): 9:30-10:30 range {fh['ratio']:.2f}x the move VIX1D implied for that hour, "
+            f"percentile {fh['pctile']} of {fh['days']} past days. "
+            + (f"The under-$1 scan is priced from {fh['fair_days']} past hot-first-hour entries. " if fh.get("fair_days") else "")
+            + CFG["first_hour_heat"]["note"]]
 
 
 def message(a: dict) -> str:
