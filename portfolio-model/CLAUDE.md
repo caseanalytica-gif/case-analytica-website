@@ -611,6 +611,14 @@ Monday-open entries: do not reintroduce them.
   -$24). 12:30-1:30 entries near break-even (-$1 to -$12), 2:30 entries
   -$28 to -$31. Real Webull archive 12/14-12/21: 10 trades, 2 won, -$169.
   About $20-25 a trade worse than the current $0.50-1.00 rule. Not adopted.
+- VIX / 16 as the day's move (2026-12-22; 694 days hourly, 9:30 and 10:30
+  to the close, a correct 1-sd forecast gives |move| / forecast 0.80):
+  VIX/16 0.46 at 9:30 and 0.41 at 10:30 (overstates by 60-70%), corr with
+  |move| 0.48/0.43; VIX1D 0.73/0.64, corr 0.54/0.52, both halves agree.
+  VIX/16 ran a median 1.64x VIX1D (middle 60% 1.35-1.96x), so no fixed
+  scale replaces it. Pre-open use prior-close VIX1D x 0.8; VIX/16 x 0.6
+  only as a rough fallback. Live VIX1D from TradingView beats waiting
+  for Yahoo.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
