@@ -602,6 +602,15 @@ Monday-open entries: do not reintroduce them.
   edge -0.01). Not a direction call. 12/22: 729 call and put both UPSIDE at
   12:42; the put was emailed and fell to $0.20; the user bought the call
   at $0.54 and sold at $1.60 (+$104.70 net, first trade in the tracker).
+- ATM at $0.60 or less (2026-12-22): buy the strike nearest XSP the first
+  time its ask is $0.60 or less (10:30-3:30), +200% or close, fees, $0.02
+  fill rule. 2 years hourly, VIX1D-priced with time-of-day richness: an
+  ATM that cheap appears on 18-20% of days, median 2:30 PM at $0.52-0.53;
+  calls -$21 a trade (won 11%, halves -10/-31, 12% of months positive),
+  puts -$18 (won 16%, halves -11/-24, 25%); +100% no better (-$18 to
+  -$24). 12:30-1:30 entries near break-even (-$1 to -$12), 2:30 entries
+  -$28 to -$31. Real Webull archive 12/14-12/21: 10 trades, 2 won, -$169.
+  About $20-25 a trade worse than the current $0.50-1.00 rule. Not adopted.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
