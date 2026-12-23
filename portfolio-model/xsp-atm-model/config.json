@@ -84,8 +84,8 @@
   "prefer_call_on_tie": true,
   "first_hour_heat": {
     "hot_pctile": 80,
-    "note": "Since 2026-12-23 a hot first hour (top 20%) prices the under-$1 scan from past hot-first-hour days (walk-forward 488 days: put UPSIDE picks -$6.0 a trade vs -$16.5 before, both halves better, still a loss on average). Not yet confirmed on real quotes.",
-    "use_in_fair": true,
+    "note": "Logged for a later retest only (2026-12-23). Backtest: after a top-20% first hour, 10:30 option buys did better than other days but still lost at real prices; a heat-aware fair was tested and not adopted (user kept the existing model).",
+    "use_in_fair": false,
     "min_days": 30
   }
 }
