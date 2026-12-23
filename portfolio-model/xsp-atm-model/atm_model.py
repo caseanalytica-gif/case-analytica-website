@@ -86,6 +86,9 @@ def history() -> pd.DataFrame:
         if not len(prev):
             continue
         gv = v[v.index.date == day]
+        h930 = first_hour_ratio(g, gv, day)
+        if h930 is not None:
+            HEAT_HIST[day] = h930
         op, cl = float(g.Open.iloc[0]), float(g.Close.iloc[-1])
         for hh in (10, 11):
             t = pd.Timestamp(day).tz_localize(ET) + pd.Timedelta(hours=hh, minutes=30)
@@ -103,6 +106,42 @@ def history() -> pd.DataFrame:
             rows.append({"day": day, "hour": hh, "z": (cl / S - 1) / sig, "sig": sig,
                          "vix_prev": float(prev.iloc[-1]), "morning_up": S >= op, "path": path})
     return pd.DataFrame(rows)
+
+
+HEAT_HIST = {}  # day -> first-hour range ratio, filled by history()
+
+
+def first_hour_ratio(g, gv, day):
+    """9:30-10:30 range of the S&P 500 (hourly bar) as a multiple of the one-hour move VIX1D
+    implied at 9:30. None when the bars are missing."""
+    t0 = pd.Timestamp(day).tz_localize(ET) + pd.Timedelta(hours=9, minutes=30)
+    if t0 not in g.index or t0 not in gv.index:
+        return None
+    r = g.loc[t0]
+    sig1 = float(gv.Open[t0]) / 100 * math.sqrt(1 / HPY)
+    if sig1 <= 0 or float(r.Open) <= 0:
+        return None
+    return (float(r.High) - float(r.Low)) / float(r.Open) / sig1
+
+
+def first_hour_heat(now):
+    """Context only (2026-12-23 test): today's first-hour ratio and its percentile among past
+    days. Needs the 9:30 hourly bar to be complete (10:30 ET or later)."""
+    fh = CFG.get("first_hour_heat")
+    if not fh or not HEAT_HIST or (now.hour, now.minute) < (10, 30):
+        return None
+    try:
+        g = _dl("^GSPC", period="1d", interval="1h"); gv = _dl("^VIX1D", period="1d", interval="1h")
+        g, gv = g[g.index.date == now.date()], gv[gv.index.date == now.date()]
+        r = first_hour_ratio(g, gv, now.date())
+    except Exception:
+        return None
+    if r is None:
+        return None
+    past = [x for d, x in HEAT_HIST.items() if d < now.date()]
+    pct = float(np.mean([x < r for x in past])) if past else None
+    return {"ratio": round(r, 2), "pctile": None if pct is None else round(pct * 100),
+            "hot": pct is not None and pct >= fh["hot_pctile"] / 100, "days": len(past)}
 
 
 def bucket(hist: pd.DataFrame, vix_prev: float, morning_up: bool):
@@ -449,6 +488,7 @@ def live() -> dict:
     est_fn = lambda k, c: price_st(S, k, st_v, h)["call" if c else "put"]
     best, scan = scan_under(b, S, K, sig, st_use, h, m if q else None, est_fn)
     regime = regime_scan(b, S, K, sig, st_use, h, m if q else None, est_fn, vix_prev, now.date())
+    heat = first_hour_heat(now)
     near = [] if m is None else [
         {"strike": float(r.strike), "call_bid": float(r.bid_c), "call_ask": float(r.ask_c),
          "put_bid": float(r.bid_p), "put_ask": float(r.ask_p)}
@@ -469,6 +509,7 @@ def live() -> dict:
         "up_share": round(float((b.z > 0).mean() * 100), 1),
         "call": sides["call"], "put": sides["put"], "chain_near": near,
         "under1_best": best, "under1_all": scan, "gamma": gamma_read(S), "regime": regime,
+        "first_hour": heat,
     }
 
 
@@ -548,7 +589,7 @@ def log_row(a: dict) -> dict:
         "call_verdict": a["call"]["verdict"], "put_verdict": a["put"]["verdict"],
         "chain_near": a["chain_near"], "xsp_close": None,
         "under1_call": a["under1_best"].get("call"), "under1_put": a["under1_best"].get("put"),
-        "gamma": a.get("gamma"),
+        "gamma": a.get("gamma"), "first_hour": a.get("first_hour"),
         "source": SOURCE, "open30": open30(),
     }
 
@@ -561,6 +602,15 @@ def live_line(a, c, p):
     cm = max(c["max_pay"] + c["fair_per_point"] * d, 0); pm = max(p["max_pay"] + p["fair_per_point"] * d, 0)
     return (f"Live XSP {a['xsp_live']:.2f} at {a['live_time']} (S&P 500 / 10, {d:+.2f} vs the priced level): "
             f"pay at most about ${cm:.2f} for the {a['strike']} call and ${pm:.2f} for the {a['strike']} put.")
+
+
+def heat_lines(fh):
+    """First-hour context line. Never flags or emails a trade."""
+    if not fh:
+        return []
+    tag = "HOT FIRST HOUR" if fh["hot"] else "First hour"
+    return [f"{tag} (context, not a rule): 9:30-10:30 range {fh['ratio']:.2f}x the move VIX1D implied for that hour, "
+            f"percentile {fh['pctile']} of {fh['days']} past days. " + CFG["first_hour_heat"]["note"]]
 
 
 def message(a: dict) -> str:
@@ -607,6 +657,7 @@ def message(a: dict) -> str:
         uline("call", ub.get("call")),
         uline("put", ub.get("put")),
         *shadow_lines(ub, a.get("regime")),
+        *heat_lines(a.get("first_hour")),
         "At the money:",
         f"Quotes: {a['quotes']}; " + ("real-time, " if a['quotes'].startswith("Webull") else "Yahoo runs about 15 minutes behind, so ") + f"prices are as of {a['price_time']}: XSP {a['xsp']:.2f} {'from the option prices (index print ' + format(a['xsp_index'], '.2f') + '), option IV ' + str(a['option_iv_broker_style']) + '%' if a['option_iv_broker_style'] is not None else '(index print)'}, VIX1D {a['vix1d']:.2f} (now {a['xsp_now']:.2f} and {a['vix1d_now']:.2f}). Open {a['xsp_open']:.2f}, VIX yesterday {a['vix_prev']:.2f}, {a['hours_left']:.1f} hours to the close.",
         f"Expected move to the close: {a['expected_move']:.2f} points (1 std dev). Video formula: ATM call or put about ${a['video_atm']:.2f}, straddle about ${a['video_straddle']:.2f}.",
