@@ -710,6 +710,8 @@ answer and the numbers.
   sed 's#^- `main.py`: entry point#- `portfolio-model-code/main.py`: entry point#' CLAUDE.md > "$F/CLAUDE.md"
   mkdir -p "$F/.claude" && cp -r .claude/skills "$F/.claude/"; then zip the
   folder and send it with SendUserFile.
+  Send the zip only after the command that rebuilds it has finished, never
+  in the same parallel batch (12/22 sent a stale copy that way).
 - "Save", "save to memory", "approve and save" and "approve both" mean
   write the change now, commit, push and refresh the Mac zip; no second
   preview is needed.
@@ -726,6 +728,11 @@ answer and the numbers.
   (date, option, buy, sell or null if open, qty, fees). Read it with
   ArtifactData before stating balance, the month's stop status or contract
   count; if it is empty, say so and ask for numbers, never assume them.
+  The database is read and written with ArtifactData or, where that is
+  gone, the claude-artifacts db tools (db_get, db_list, db_write). When
+  the user reports a fill, write it to trades at once (date, option, buy,
+  sell, qty, fees, net, buy time, the signal at scoring, how it exited),
+  read it back, then give the month's total and stop status.
 - A /goal that only the user's input can meet (an account balance, a
   screenshot, a choice): say so once, name what is needed and that
   /goal clear ends it, then stop. Do not re-check or repeat the message.

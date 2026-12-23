@@ -122,6 +122,12 @@ description: Use when the user pastes or screenshots live XSP option quotes or a
    $1,500 or more, else 1; no suggestion if the month has hit -$400 or has
    fallen to half a peak of +$300 or more. If the tracker is empty, use 1
    contract and say the account was not checked.
+   When both under-$1 options flag UPSIDE, email the call (tie-breaker,
+   config prefer_call_on_tie; log call edge ranks exits +0.30, put
+   -0.01). Re-pull the option's live quote right before sending: if
+   the ask moved, keep the scored price limit and give the +200% sell
+   for both the scored and the live ask. A user's VIX1D screenshot
+   (TradingView) replaces Yahoo's 15-minute-old VIX1D.
 
 ## Always
 11. Lead with the verdict and the numbers. One snapshot is not an edge.
