@@ -619,6 +619,15 @@ Monday-open entries: do not reintroduce them.
   scale replaces it. Pre-open use prior-close VIX1D x 0.8; VIX/16 x 0.6
   only as a rough fallback. Live VIX1D from TradingView beats waiting
   for Yahoo.
+- Video set 12 (2026-12-23): TradeX "ORB Sniper" (15-min opening range,
+  MNQ, "80% of 2,270 trades"), round-number stop clustering (Osler 2003
+  idea via "don't copy research papers"), SSRN plus AI summaries (concept,
+  intraday momentum already tested 12/16). 15-min ORB on the S&P 500, 59
+  days of 5-minute bars: closed beyond the first break 42% (p 0.30), 1x
+  range target vs other-side stop 25 won / 25 lost, both sides broken on
+  56% of days. Round numbers: after crossing a 50-point level (hourly, 2
+  years, n1164) the next bar continued 51%; 25-point (5-min, 60 days,
+  n970) 49%, same as non-crossing moves. No change.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
