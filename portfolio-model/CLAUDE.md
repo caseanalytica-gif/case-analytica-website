@@ -653,6 +653,16 @@ Monday-open entries: do not reintroduce them.
   1.25x vs 1.09x at 10:30); separate curves cut error only to 0.187 and
   would deepen the morning-put pessimism the log already shows, so not
   adopted. 12/22 archived by hand from chat (the 4:23 PM task missed it).
+- Video set 13 (2026-12-24): fibsandflow "VIX has GEX levels" (VIX
+  option gamma as a volatility floor; paid data, not tested), TradeX ORB
+  Sniper (exact repeat of set 12), kwaant MFE take-profit placement,
+  Titans of Tomorrow market profile "80% rule". MFE on real Webull
+  prices (8 days, 33 options $0.50-1.00 at 10:30): reached +50% 58%,
+  +100% 39%, +200% 33%, +300% 27%, +400% 24%; median peak 1.71x, 75th
+  percentile 4.9x; one side won each day, so 8 direction calls, not 33
+  trades. Supports the +200% target. 80% rule (SPY 5-min, 60 days, 18
+  qualifying days): crossed the value area 44-46%, the same distance the
+  other way 61-62%. No change.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
