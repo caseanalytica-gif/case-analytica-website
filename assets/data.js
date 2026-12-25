@@ -330,6 +330,20 @@ const VIDEOS = [
 
 const ARTICLES = [
   {
+    slug: "nypd-subway-repeat-offender-figure-840-arrests-ny",
+    title: "NYC Subway Fare Evasion: Black New Yorkers Were 63% of Arrests and 36% of Summonses",
+    category: "System",
+    stage: "system",
+    date: "2026-12-24",
+    cover: "race",
+    coverStat: "63% vs 36%.",
+    coverLine: "Black share of NYC subway fare-evasion arrests and summonses.",
+    excerpt: "In seven quarters of NYPD reports, Black people were 63.2% of subway fare-evasion arrests and 35.6% of summonses. The NYPD's Patrol Guide makes earlier arrests a deciding factor in the next stop, and the NYPD has not said whether such arrests sit inside its claim that two-thirds of 840 people arrested for major subway crimes were repeat offenders.",
+    image: "assets/photos/nypd-subway-repeat-offender-figure-840-arrests-ny.jpg",
+    imageAlt: "Stainless steel turnstiles at the 34th Street IND subway station. No people are visible.",
+    imageCredit: "Photo: Billie Grace Ward, Wikimedia Commons, CC BY 2.0"
+  },
+  {
     slug: "certificate-of-relief-counts-fell-since-2018-dcjs-ny",
     title: "New York Issued 47% Fewer Certificates of Relief in 2025 Than in 2018. State Prison Releases Fell 55%.",
     category: "System",
