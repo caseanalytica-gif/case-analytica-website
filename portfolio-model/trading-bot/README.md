@@ -28,3 +28,7 @@ previous check that day; a rise of 10%+ or a fall of 25%+ adds a
 
 A target counts as hit when a 1-minute bar's high reaches it, which slightly
 flatters fills; a trade not hit is valued at the last bar before 4:00 PM.
+
+Durability: `paper_bot.py restore EXPORT` rebuilds a missing ledger from a
+db_list export of the page's paper_trades. Shadow trades (type "shadow")
+record the same rules without the UPSIDE filter, for comparison only.

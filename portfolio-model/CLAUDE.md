@@ -683,6 +683,15 @@ Monday-open entries: do not reintroduce them.
   hold to expiry (cash-settled, no pin risk for buyers). Open question:
   UPSIDE vs every qualifying option on real prices, judge at about 30
   archive days (early February).
+- Paper bot blind spot review (2026-12-26), fixed: entry cutoff 11:45
+  (the scheduler runs the 11:30 check at about 11:34; a clock cutoff of
+  11:30 blocked it); the ledger rebuilds from the page's paper_trades
+  when missing (container loss would have dropped open trades and month
+  stops); shadow trades record "any qualifying option, no UPSIDE" for a
+  faster UPSIDE-vs-all comparison (8-day replay: UPSIDE 1 trade -$83,
+  all 6 trades +$157); no closing fee when an option expires worthless.
+  Runs wait behind chat turns: keep weekday mornings 9:40-11:40 to quick
+  requests.
 - Paper bot tab live panel (2026-12-26): "Live price" under the open
   trade polls the viewer's own Webull connection (mcp capability, only
   get_option_snapshot and get_stock_snapshot) every 10 seconds while the

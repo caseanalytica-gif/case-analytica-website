@@ -6,7 +6,7 @@
   "fee_per_contract_side": 0.65,
   "entry_window_et": [
     "09:45",
-    "11:30"
+    "11:45"
   ],
   "one_trade_per_day": true,
   "prefer_call_on_tie": true,

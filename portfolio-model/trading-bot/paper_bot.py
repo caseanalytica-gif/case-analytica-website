@@ -34,7 +34,9 @@ def save_ledger(p, L):
 def pnl(t):
     if t.get("exit") is None:
         return None
-    fee = 2 * CFG["fee_per_contract_side"] * t["qty"]
+    # No closing trade (so no closing fee) when the option expires worthless.
+    sides = 1 if (t["exit"] == 0 and str(t.get("how") or "").startswith("expired")) else 2
+    fee = sides * CFG["fee_per_contract_side"] * t["qty"]
     return round((t["exit"] - t["entry"]) * 100 * t["qty"] - fee, 2)
 
 
@@ -79,20 +81,21 @@ def symbol(date, side, strike):
     return f"XSP{date.replace('-', '')[2:]}{'C' if side == 'call' else 'P'}{int(round(strike * 1000)):08d}"
 
 
-def try_open(L, row, any_verdict=False):
+def try_open(L, row, any_verdict=False, shadow=False):
     date, t = row["date"], row.get("price_time", "")
     lo, hi = CFG["entry_window_et"]
     if not (lo <= t <= hi):
         return f"outside entry window {lo}-{hi}"
     if CFG["one_trade_per_day"] and any(x["opened"][:10] == date for x in L["trades"]):
         return "already traded today"
-    run, peak, stopped = month_state(L, date[:7])
-    if stopped:
-        return f"month stopped (P&L {run}, peak {peak})"
+    if not shadow:
+        run, peak, stopped = month_state(L, date[:7])
+        if stopped:
+            return f"month stopped (P&L {run}, peak {peak})"
     p, why = pick(row, any_verdict)
     if not p:
         return why
-    qty = CFG["contracts_scaled"] if net_total(L) >= CFG["scale_after_net"] else CFG["contracts_base"]
+    qty = 1 if shadow else CFG["contracts_scaled"] if net_total(L) >= CFG["scale_after_net"] else CFG["contracts_base"]
     tr = {"opened": f"{date} {t}", "symbol": symbol(date, p["side"], p["strike"]),
           "side": p["side"], "strike": p["strike"], "qty": qty, "entry": p["ask"],
           "target": round(p["ask"] * CFG["target_mult"], 2), "exit": None, "how": None,
@@ -131,10 +134,10 @@ def vol_warning(L, row):
     return None
 
 
-def mark(L, row):
+def mark(L, row, key="trades"):
     out = []
     near = {c["strike"]: c for c in row.get("chain_near") or []}
-    for t in L["trades"]:
+    for t in L.get(key, []):
         if t["exit"] is not None or t["opened"][:10] != row["date"]:
             continue
         c = near.get(float(t["strike"]))
@@ -150,9 +153,9 @@ def mark(L, row):
     return out
 
 
-def settle(L, date, close):
+def settle(L, date, close, key="trades"):
     out = []
-    for t in L["trades"]:
+    for t in L.get(key, []):
         if t["exit"] is None and t["opened"][:10] == date:
             k = float(t["strike"])
             t["exit"] = round(max(0.0, close - k) if t["side"] == "call" else max(0.0, k - close), 2)
@@ -162,6 +165,33 @@ def settle(L, date, close):
 
 
 def report(L):
+    sh = [t for t in L.get("shadow", []) if pnl(t) is not None]
+    tail = (f"\nShadow (any qualifying option, no UPSIDE needed): {len(sh)} closed, "
+            f"{sum(pnl(t) > 0 for t in sh)} won, net {sum(pnl(t) for t in sh):+.2f}") if sh else ""
+    return _report(L) + tail
+
+
+def restore(L, export_file):
+    """Rebuild trades and shadow trades from a db_list export of the Paper bot
+    tab (collection paper_trades), the durable record."""
+    for line in open(export_file):
+        i = line.find("{")
+        if i < 0:
+            continue
+        try:
+            d = json.loads(line[i:]).get("data") or {}
+        except (ValueError, AttributeError):
+            continue
+        if d.get("test") or d.get("type") not in ("trade", "shadow") or not d.get("opened"):
+            continue
+        t = {k: d.get(k) for k in ("opened", "symbol", "side", "strike", "qty", "entry", "target", "exit", "how", "last_bid", "last_mark")}
+        L.setdefault("trades" if d["type"] == "trade" else "shadow", []).append(t)
+    for k in ("trades", "shadow"):
+        L.setdefault(k, []).sort(key=lambda t: t["opened"])
+    return L
+
+
+def _report(L):
     rows = [t for t in L["trades"] if pnl(t) is not None]
     lines = [f"Paper trades closed: {len(rows)}, open: {len(L['trades']) - len(rows)}"]
     if rows:
@@ -240,13 +270,24 @@ def main():
     a = ap.parse_args()
     if a.cmd == "replay":
         print(replay(a.args[0], a.args[1], a.any_verdict)); return
+    if a.cmd == "restore":
+        if os.path.exists(a.ledger):
+            print("ledger present, kept as is"); return
+        L = restore({"trades": [], "shadow": []}, a.args[0])
+        save_ledger(a.ledger, L)
+        print(f"ledger rebuilt from the page: {len(L['trades'])} trades, {len(L['shadow'])} shadow"); return
     L = load_ledger(a.ledger)
     if a.cmd == "tick":
         row = json.load(open(a.args[0]))
         if not row:
             print("empty snapshot"); return
         msg = try_open(L, row)
-        out = mark(L, row) + [msg]
+        out = [msg] + mark(L, row)
+        S = {"trades": L.setdefault("shadow", [])}
+        smsg = try_open(S, row, any_verdict=True, shadow=True)
+        out += [f"shadow: {x}" for x in mark(L, row, "shadow")]
+        if smsg.startswith("PAPER BUY"):
+            out.append("shadow: " + smsg.replace("PAPER BUY", "would buy"))
         w = vol_warning(L, row)
         if w:
             out.append(w)
@@ -254,7 +295,8 @@ def main():
             L.setdefault("skips", []).append({"date": row["date"], "time": row.get("price_time"), "reason": msg})
         save_ledger(a.ledger, L); print("\n".join(out))
     elif a.cmd == "settle":
-        out = settle(L, a.args[0], float(a.args[1]))
+        out = settle(L, a.args[0], float(a.args[1])) + [
+            "shadow: " + x for x in settle(L, a.args[0], float(a.args[1]), "shadow")]
         save_ledger(a.ledger, L); print("\n".join(out) or "nothing open")
     elif a.cmd == "dbrows":
         rows = []
@@ -262,6 +304,10 @@ def main():
             d = {k: t.get(k) for k in ("opened", "symbol", "side", "strike", "qty", "entry", "target", "exit", "how", "last_bid", "last_mark")}
             d.update(type="trade", test=False, pnl=pnl(t))
             rows.append({"path": "paper_trades/" + t["opened"].replace(" ", "_").replace(":", ""), "data": d})
+        for t in L.get("shadow", []):
+            d = {k: t.get(k) for k in ("opened", "symbol", "side", "strike", "qty", "entry", "target", "exit", "how", "last_bid", "last_mark")}
+            d.update(type="shadow", test=False, pnl=pnl(t))
+            rows.append({"path": "paper_trades/shadow_" + t["opened"].replace(" ", "_").replace(":", ""), "data": d})
         for k in L.get("skips", []):
             rows.append({"path": f"paper_trades/skip_{k['date']}_{str(k['time']).replace(':', '')}",
                          "data": {"type": "skip", "date": k["date"], "time": k["time"], "reason": k["reason"]}})

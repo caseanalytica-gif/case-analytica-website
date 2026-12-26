@@ -9,6 +9,11 @@ Paper only: never call any Webull order, account, instruction or
 watchlist tool. All commands run from portfolio-model/; rebuild venv first
 in a new container.
 
+Every run, first: if trading-bot/ledger.json is missing (new container),
+db_list the page's paper_trades with as_file and run
+`python3 trading-bot/paper_bot.py restore <that file>`. The page is the
+durable record; the ledger file is only a working copy.
+
 ## Tick (trade checks 9:45-11:30 ET; log-only at 12:30 and 2:30)
 1. Market holiday: say so and stop.
 2. Webull get_stock_snapshot (US_INDEX, XSP). Run
@@ -25,6 +30,9 @@ in a new container.
    paper_trades first and pass ifVersion for documents that exist.
 5. Report in a few lines: bought (option, price, sell limit, qty) or the
    skip reason.
+   Tick also records a shadow trade: what "any qualifying option, no
+   UPSIDE needed" would do (1 contract, no month stops, one a day). It
+   never affects real paper P&L; report it on one line.
    Log-only runs (12:30, 2:30): same steps with source "paper bot HHMM
    log"; tick records "outside entry window" and only marks an open
    trade. Report any "Volatility moving fast" warning tick prints
