@@ -1,0 +1,46 @@
+---
+name: paper-bot-run
+description: Use when a paper bot routine fires (9:45, 10:00, 4:10 PM ET weekdays) or the user says "run the bot", asks how the paper bot did, or wants the daily scorecard.
+---
+
+# Paper bot run
+
+Paper only: never call any Webull order, account, instruction or
+watchlist tool. All commands run from portfolio-model/; rebuild venv first
+in a new container.
+
+## Tick (9:45, 10:00, or on request before 11:30 ET)
+1. Market holiday: say so and stop.
+2. Webull get_stock_snapshot (US_INDEX, XSP). Run
+   `python3 xsp-atm-model/webull_chain.py plan <date> <XSP>`, fetch each
+   batch with get_option_snapshot (US_OPTION), save each result to its own
+   file, then `webull_chain.py build /tmp/webull_chain.csv <files>`.
+3. `cd xsp-atm-model && ../venv/bin/python atm_model.py --quotes
+   /tmp/webull_chain.csv --source "paper bot HHMM"`. Write
+   output/quote_log_row.json to the quote log (collection quotes, set).
+4. `python3 trading-bot/paper_bot.py tick xsp-atm-model/output/quote_log_row.json`
+   then `paper_bot.py dbrows`. Write every row of
+   trading-bot/output/db_rows.json to the XSP Quote Log page (slug
+   da44a540-55d9-4679-929c-d5260fc6e826) with db_write set; list
+   paper_trades first and pass ifVersion for documents that exist.
+5. Report in a few lines: bought (option, price, sell limit, qty) or the
+   skip reason. Email only if the model gives a real trade suggestion.
+
+## Close (4:10 PM, or on request after 4:00)
+1. Webull XSP close. If a trade is open, get_option_bars (M1) for it; if
+   any bar's high reached the target, close it there first.
+2. `paper_bot.py settle <date> <close>`, `report`, `dbrows`; write rows
+   as in tick step 4.
+3. Archive the day: `option-archive/archive.py plan <date> <low> <high>`,
+   get_option_bars per batch, `archive.py build`, commit and push to the
+   session branch. Catch up any missing day inside Webull's one-week window.
+4. Scorecard: for each snapshot today, the model's call and put verdicts,
+   edge and chance of +200%, against what each option did in the archive
+   (peak multiple, close value), including the side not bought. Verdict:
+   right, wrong, or skipped a winner. Save one line under "Scorecard
+   lines" in portfolio-model/CLAUDE.md (standing approval), commit, push.
+5. Fridays: review the week's lines for patterns; propose any rule test
+   (xsp-rule-test standard) or memory note for approval. Never change a
+   rule from one day.
+
+No em dashes and no exclamation points.

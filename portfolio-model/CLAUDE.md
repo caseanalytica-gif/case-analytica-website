@@ -578,10 +578,11 @@ Monday-open entries: do not reintroduce them.
   OI, 0 delay) via mcp__Webull__get_option_snapshot, and 1-minute bars for
   expired same-day contracts for about one week (12/14 yes, 12/11 gone).
   Archive in option-archive/ (archive.py plan/build, one csv.gz per
-  expiry, 12/14-12/18 backfilled); task 9, 4:23 PM ET weekdays, "XSP
-  option archive" (trig_01G7yCRKgBC2uQKX1kMq6KtB) has the Webull
-  connector (added by the user 2026-12-20; the trigger's mcp_connections
-  field still shows empty, so confirm from the first run's reply). Retest +200%, the $0.50 minimum and
+  expiry, 12/14-12/18 backfilled); the 4:23 PM archive task
+  (trig_01G7yCRKgBC2uQKX1kMq6KtB) never received Webull and is off since
+  2026-12-26: the paper bot's 4:10 PM routine archives instead. Tasks
+  made with create_trigger store no connectors; routines bound to this
+  session keep Webull. Retest +200%, the $0.50 minimum and
   entry times on archived prices at about 30 days. Never call Webull
   order or account tools unless the user asks.
 - Blind-spot review, current rules (2026-12-20). Quote log Dec 1-18,
