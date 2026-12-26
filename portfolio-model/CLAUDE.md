@@ -664,6 +664,15 @@ Monday-open entries: do not reintroduce them.
   trades. Supports the +200% target. 80% rule (SPY 5-min, 60 days, 18
   qualifying days): crossed the value area 44-46%, the same distance the
   other way 61-62%. No change.
+- SPX 0DTE strategy prompt (2026-12-26, user-pasted institutional
+  research prompt): answered from our tests, no new rule. Short premium
+  (VRP real: realized/implied 0.73 vs 0.80 fair; $1 bull put +$56/mo
+  since 2010, +$1 last 12 months; spreads do not fill), long convex
+  single options (current rules, Module A), momentum/ORB/GEX (no
+  free-data edge). Stops do not apply to long options (size sets risk);
+  hold to expiry (cash-settled, no pin risk for buyers). Open question:
+  UPSIDE vs every qualifying option on real prices, judge at about 30
+  archive days (early February).
 - Paper trading bot (2026-12-26): portfolio-model/trading-bot/
   (paper_bot.py, config.json, README.md). Paper only, never sends an
   order. Rules = the current XSP rules. Ledger in trading-bot/ledger.json
