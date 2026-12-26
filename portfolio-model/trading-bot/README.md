@@ -22,5 +22,9 @@ Replay on real prices (quote log export + `option-archive/` 1-minute bars):
 
     python3 paper_bot.py replay QUOTES_EXPORT.txt ../option-archive [--any-verdict]
 
+Each tick compares live ATM vol (from the snapshot's straddle) with the
+previous check that day; a rise of 10%+ or a fall of 25%+ adds a
+"Volatility moving fast" warning (VIX1D may be stale). Context only.
+
 A target counts as hit when a 1-minute bar's high reaches it, which slightly
 flatters fills; a trade not hit is valued at the last bar before 4:00 PM.

@@ -683,6 +683,16 @@ Monday-open entries: do not reintroduce them.
   hold to expiry (cash-settled, no pin risk for buyers). Open question:
   UPSIDE vs every qualifying option on real prices, judge at about 30
   archive days (early February).
+- Live ATM IV vs delayed VIX1D (2026-12-26; Webull archive 12/14-12/23,
+  48 snapshots 10:00-1:30, forecast of |move| to the close): VIX1D 15 min
+  late rank corr +0.61, error 0.748 (leave-one-day-out); VIX1D live +0.61,
+  0.747; Webull ATM straddle +0.54, 0.779. VIX1D moved a median 2% in 15
+  minutes (80th pct 4%, max 20% on 12/14 12:30). ATM straddle vs VIX1D
+  move fell from 0.84x at 10:00 to 0.50x at 1:30. Keep VIX1D; Webull does
+  not carry VIX1D. Retest on a fast-volatility day. The paper bot warns
+  (context only) when live ATM vol rises 10%+ or falls 25%+ between
+  checks (config vol_warn_rise / vol_warn_fall); warnings show on the
+  Paper bot tab.
 - Paper trading bot (2026-12-26): portfolio-model/trading-bot/
   (paper_bot.py, config.json, README.md). Paper only, never sends an
   order. Rules = the current XSP rules. Ledger in trading-bot/ledger.json

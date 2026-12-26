@@ -16,7 +16,7 @@ its peak. 1 contract, 2 once the paper account has netted $1,500.
         {path, data} per trade and skip for the Quote Log page's Paper bot tab
         (collection paper_trades); write them with db_write "set"
 """
-import argparse, glob, gzip, json, os, sys
+import argparse, glob, gzip, json, math, os, sys
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -99,6 +99,36 @@ def try_open(L, row, any_verdict=False):
           "snapshot": row.get("id")}
     L["trades"].append(tr)
     return f"PAPER BUY {qty} {tr['symbol']} at {tr['entry']:.2f}, sell limit {tr['target']:.2f}, else hold to expiry"
+
+
+def atm_iv(row):
+    """Annualized vol implied by the ATM straddle mid in a scored snapshot."""
+    try:
+        S, h = float(row["xsp_forward"]), float(row["hours_left"])
+        strad = (row["call_bid"] + row["call_ask"] + row["put_bid"] + row["put_ask"]) / 2
+        return round(strad / (0.8 * S * math.sqrt(h / 1638)) * 100, 2) if h > 0 else None
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def vol_warning(L, row):
+    """Warn when live ATM vol jumps between checks: the 15-minute-late VIX1D
+    may be stale. Context only; never changes a decision."""
+    iv = atm_iv(row)
+    if iv is None:
+        return None
+    prev = L.get("vol_last")
+    L["vol_last"] = {"date": row["date"], "time": row.get("price_time"), "iv": iv}
+    if not prev or prev["date"] != row["date"] or not prev.get("iv"):
+        return None
+    ch = iv / prev["iv"] - 1
+    if ch >= CFG["vol_warn_rise"] or ch <= -CFG["vol_warn_fall"]:
+        msg = (f"Volatility moving fast: live ATM vol {prev['iv']:.1f} at {prev['time']} -> {iv:.1f} "
+               f"({ch * 100:+.0f}%). VIX1D may be stale; a TradingView VIX1D screenshot helps. "
+               f"Decision unchanged.")
+        L.setdefault("warnings", []).append({"date": row["date"], "time": row.get("price_time"), "reason": msg})
+        return msg
+    return None
 
 
 def mark(L, row):
@@ -217,6 +247,9 @@ def main():
             print("empty snapshot"); return
         msg = try_open(L, row)
         out = mark(L, row) + [msg]
+        w = vol_warning(L, row)
+        if w:
+            out.append(w)
         if not msg.startswith("PAPER BUY"):
             L.setdefault("skips", []).append({"date": row["date"], "time": row.get("price_time"), "reason": msg})
         save_ledger(a.ledger, L); print("\n".join(out))
@@ -232,6 +265,9 @@ def main():
         for k in L.get("skips", []):
             rows.append({"path": f"paper_trades/skip_{k['date']}_{str(k['time']).replace(':', '')}",
                          "data": {"type": "skip", "date": k["date"], "time": k["time"], "reason": k["reason"]}})
+        for k in L.get("warnings", []):
+            rows.append({"path": f"paper_trades/warn_{k['date']}_{str(k['time']).replace(':', '')}",
+                         "data": {"type": "warn", "date": k["date"], "time": k["time"], "reason": k["reason"]}})
         os.makedirs(os.path.join(HERE, "output"), exist_ok=True)
         json.dump(rows, open(os.path.join(HERE, "output", "db_rows.json"), "w"), indent=1)
         print(f"{len(rows)} rows -> output/db_rows.json")
