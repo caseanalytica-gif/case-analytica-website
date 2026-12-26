@@ -698,9 +698,11 @@ Monday-open entries: do not reintroduce them.
   order. Rules = the current XSP rules. Ledger in trading-bot/ledger.json
   (not committed). Replay 12/14-12/23 on real 1-minute prices: with the
   UPSIDE filter 1 trade, -$83; without it 6 trades, 3 wins, +$157 (too few
-  to judge). Runs on weekday routines bound to this session: 9:45 and
-  10:00 ticks, 4:10 PM settle, scorecard and archive (Fridays add a
-  weekly review). Separate tasks cannot get Webull through the tools, so
+  to judge). Runs on weekday routines bound to this session: trade
+  checks at 9:45, 10:00, 10:30, 11:00, 11:30; log-only checks at 12:30
+  and 2:30 (no new trades, they mark open trades and log real prices for
+  the February entry-time retest); 4:10 PM settle, scorecard and archive
+  (Fridays add a weekly review). Separate tasks cannot get Webull through the tools, so
   the old 4:23 PM archive task is turned off (2026-12-26).
   Paper bot tab (2026-12-26) on the XSP Quote Log page
   (https://claude.ai/artifact/TxFpYgXUtituqcCqxMiewo), collection
