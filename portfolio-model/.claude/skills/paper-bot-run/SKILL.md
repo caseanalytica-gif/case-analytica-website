@@ -1,6 +1,6 @@
 ---
 name: paper-bot-run
-description: Use when a paper bot routine fires (9:45, 10:00, 4:10 PM ET weekdays) or the user says "run the bot", asks how the paper bot did, or wants the daily scorecard.
+description: Use when a paper bot routine fires (trade checks 9:45, 10:00, 10:30, 11:00, 11:30; log-only 12:30 and 2:30; close 4:10 PM ET weekdays) or the user says "run the bot", asks how the paper bot did, or wants the daily scorecard.
 ---
 
 # Paper bot run
@@ -9,7 +9,7 @@ Paper only: never call any Webull order, account, instruction or
 watchlist tool. All commands run from portfolio-model/; rebuild venv first
 in a new container.
 
-## Tick (9:45, 10:00, or on request before 11:30 ET)
+## Tick (trade checks 9:45-11:30 ET; log-only at 12:30 and 2:30)
 1. Market holiday: say so and stop.
 2. Webull get_stock_snapshot (US_INDEX, XSP). Run
    `python3 xsp-atm-model/webull_chain.py plan <date> <XSP>`, fetch each
@@ -25,6 +25,10 @@ in a new container.
    paper_trades first and pass ifVersion for documents that exist.
 5. Report in a few lines: bought (option, price, sell limit, qty) or the
    skip reason.
+   Log-only runs (12:30, 2:30): same steps with source "paper bot HHMM
+   log"; tick records "outside entry window" and only marks an open
+   trade. Report any "Volatility moving fast" warning tick prints
+   (context only, never changes a decision).
 6. Bot alert email (user, 2026-12-26): only to ijafri308@gmail.com and
    caseanalytica@gmail.com, no other recipient. Send one short email when this run opened a paper
    trade (subject "Paper bot BUY <option> at <price>": option, price,

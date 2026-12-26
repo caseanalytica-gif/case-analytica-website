@@ -820,7 +820,8 @@ answer and the numbers.
   folder and send it with SendUserFile.
   Send the zip only after the command that rebuilds it has finished, never
   in the same parallel batch (12/22 sent a stale copy that way).
-- "Save", "save to memory", "approve and save" and "approve both" mean
+- "Save", "save note", "save to memory", "save and build", "approve
+  and save", "approve all", "approve both", "both" and "do both" mean
   write the change now, commit, push and refresh the Mac zip; no second
   preview is needed.
 - When the user says picks were wrong, run the xsp-postmortem skill: own

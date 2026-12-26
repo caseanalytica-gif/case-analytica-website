@@ -22,8 +22,10 @@ description: Use when the user uploads trading videos and asks for skills, rules
    method is only spoken (no audio transcription).
 3. Turn each video into a testable rule, or say it is a tool or concept
    with nothing to test.
-4. Test each rule on what the user trades (same-day XSP options: ask $1 or
-   less, +100% exit; and the VIX model's weekly rules) to the full
+4. Test each rule on what the user trades (same-day XSP single options: ask
+   $0.50-1.00, sell at +200% or hold to expiry, real prices from the
+   Webull archive and quote log where possible; and the VIX model's
+   weekly rules) to the full
    standard: one trade per signal (no overlapping days), compare with the
    normal rate, both halves, rules picked using only earlier data, overlap
    with existing rules, every variant counted, average move as well as
