@@ -683,6 +683,13 @@ Monday-open entries: do not reintroduce them.
   hold to expiry (cash-settled, no pin risk for buyers). Open question:
   UPSIDE vs every qualifying option on real prices, judge at about 30
   archive days (early February).
+- Paper bot tab live panel (2026-12-26): "Live price" under the open
+  trade polls the viewer's own Webull connection (mcp capability, only
+  get_option_snapshot and get_stock_snapshot) every 10 seconds while the
+  tab is open, weekdays 9:30-4:00 ET: bid/ask, P&L if sold now, progress
+  to the sell limit, a price line, live XSP. Watching only; the bot still
+  decides at its checks. First real Webull call from the page untested
+  until the first open trade (12/28).
 - Live ATM IV vs delayed VIX1D (2026-12-26; Webull archive 12/14-12/23,
   48 snapshots 10:00-1:30, forecast of |move| to the close): VIX1D 15 min
   late rank corr +0.61, error 0.748 (leave-one-day-out); VIX1D live +0.61,
