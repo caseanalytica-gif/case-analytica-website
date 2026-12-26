@@ -16,6 +16,7 @@ Live use, after each scored snapshot (`xsp-atm-model/atm_model.py --quotes`):
     python3 paper_bot.py tick ../xsp-atm-model/output/quote_log_row.json
     python3 paper_bot.py settle 2026-12-28 734.12     # after the close
     python3 paper_bot.py report
+    python3 paper_bot.py dbrows   # rows for the Quote Log page's Paper bot tab
 
 Replay on real prices (quote log export + `option-archive/` 1-minute bars):
 

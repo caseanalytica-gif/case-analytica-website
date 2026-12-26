@@ -12,6 +12,9 @@ its peak. 1 contract, 2 once the paper account has netted $1,500.
   python3 paper_bot.py replay QUOTES_FILE ARCHIVE_DIR [--any-verdict]
         replay the bot on logged snapshots, exits from real 1-minute bars
   python3 paper_bot.py report [--ledger L]
+  python3 paper_bot.py dbrows [--ledger L]   writes output/db_rows.json: one
+        {path, data} per trade and skip for the Quote Log page's Paper bot tab
+        (collection paper_trades); write them with db_write "set"
 """
 import argparse, glob, gzip, json, os, sys
 from collections import defaultdict
@@ -112,6 +115,7 @@ def mark(L, row):
             t["exit"], t["how"] = t["target"], f"target hit {row.get('price_time')}"
             out.append(f"PAPER SOLD {t['symbol']} at {t['target']:.2f}: {pnl(t):+.2f}")
         else:
+            t["last_bid"], t["last_mark"] = bid, f"{row['date']} {row.get('price_time')}"
             out.append(f"open {t['symbol']} bid {bid:.2f} vs entry {t['entry']:.2f}")
     return out
 
@@ -211,11 +215,26 @@ def main():
         row = json.load(open(a.args[0]))
         if not row:
             print("empty snapshot"); return
-        out = mark(L, row) + [try_open(L, row)]
+        msg = try_open(L, row)
+        out = mark(L, row) + [msg]
+        if not msg.startswith("PAPER BUY"):
+            L.setdefault("skips", []).append({"date": row["date"], "time": row.get("price_time"), "reason": msg})
         save_ledger(a.ledger, L); print("\n".join(out))
     elif a.cmd == "settle":
         out = settle(L, a.args[0], float(a.args[1]))
         save_ledger(a.ledger, L); print("\n".join(out) or "nothing open")
+    elif a.cmd == "dbrows":
+        rows = []
+        for t in L["trades"]:
+            d = {k: t.get(k) for k in ("opened", "symbol", "side", "strike", "qty", "entry", "target", "exit", "how", "last_bid", "last_mark")}
+            d.update(type="trade", test=False, pnl=pnl(t))
+            rows.append({"path": "paper_trades/" + t["opened"].replace(" ", "_").replace(":", ""), "data": d})
+        for k in L.get("skips", []):
+            rows.append({"path": f"paper_trades/skip_{k['date']}_{str(k['time']).replace(':', '')}",
+                         "data": {"type": "skip", "date": k["date"], "time": k["time"], "reason": k["reason"]}})
+        os.makedirs(os.path.join(HERE, "output"), exist_ok=True)
+        json.dump(rows, open(os.path.join(HERE, "output", "db_rows.json"), "w"), indent=1)
+        print(f"{len(rows)} rows -> output/db_rows.json")
     elif a.cmd == "report":
         print(report(L))
     else:
