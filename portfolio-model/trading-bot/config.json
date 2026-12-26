@@ -1,0 +1,16 @@
+{
+  "mode": "paper",
+  "min_ask": 0.50,
+  "max_ask": 1.00,
+  "target_mult": 3.0,
+  "fee_per_contract_side": 0.65,
+  "entry_window_et": ["09:45", "11:30"],
+  "one_trade_per_day": true,
+  "prefer_call_on_tie": true,
+  "month_stop_loss": -400,
+  "month_trail_start": 300,
+  "month_trail_keep": 0.5,
+  "contracts_base": 1,
+  "contracts_scaled": 2,
+  "scale_after_net": 1500
+}

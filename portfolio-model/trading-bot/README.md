@@ -1,0 +1,25 @@
+# XSP paper trading bot
+
+Paper only. Nothing here sends an order to Webull or anywhere else; every
+fill is simulated and written to `ledger.json` (not committed).
+
+Rules (from `portfolio-model/CLAUDE.md`, edit `config.json`):
+- Buy one same-day XSP option between 9:45 and 11:30 ET when the model's
+  verdict for it is UPSIDE and its ask is $0.50-1.00. Call when both qualify.
+- Fill at the ask. Rest a sell limit at 3x the fill (+200%); otherwise hold
+  to expiry. No stops. $0.65 a contract each way.
+- One trade a day. Month stops at -$400, or after +$300 once the month falls
+  to half its peak. 2 contracts once the paper account has netted $1,500.
+
+Live use, after each scored snapshot (`xsp-atm-model/atm_model.py --quotes`):
+
+    python3 paper_bot.py tick ../xsp-atm-model/output/quote_log_row.json
+    python3 paper_bot.py settle 2026-12-28 734.12     # after the close
+    python3 paper_bot.py report
+
+Replay on real prices (quote log export + `option-archive/` 1-minute bars):
+
+    python3 paper_bot.py replay QUOTES_EXPORT.txt ../option-archive [--any-verdict]
+
+A target counts as hit when a 1-minute bar's high reaches it, which slightly
+flatters fills; a trade not hit is valued at the last bar before 4:00 PM.
