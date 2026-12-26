@@ -664,6 +664,16 @@ Monday-open entries: do not reintroduce them.
   trades. Supports the +200% target. 80% rule (SPY 5-min, 60 days, 18
   qualifying days): crossed the value area 44-46%, the same distance the
   other way 61-62%. No change.
+- Video set 14 (2026-12-26): tradionquant hidden Markov model
+  (calm/stormy, cash on stormy days; its own chart: $35,950 vs $80,893
+  holding since 2000; topic tested in set 4, not adopted) and "NASA
+  rocket scientist barely uses stop losses" (efficiency ratio = net
+  distance / path; choppy paths revert, so stops get hit). ER 9:30-10:30
+  on SPY 5-min (58 days): choppy mornings continued 32%, trending 58%,
+  rho +0.31 (p 0.02), but ER tracks the morning move's size (rho 0.87)
+  and adds nothing given size (+0.07, p 0.59). Hourly 2 years (720 days,
+  ER 9:30-12:30): continued 55% vs 46% low ER, avg +0.02%, rho +0.03
+  (p 0.36). No change; agrees with the no-stop rule.
 - SPX 0DTE strategy prompt (2026-12-26, user-pasted institutional
   research prompt): answered from our tests, no new rule. Short premium
   (VRP real: realized/implied 0.73 vs 0.80 fair; $1 bull put +$56/mo
