@@ -663,6 +663,14 @@ Monday-open entries: do not reintroduce them.
   trades. Supports the +200% target. 80% rule (SPY 5-min, 60 days, 18
   qualifying days): crossed the value area 44-46%, the same distance the
   other way 61-62%. No change.
+- Paper trading bot (2026-12-26): portfolio-model/trading-bot/
+  (paper_bot.py, config.json, README.md). Paper only, never sends an
+  order. Rules = the current XSP rules. Ledger in trading-bot/ledger.json
+  (not committed). Replay 12/14-12/23 on real 1-minute prices: with the
+  UPSIDE filter 1 trade, -$83; without it 6 trades, 3 wins, +$157 (too few
+  to judge). Next: run tick at 9:45 and 10:00 from chat with Webull quotes,
+  settle after the close, report weekly; schedule it once Webull is
+  attached to a task.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
