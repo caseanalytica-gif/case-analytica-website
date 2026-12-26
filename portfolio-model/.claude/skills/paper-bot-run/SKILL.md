@@ -24,7 +24,13 @@ in a new container.
    da44a540-55d9-4679-929c-d5260fc6e826) with db_write set; list
    paper_trades first and pass ifVersion for documents that exist.
 5. Report in a few lines: bought (option, price, sell limit, qty) or the
-   skip reason. Email only if the model gives a real trade suggestion.
+   skip reason.
+6. Bot alert email (user, 2026-12-26): only to ijafri308@gmail.com, no
+   other recipient. Send one short email when this run opened a paper
+   trade (subject "Paper bot BUY <option> at <price>": option, price,
+   sell limit, qty, "paper trade, not a real order") or when an open
+   trade's target was hit ("Paper bot SOLD ..."). No email for skips,
+   marks, warnings or log-only runs without a fill. If a send fails, say so.
 
 ## Close (4:10 PM, or on request after 4:00)
 1. Webull XSP close. If a trade is open, get_option_bars (M1) for it; if
@@ -39,6 +45,8 @@ in a new container.
    (peak multiple, close value), including the side not bought. Verdict:
    right, wrong, or skipped a winner. Save one line under "Scorecard
    lines" in portfolio-model/CLAUDE.md (standing approval), commit, push.
+   If a paper trade closed today, email the result (exit, how, P&L,
+   month total) to ijafri308@gmail.com only.
 5. Fridays: review the week's lines for patterns; propose any rule test
    (xsp-rule-test standard) or memory note for approval. Never change a
    rule from one day.

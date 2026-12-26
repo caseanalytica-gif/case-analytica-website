@@ -793,6 +793,9 @@ answer and the numbers.
   catherinejsidoti@gmail.com (added 2026-12-22) and caseanalytica@gmail.com: a specific option or spread to place, with
   the price limit, the exit and the size. No email for no-trade results,
   research, memory changes or anything else. If a send fails, say so.
+  Paper bot alerts (2026-12-26) go only to ijafri308@gmail.com: a
+  paper buy, a target hit, and the day's result when a trade closed
+  (paper-bot-run skill). Nothing else from the bot is emailed.
 - The user sends real-time XSP same-day chain screenshots at about 9:45
   and 10:00 AM ET. Score each at once with the xsp-quote-check skill.
   Scheduled alerts go only to the account owner; the
