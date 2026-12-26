@@ -677,6 +677,12 @@ Monday-open entries: do not reintroduce them.
   write trading-bot/output/db_rows.json with db_write set (ifVersion for
   existing docs). Rows with test true (the 12/22 replay) do not count
   toward month stops or the 2-contract step.
+  Daily scorecard (standing approval, 2026-12-26): after each close,
+  save one line here without asking: date, model verdicts and edge at
+  9:45/10:00 for call and put, what each did (peak multiple, close
+  value), right / wrong / skipped a winner, paper P&L. Anything bigger
+  (rule changes, new notes) is still shown first and saved on approval.
+  Scorecard lines:
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
