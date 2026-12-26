@@ -671,6 +671,12 @@ Monday-open entries: do not reintroduce them.
   to judge). Next: run tick at 9:45 and 10:00 from chat with Webull quotes,
   settle after the close, report weekly; schedule it once Webull is
   attached to a task.
+  Paper bot tab (2026-12-26) on the XSP Quote Log page
+  (https://claude.ai/artifact/TxFpYgXUtituqcCqxMiewo), collection
+  paper_trades: after each tick or settle run `paper_bot.py dbrows` and
+  write trading-bot/output/db_rows.json with db_write set (ifVersion for
+  existing docs). Rows with test true (the 12/22 replay) do not count
+  toward month stops or the 2-contract step.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
