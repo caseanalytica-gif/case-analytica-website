@@ -25,8 +25,8 @@ in a new container.
    paper_trades first and pass ifVersion for documents that exist.
 5. Report in a few lines: bought (option, price, sell limit, qty) or the
    skip reason.
-6. Bot alert email (user, 2026-12-26): only to ijafri308@gmail.com, no
-   other recipient. Send one short email when this run opened a paper
+6. Bot alert email (user, 2026-12-26): only to ijafri308@gmail.com and
+   caseanalytica@gmail.com, no other recipient. Send one short email when this run opened a paper
    trade (subject "Paper bot BUY <option> at <price>": option, price,
    sell limit, qty, "paper trade, not a real order") or when an open
    trade's target was hit ("Paper bot SOLD ..."). No email for skips,
@@ -46,7 +46,7 @@ in a new container.
    right, wrong, or skipped a winner. Save one line under "Scorecard
    lines" in portfolio-model/CLAUDE.md (standing approval), commit, push.
    If a paper trade closed today, email the result (exit, how, P&L,
-   month total) to ijafri308@gmail.com only.
+   month total) to ijafri308@gmail.com and caseanalytica@gmail.com only.
 5. Fridays: review the week's lines for patterns; propose any rule test
    (xsp-rule-test standard) or memory note for approval. Never change a
    rule from one day.
