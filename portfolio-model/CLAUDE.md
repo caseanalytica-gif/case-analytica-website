@@ -715,6 +715,14 @@ Monday-open entries: do not reintroduce them.
   UPSIDE ones; a small gap means not settled, keep running to about 60
   days. Shadow clearly better: propose dropping or rescoring the UPSIDE
   filter; UPSIDE clearly better: keep it. Change only on approval.
+- Long puts are the weak side (user, 2026-12-29). Real prices: quote log
+  Dec 1-18 puts -$20 a trade (31) vs calls -$6 (20); at +200% puts -23%
+  vs calls about 0%; put edge does not rank exits (rank corr -0.01, calls
+  +0.30); morning puts 1.67x the VIX1D estimate vs 1.37x for calls (skew
+  the fair price leaves out). UPSIDE puts 12/22 and 12/28 both lost. Treat
+  an UPSIDE put as weaker than an UPSIDE call; the 30-day review splits
+  UPSIDE and shadow results by side, and a puts-off or higher put bar is
+  the first rule to test there. No rule change until then.
 - Live ATM IV vs delayed VIX1D (2026-12-26; Webull archive 12/14-12/23,
   48 snapshots 10:00-1:30, forecast of |move| to the close): VIX1D 15 min
   late rank corr +0.61, error 0.748 (leave-one-day-out); VIX1D live +0.61,
