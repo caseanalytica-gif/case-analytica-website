@@ -1,8 +1,9 @@
 """XSP same-day paper trading bot. Paper only: it never sends an order anywhere.
 
 Rules come from the XSP model (portfolio-model/CLAUDE.md): buy one single XSP
-option whose model verdict is UPSIDE and whose ask is $0.50-1.00, the call when
-both sides qualify, sell at +200% (a resting limit at 3x the fill) or hold to
+option whose model verdict is UPSIDE and whose ask is $0.50-1.00 (calls only
+since 2026-12-29, config "sides"; shadow trades still take either side), the
+call when both sides qualify, sell at +200% (a resting limit at 3x the fill) or hold to
 expiry. Monthly stops: -$400, or after +$300 stop once the month falls to half
 its peak. 1 contract, 2 once the paper account has netted $1,500.
 
@@ -59,10 +60,10 @@ def net_total(L):
     return sum(pnl(t) or 0 for t in L["trades"])
 
 
-def pick(row, any_verdict=False):
+def pick(row, any_verdict=False, sides=("call", "put")):
     """The option the rules buy from one scored snapshot, or (None, reason)."""
     ok = []
-    for side in ("call", "put"):
+    for side in sides:
         u = row.get(f"under1_{side}") or {}
         ask = u.get("ask")
         if not ask:
@@ -73,7 +74,8 @@ def pick(row, any_verdict=False):
             continue
         ok.append((side, u))
     if not ok:
-        return None, "no UPSIDE option with ask $0.50-1.00"
+        what = "option" if len(sides) == 2 else sides[0]
+        return None, f"no {'qualifying' if any_verdict else 'UPSIDE'} {what} with ask $0.50-1.00"
     if len(ok) == 2 and CFG["prefer_call_on_tie"]:
         ok = [o for o in ok if o[0] == "call"]
     side, u = ok[0]
@@ -95,7 +97,7 @@ def try_open(L, row, any_verdict=False, shadow=False):
         run, peak, stopped = month_state(L, date[:7])
         if stopped:
             return f"month stopped (P&L {run}, peak {peak})"
-    p, why = pick(row, any_verdict)
+    p, why = pick(row, any_verdict, ("call", "put") if shadow else tuple(CFG.get("sides", ["call", "put"])))
     if not p:
         return why
     qty = 1 if shadow else CFG["contracts_scaled"] if net_total(L) >= CFG["scale_after_net"] else CFG["contracts_base"]

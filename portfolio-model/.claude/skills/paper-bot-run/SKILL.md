@@ -30,6 +30,8 @@ durable record; the ledger file is only a working copy.
    paper_trades first and pass ifVersion for documents that exist.
 5. Report in a few lines: bought (option, price, sell limit, qty) or the
    skip reason.
+   Paper trades are calls only since 2026-12-29 (config sides); a put
+   scored UPSIDE is reported but not bought.
    Tick also records a shadow trade: what "any qualifying option, no
    UPSIDE needed" would do (1 contract, no month stops, one a day). It
    never affects real paper P&L; report it on one line.

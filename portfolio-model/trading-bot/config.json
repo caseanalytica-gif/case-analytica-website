@@ -17,5 +17,9 @@
   "contracts_scaled": 2,
   "scale_after_net": 1500,
   "vol_warn_rise": 0.1,
-  "vol_warn_fall": 0.25
+  "vol_warn_fall": 0.25,
+  "sides": [
+    "call"
+  ],
+  "sides_note": "Calls only for paper trades since 2026-12-29 (put blind spot review: UPSIDE puts 0 of 11 reached +200% on real prices vs 41% predicted). Shadow trades still take either side. Retest puts at the February review."
 }

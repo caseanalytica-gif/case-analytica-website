@@ -723,6 +723,17 @@ Monday-open entries: do not reintroduce them.
   an UPSIDE put as weaker than an UPSIDE call; the 30-day review splits
   UPSIDE and shadow results by side, and a puts-off or higher put bar is
   the first rule to test there. No rule change until then.
+- Put blind spot review (2026-12-29, Webull archive 12/14-12/28, 10 days):
+  every qualifying option nearest $0.75 at 6 checks, calls +$47 a trade
+  (58, 43% hit +200%) vs puts -$25 (60, 20%); puts ahead on 2 of 10 days
+  (12/14, 12/15 down days), lost at every check time. Logged picks: UPSIDE
+  puts 0 of 11 hit vs 41% predicted, -$71, worse than NO UPSIDE puts -$51;
+  highest-edge puts (68, 43, 40) lost too. 2 years from 10:30: a one-move
+  drop 19% vs rise 12%, so the cause is rich put prices, not direction.
+  Caveat: the archive was mostly a rally, which also flatters calls.
+  Paper bot calls only from 2026-12-29 (user; trading-bot config sides);
+  shadow trades still take either side so puts stay measured. The XSP
+  alert still scores both sides. Revisit puts at the February review.
 - Live ATM IV vs delayed VIX1D (2026-12-26; Webull archive 12/14-12/23,
   48 snapshots 10:00-1:30, forecast of |move| to the close): VIX1D 15 min
   late rank corr +0.61, error 0.748 (leave-one-day-out); VIX1D live +0.61,

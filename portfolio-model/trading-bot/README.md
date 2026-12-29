@@ -40,3 +40,8 @@ a trade that has drifted far from the money is still marked (the snapshot's
 chain_near holds only the 7 strikes nearest XSP). `hits BARS.json [...]` reads
 Webull 1-minute bars and closes any open trade or shadow trade whose high
 reached the target plus $0.02 after entry, at the target.
+
+## Calls only (2026-12-29)
+
+Paper trades buy calls only (config `sides`). Shadow trades still take the
+first qualifying call or put, so puts stay measured for the February review.
