@@ -700,6 +700,14 @@ Monday-open entries: do not reintroduce them.
   decides at its checks. First real Webull call from the page untested
   until the first open trade (12/28).
   Since 2026-12-28 it also shows the open shadow trade (tagged shadow).
+- Shadow trades (explained to the user 2026-12-29): the bot also logs the
+  first option that meets every rule except UPSIDE (ask $0.50-1.00, one a
+  day, +200% sell or expiry), never counted in the paper account or month
+  stops; it measures whether UPSIDE beats taking any qualifying option.
+  First day 12/28: shadow 740 call $0.69 at 9:47 (NO UPSIDE, edge -25%,
+  22% to +200%) traded $2.15 at 2:32 PM, sold at $2.07, +$136.70 (held to
+  the close $1.90, about +$119); the UPSIDE 738 put lost $62.65. One day,
+  no rule change; judge at about 30 days (early February).
 - Live ATM IV vs delayed VIX1D (2026-12-26; Webull archive 12/14-12/23,
   48 snapshots 10:00-1:30, forecast of |move| to the close): VIX1D 15 min
   late rank corr +0.61, error 0.748 (leave-one-day-out); VIX1D live +0.61,
