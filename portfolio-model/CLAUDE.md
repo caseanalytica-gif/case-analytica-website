@@ -775,6 +775,15 @@ Monday-open entries: do not reintroduce them.
     skipped a winner. Shadow 740 call (any qualifying) hit $2.07 at 14:32,
     +$136.70. 11:35 call 740 UPSIDE peak 3.26x (logged only). Paper day
     -$62.65, month -$62.65; shadow +$136.70.
+  - 2026-12-29 (XSP open 740.69, 737.67-741.80, close 739.34, VIX1D 6.95
+    to 9.55; calls only from today): 9:51 no UPSIDE, shadow call 742 $0.60
+    peak 1.37x, $0. 10:35 put 740 $0.57 UPSIDE (+19%, 37%) skipped by calls
+    only, peaked 4.07x at 13:44, closed $0.66: skipped a winner (+200% hit).
+    11:04 put 740 $0.90 UPSIDE (+22%) skipped, peak 2.58x, $0.66. 11:35
+    call 739 $0.93 UPSIDE (+10%, 23%) paper buy, peak 1.45x at 11:47,
+    settled $0.34, wrong (-$60.30). 14:34 call 738 $0.52 UPSIDE peak 3.46x,
+    closed $1.34 (logged only). Paper day -$60.30, month -$122.95; shadow
+    -$60.65 (total +$76.05). One day: no rule change.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
