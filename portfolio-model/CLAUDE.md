@@ -708,6 +708,13 @@ Monday-open entries: do not reintroduce them.
   22% to +200%) traded $2.15 at 2:32 PM, sold at $2.07, +$136.70 (held to
   the close $1.90, about +$119); the UPSIDE 738 put lost $62.65. One day,
   no rule change; judge at about 30 days (early February).
+  Shadow runs every trade check with no end date (user, 2026-12-29). At
+  about 30 trading days compare UPSIDE trades vs shadow on real prices:
+  average and total P&L, win rate, +200% hit rate, both halves, and
+  without the best day. Expect about 25-30 shadow trades and only 10-20
+  UPSIDE ones; a small gap means not settled, keep running to about 60
+  days. Shadow clearly better: propose dropping or rescoring the UPSIDE
+  filter; UPSIDE clearly better: keep it. Change only on approval.
 - Live ATM IV vs delayed VIX1D (2026-12-26; Webull archive 12/14-12/23,
   48 snapshots 10:00-1:30, forecast of |move| to the close): VIX1D 15 min
   late rank corr +0.61, error 0.748 (leave-one-day-out); VIX1D live +0.61,
