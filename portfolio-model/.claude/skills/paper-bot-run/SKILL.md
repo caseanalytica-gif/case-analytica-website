@@ -23,7 +23,7 @@ durable record; the ledger file is only a working copy.
 3. `cd xsp-atm-model && ../venv/bin/python atm_model.py --quotes
    /tmp/webull_chain.csv --source "paper bot HHMM"`. Write
    output/quote_log_row.json to the quote log (collection quotes, set).
-4. `python3 trading-bot/paper_bot.py tick xsp-atm-model/output/quote_log_row.json`
+4. `python3 trading-bot/paper_bot.py tick xsp-atm-model/output/quote_log_row.json --chain /tmp/webull_chain.csv`
    then `paper_bot.py dbrows`. Write every row of
    trading-bot/output/db_rows.json to the XSP Quote Log page (slug
    da44a540-55d9-4679-929c-d5260fc6e826) with db_write set; list
@@ -45,8 +45,10 @@ durable record; the ledger file is only a working copy.
    marks, warnings or log-only runs without a fill. If a send fails, say so.
 
 ## Close (4:10 PM, or on request after 4:00)
-1. Webull XSP close. If a trade is open, get_option_bars (M1) for it; if
-   any bar's high reached the target, close it there first.
+1. Webull XSP close. For every trade and shadow trade still open, get
+   get_option_bars (M1) from its entry time; if a bar's high reached the
+   target plus $0.02 (fill rule), close it at the target, timed at that
+   bar, before settling the rest: `paper_bot.py hits <bars file> [...]`.
 2. `paper_bot.py settle <date> <close>`, `report`, `dbrows`; write rows
    as in tick step 4.
 3. Archive the day: `option-archive/archive.py plan <date> <low> <high>`,
@@ -62,5 +64,8 @@ durable record; the ledger file is only a working copy.
 5. Fridays: review the week's lines for patterns; propose any rule test
    (xsp-rule-test standard) or memory note for approval. Never change a
    rule from one day.
+
+After a worker restart, check whether the last bot email was sent
+(paper buy or day result). If not, send it marked as late, then carry on.
 
 No em dashes and no exclamation points.

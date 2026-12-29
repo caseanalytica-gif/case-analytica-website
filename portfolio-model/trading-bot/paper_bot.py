@@ -8,6 +8,9 @@ its peak. 1 contract, 2 once the paper account has netted $1,500.
 
   python3 paper_bot.py tick ROW.json [--ledger L]   decide/open from a scored
         snapshot (xsp-atm-model/output/quote_log_row.json) and mark open trades
+        add --chain /tmp/webull_chain.csv to mark open trades at any strike
+  python3 paper_bot.py hits BARS.json [...]          close open trades (and shadow)
+        whose 1-minute high reached the target + $0.02 after entry, at the target
   python3 paper_bot.py settle DATE XSP_CLOSE         expire open trades at intrinsic
   python3 paper_bot.py replay QUOTES_FILE ARCHIVE_DIR [--any-verdict]
         replay the bot on logged snapshots, exits from real 1-minute bars
@@ -134,9 +137,21 @@ def vol_warning(L, row):
     return None
 
 
-def mark(L, row, key="trades"):
+def load_chain(path):
+    """Full chain CSV (strike,bid_c,ask_c,bid_p,ask_p,...) as chain_near-style rows."""
+    import csv
+    out = {}
+    for r in csv.DictReader(open(path)):
+        k = float(r["strike"])
+        out[k] = {"strike": k, "call_bid": float(r["bid_c"]), "call_ask": float(r["ask_c"]),
+                  "put_bid": float(r["bid_p"]), "put_ask": float(r["ask_p"])}
+    return out
+
+
+def mark(L, row, key="trades", chain=None):
     out = []
     near = {c["strike"]: c for c in row.get("chain_near") or []}
+    near.update(chain or {})
     for t in L.get(key, []):
         if t["exit"] is not None or t["opened"][:10] != row["date"]:
             continue
@@ -150,6 +165,29 @@ def mark(L, row, key="trades"):
         else:
             t["last_bid"], t["last_mark"] = bid, f"{row['date']} {row.get('price_time')}"
             out.append(f"open {t['symbol']} bid {bid:.2f} vs entry {t['entry']:.2f}")
+    return out
+
+
+def hits(L, files, slip=0.02):
+    """Close open trades whose 1-minute bar high reached target + slip (fill rule)
+    after entry, at the target, timed at the first such bar. Bars: Webull
+    get_option_bars M1 output (list of {symbol, result:[{time, high}]})."""
+    bars = defaultdict(list)
+    for f in files:
+        for s in json.load(open(f)):
+            bars[s["symbol"]] += s.get("result") or []
+    out = []
+    for key in ("trades", "shadow"):
+        for t in L.get(key, []):
+            if t["exit"] is not None or t["symbol"] not in bars:
+                continue
+            got = sorted((et_hhmm(b["time"]), b) for b in bars[t["symbol"]]
+                         if et_date(b["time"]) == t["opened"][:10] and et_hhmm(b["time"]) > t["opened"][11:16]
+                         and float(b["high"]) >= t["target"] + slip)
+            if got:
+                hhmm, b = got[0]
+                t["exit"], t["how"] = t["target"], f"target hit {hhmm} (1-min high {float(b['high']):.2f})"
+                out.append(f"{'shadow: ' if key == 'shadow' else ''}SOLD {t['symbol']} at {t['target']:.2f} {hhmm}: {pnl(t):+.2f}")
     return out
 
 
@@ -224,6 +262,12 @@ def et_hhmm(ts_utc):
     return dt.strftime("%H:%M")
 
 
+def et_date(ts_utc):
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    return datetime.fromisoformat(ts_utc.replace("Z", "+00:00")).astimezone(ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
+
+
 def replay(quotes_file, archive_dir, any_verdict):
     rows = []
     for line in open(quotes_file):
@@ -267,6 +311,7 @@ def main():
     ap.add_argument("args", nargs="*")
     ap.add_argument("--ledger", default=os.path.join(HERE, "ledger.json"))
     ap.add_argument("--any-verdict", action="store_true")
+    ap.add_argument("--chain", help="full chain CSV, so open trades far from the money are marked too")
     a = ap.parse_args()
     if a.cmd == "replay":
         print(replay(a.args[0], a.args[1], a.any_verdict)); return
@@ -281,11 +326,12 @@ def main():
         row = json.load(open(a.args[0]))
         if not row:
             print("empty snapshot"); return
+        chain = load_chain(a.chain) if a.chain else None
         msg = try_open(L, row)
-        out = [msg] + mark(L, row)
+        out = [msg] + mark(L, row, chain=chain)
         S = {"trades": L.setdefault("shadow", [])}
         smsg = try_open(S, row, any_verdict=True, shadow=True)
-        out += [f"shadow: {x}" for x in mark(L, row, "shadow")]
+        out += [f"shadow: {x}" for x in mark(L, row, "shadow", chain)]
         if smsg.startswith("PAPER BUY"):
             out.append("shadow: " + smsg.replace("PAPER BUY", "would buy"))
         w = vol_warning(L, row)
@@ -294,6 +340,9 @@ def main():
         if not msg.startswith("PAPER BUY"):
             L.setdefault("skips", []).append({"date": row["date"], "time": row.get("price_time"), "reason": msg})
         save_ledger(a.ledger, L); print("\n".join(out))
+    elif a.cmd == "hits":
+        out = hits(L, a.args)
+        save_ledger(a.ledger, L); print("\n".join(out) or "no target reached")
     elif a.cmd == "settle":
         out = settle(L, a.args[0], float(a.args[1])) + [
             "shadow: " + x for x in settle(L, a.args[0], float(a.args[1]), "shadow")]

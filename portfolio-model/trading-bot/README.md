@@ -32,3 +32,11 @@ flatters fills; a trade not hit is valued at the last bar before 4:00 PM.
 Durability: `paper_bot.py restore EXPORT` rebuilds a missing ledger from a
 db_list export of the page's paper_trades. Shadow trades (type "shadow")
 record the same rules without the UPSIDE filter, for comparison only.
+
+## Marking and target fills (2026-12-28)
+
+`tick --chain /tmp/webull_chain.csv` marks open trades from the full chain, so
+a trade that has drifted far from the money is still marked (the snapshot's
+chain_near holds only the 7 strikes nearest XSP). `hits BARS.json [...]` reads
+Webull 1-minute bars and closes any open trade or shadow trade whose high
+reached the target plus $0.02 after entry, at the target.

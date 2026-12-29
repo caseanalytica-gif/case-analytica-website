@@ -699,6 +699,7 @@ Monday-open entries: do not reintroduce them.
   to the sell limit, a price line, live XSP. Watching only; the bot still
   decides at its checks. First real Webull call from the page untested
   until the first open trade (12/28).
+  Since 2026-12-28 it also shows the open shadow trade (tagged shadow).
 - Live ATM IV vs delayed VIX1D (2026-12-26; Webull archive 12/14-12/23,
   48 snapshots 10:00-1:30, forecast of |move| to the close): VIX1D 15 min
   late rank corr +0.61, error 0.748 (leave-one-day-out); VIX1D live +0.61,
