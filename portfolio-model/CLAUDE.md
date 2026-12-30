@@ -813,6 +813,14 @@ Monday-open entries: do not reintroduce them.
   53.0%; bearish readings rose 55-57%, so the angles point the wrong way
   (fading them about 53-56%, near always-up). Not a direction signal. No
   model change.
+- Fibonacci retracements (2026-12-30; causal zigzag swings, first touch of
+  38.2/50/61.8% vs 30/45/55/70%, trend resumed = back to the swing extreme
+  before the swing start breaks): SPY daily 2001-2026, 3/5/10% swings, Fib
+  resumed 38.5/36.9/30.2% vs other 38.0/36.3/30.3% (p 0.69/0.76/1.00); ES
+  hourly with overnight, 0.5/1% swings, 41.2/36.2% vs 40.4/35.7%. Resume
+  rate falls smoothly with depth (30% 44% ... 70% 28%), no bump at Fib
+  levels; next period with the trend 49-55%, same as other levels. Not a
+  direction signal. No model change.
 - Live ATM IV vs delayed VIX1D (2026-12-26; Webull archive 12/14-12/23,
   48 snapshots 10:00-1:30, forecast of |move| to the close): VIX1D 15 min
   late rank corr +0.61, error 0.748 (leave-one-day-out); VIX1D live +0.61,
