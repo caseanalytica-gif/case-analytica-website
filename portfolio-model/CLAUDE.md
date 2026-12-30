@@ -706,6 +706,18 @@ Monday-open entries: do not reintroduce them.
   The Paper bot tab shows only paper trades (its shadow line was removed);
   shadow never counts toward paper totals, stops or size. The live price
   panel for an open shadow trade stays on the Paper bot tab.
+- Live broker options (asked 2026-12-29): Webull is the path to live
+  trades (connected, quotes drive the bot, has a single-option order
+  tool; still off unless the user asks). Robinhood: no connector found and
+  no official stock/options API (crypto only); unofficial login tools are
+  against its terms, not recommended. Zacks Trade: no connector (Zacks
+  Data is research only); it clears through IBKR, but a Zacks login is
+  likely not an IBKR login (unconfirmed). IBKR has a connector (balances,
+  positions, orders, prices; option ordering unconfirmed); a direct IBKR
+  account is the second-broker option. Questrade (Canada) has option
+  order tools. Before live: pass the ~30-day review, 1 contract, limit
+  orders with the 3x sell placed after the fill, hard caps in code, each
+  buy approved by the user at first.
 - Shadow trades (explained to the user 2026-12-29): the bot also logs the
   first option that meets every rule except UPSIDE (ask $0.50-1.00, one a
   day, +200% sell or expiry), never counted in the paper account or month
