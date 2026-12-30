@@ -700,6 +700,12 @@ Monday-open entries: do not reintroduce them.
   decides at its checks. First real Webull call from the page untested
   until the first open trade (12/28).
   Since 2026-12-28 it also shows the open shadow trade (tagged shadow).
+- Shadow tab (asked 2026-12-29): the XSP Quote Log page has a third tab,
+  Shadow, with its own net, win rate, +200% count, running P&L chart, open
+  trade and trade table, plus a strip comparing shadow with the paper bot.
+  The Paper bot tab shows only paper trades (its shadow line was removed);
+  shadow never counts toward paper totals, stops or size. The live price
+  panel for an open shadow trade stays on the Paper bot tab.
 - Shadow trades (explained to the user 2026-12-29): the bot also logs the
   first option that meets every rule except UPSIDE (ask $0.50-1.00, one a
   day, +200% sell or expiry), never counted in the paper account or month
