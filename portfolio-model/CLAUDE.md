@@ -886,6 +886,15 @@ Monday-open entries: do not reintroduce them.
   weekdays, pre-holiday, Fed days, prior VIX 20+ (52.3% both; the
   direction score's VIX vote has no long-run support). opex_friday and
   month_end now logged with "direction". No model change.
+- Volume profile (2026-12-30; ES hourly with overnight, 456 days, volume
+  spread over each bar's range in 0.25 bins, 70% value area, 12 tests,
+  Bonferroni p<0.0042): 10:00 vs prior value area 51.2%, vs prior POC
+  51.8%, vs overnight value area 50.2%, vs overnight POC 52.8% (p 0.54),
+  overnight vs prior POC 51.9%, inside value lean to POC 47.1%, against
+  51.3% always-up; reach of 1 expected move its way 6-8% vs 7-9% the
+  other way. Prior POC reached 35% vs 37% at the same distance the other
+  way: no magnet. Hourly bars are coarse; tick profile needs FOOTPRINT.
+  Not a signal.
 - Live ATM IV vs delayed VIX1D (2026-12-26; Webull archive 12/14-12/23,
   48 snapshots 10:00-1:30, forecast of |move| to the close): VIX1D 15 min
   late rank corr +0.61, error 0.748 (leave-one-day-out); VIX1D live +0.61,
