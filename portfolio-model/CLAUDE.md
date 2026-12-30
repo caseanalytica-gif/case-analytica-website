@@ -856,6 +856,9 @@ Monday-open entries: do not reintroduce them.
   terms by the latest shared-bar ES minus SPX gap. Webull SPX has no
   overnight data (night quotes not subscribed), TradingView has no API.
   The score still runs on ES, as tested.
+  Hour labels and gridlines on the time axis (every 2 hours, 3 on a
+  phone); touch or hover snaps to the nearest 5-min bar and shows its
+  open time (ET) and price.
 - All-expiry open interest log (started 2026-12-31, forward test only):
   xsp-atm-model/oi_log.py at the 9:45 bot run pulls Webull OI for the next
   5 daily expiries plus the next monthly, 10 strikes either side (252
