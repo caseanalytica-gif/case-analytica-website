@@ -760,6 +760,27 @@ Monday-open entries: do not reintroduce them.
   reach 15+ with average P&L below zero in both halves. Never switch on
   one day. Report the count in the scorecard line; change the bot's
   sides setting only when a rule is met, and say so.
+- Overnight and prior-day momentum (2026-12-30; ES hourly, 574 days, 10:00
+  to close): overnight, Asia, Europe and premarket moves, gap, overnight
+  range vs VIX, position in it, overnight volume, prior-day move, range,
+  close location and levels, 5-day move, NQ vs ES, ZN, CL, GC, JPY, BTC
+  overnight: 0 of 48 tests pass p<0.001 for direction; walk-forward
+  logistic and boosted Brier skill -0.02/-0.06. Gap down, overnight drop
+  and NQ lag predict a bigger move than the prior VIX1D close but not
+  than VIX1D at 10:30 (the model's input). Also at chance: Asian closes,
+  prior Europe close, AUD/JPY, copper, VVIX (daily since 2001, 0 of 20);
+  morning trend patterns at 10:00-11:30 (move so far, trend efficiency,
+  VWAP side, distance and crosses, opening-range side, last 30 min; Webull
+  5-min SPY, 124 days, 0 of 36); VIX1D change by 10:30 (572 days); sector
+  breadth at 10:30 (11 SPDR sectors, 90 days). Hint only: 10:00 below the
+  overnight low (75 days) up 41% vs 55% (p 0.02, halves 41/42, 2024-26
+  40/45/38%), 11:00-close avg -0.05%; daily proxy (SPY open below prior
+  low, 2001-2026) chance. Logged on each snapshot as open30
+  below_on_low_10 / above_on_high_10; retest at about 60 snapshot days.
+  Next direction test is order flow: Webull footprint (large-order
+  buy/sell volume, up to 1,200 bars, SPY and ES) needs the FOOTPRINT
+  market-data subscription; capital flow gives only 5 records. Webull
+  stock minute bars reach back 180 days (period limit). No model change.
 - Live ATM IV vs delayed VIX1D (2026-12-26; Webull archive 12/14-12/23,
   48 snapshots 10:00-1:30, forecast of |move| to the close): VIX1D 15 min
   late rank corr +0.61, error 0.748 (leave-one-day-out); VIX1D live +0.61,
