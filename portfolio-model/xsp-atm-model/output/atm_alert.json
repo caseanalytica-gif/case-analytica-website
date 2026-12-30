@@ -1,169 +1,169 @@
 {
  "atm_now": [
   {
-   "run_at": "2026-12-30 12:31 ET",
+   "run_at": "2026-12-30 14:34 ET",
    "status": "OK",
    "quotes": "Webull real-time",
-   "xsp_now": 735.04,
-   "xsp_index": 735.04,
-   "xsp": 734.65,
-   "xsp_live": 734.59,
-   "live_time": "12:31",
-   "price_time": "12:31",
+   "xsp_now": 731.55,
+   "xsp_index": 731.55,
+   "xsp": 730.63,
+   "xsp_live": 730.62,
+   "live_time": "14:34",
+   "price_time": "14:34",
    "xsp_open": 739.73,
-   "vix1d_now": 10.58,
-   "vix1d": 10.58,
+   "vix1d_now": 13.93,
+   "vix1d": 13.93,
    "vix_prev": 15.55,
-   "hours_left": 3.48,
-   "option_iv_broker_style": 12.6,
-   "expected_move": 1.85,
-   "video_atm": 0.74,
-   "video_straddle": 1.48,
-   "strike": 735,
+   "hours_left": 1.43,
+   "option_iv_broker_style": 18.3,
+   "expected_move": 1.71,
+   "video_atm": 0.68,
+   "video_straddle": 1.37,
+   "strike": 731,
    "greeks": {
-    "call": 0.5775,
-    "put": 0.9225,
-    "call_delta": 0.4264,
-    "put_delta": -0.5736,
-    "gamma": 0.2123,
-    "vega_per_pt": 0.0574,
-    "theta_per_hour": -0.104
+    "call": 0.515,
+    "put": 0.88,
+    "call_delta": 0.4159,
+    "put_delta": -0.5841,
+    "gamma": 0.2282,
+    "vega_per_pt": 0.0365,
+    "theta_per_hour": -0.2326
    },
    "bucket": "VIX under 20, market down since open",
    "bucket_days": 558,
    "realized_vs_implied": 0.75,
    "up_share": 52.2,
    "call": {
-    "bid": 0.57,
-    "ask": 0.59,
-    "price_used": 0.59,
+    "bid": 0.51,
+    "ask": 0.52,
+    "price_used": 0.52,
     "price_source": "ask",
-    "vix1d_estimate": 0.82,
-    "fair": 0.85,
-    "max_pay": 0.84,
+    "vix1d_estimate": 0.66,
+    "fair": 0.68,
+    "max_pay": 0.67,
     "verdict": "UPSIDE",
     "fair_per_point": 0.54,
-    "edge_pct": 44.0,
-    "prob_profit": 34.9,
-    "breakeven": 735.59
+    "edge_pct": 31.0,
+    "prob_profit": 32.4,
+    "breakeven": 731.52
    },
    "put": {
-    "bid": 0.91,
-    "ask": 0.93,
-    "price_used": 0.93,
+    "bid": 0.87,
+    "ask": 0.89,
+    "price_used": 0.89,
     "price_source": "ask",
-    "vix1d_estimate": 1.17,
-    "fair": 1.32,
-    "max_pay": 1.31,
+    "vix1d_estimate": 1.02,
+    "fair": 1.15,
+    "max_pay": 1.14,
     "verdict": "UPSIDE",
     "fair_per_point": -0.46,
-    "edge_pct": 42.0,
-    "prob_profit": 39.4,
-    "breakeven": 734.07
+    "edge_pct": 29.0,
+    "prob_profit": 39.1,
+    "breakeven": 730.11
    },
    "chain_near": [
     {
-     "strike": 732.0,
-     "call_bid": 2.73,
+     "strike": 728.0,
+     "call_bid": 2.74,
      "call_ask": 2.84,
-     "put_bid": 0.12,
-     "put_ask": 0.13
+     "put_bid": 0.1,
+     "put_ask": 0.11
+    },
+    {
+     "strike": 729.0,
+     "call_bid": 1.81,
+     "call_ask": 1.91,
+     "put_bid": 0.19,
+     "put_ask": 0.21
+    },
+    {
+     "strike": 730.0,
+     "call_bid": 1.08,
+     "call_ask": 1.14,
+     "put_bid": 0.41,
+     "put_ask": 0.43
+    },
+    {
+     "strike": 731.0,
+     "call_bid": 0.51,
+     "call_ask": 0.52,
+     "put_bid": 0.87,
+     "put_ask": 0.89
+    },
+    {
+     "strike": 732.0,
+     "call_bid": 0.21,
+     "call_ask": 0.22,
+     "put_bid": 1.56,
+     "put_ask": 1.61
     },
     {
      "strike": 733.0,
-     "call_bid": 1.84,
-     "call_ask": 1.94,
-     "put_bid": 0.24,
-     "put_ask": 0.25
-    },
-    {
-     "strike": 734.0,
-     "call_bid": 1.1,
-     "call_ask": 1.16,
-     "put_bid": 0.47,
-     "put_ask": 0.48
-    },
-    {
-     "strike": 735.0,
-     "call_bid": 0.57,
-     "call_ask": 0.59,
-     "put_bid": 0.91,
-     "put_ask": 0.93
-    },
-    {
-     "strike": 736.0,
-     "call_bid": 0.25,
-     "call_ask": 0.26,
-     "put_bid": 1.58,
-     "put_ask": 1.62
-    },
-    {
-     "strike": 737.0,
-     "call_bid": 0.11,
-     "call_ask": 0.13,
-     "put_bid": 2.44,
+     "call_bid": 0.09,
+     "call_ask": 0.1,
+     "put_bid": 2.43,
      "put_ask": 2.49
     },
     {
-     "strike": 738.0,
-     "call_bid": 0.07,
-     "call_ask": 0.08,
+     "strike": 734.0,
+     "call_bid": 0.05,
+     "call_ask": 0.06,
      "put_bid": 3.39,
-     "put_ask": 3.44
+     "put_ask": 3.45
     }
    ],
    "under1_best": {
     "call": {
-     "strike": 735,
-     "bid": 0.57,
-     "ask": 0.59,
-     "target": 1.77,
-     "p_double": 37.8,
-     "exit_value": 0.75,
-     "edge_pct": 24.0,
+     "strike": 731,
+     "bid": 0.51,
+     "ask": 0.52,
+     "target": 1.56,
+     "p_double": 33.3,
+     "exit_value": 0.6,
+     "edge_pct": 12.0,
      "verdict": "UPSIDE"
     },
     "put": {
-     "strike": 735,
-     "bid": 0.91,
-     "ask": 0.93,
-     "target": 2.79,
-     "p_double": 40.7,
-     "exit_value": 1.3,
-     "edge_pct": 39.0,
+     "strike": 731,
+     "bid": 0.87,
+     "ask": 0.89,
+     "target": 2.67,
+     "p_double": 36.6,
+     "exit_value": 1.17,
+     "edge_pct": 30.0,
      "verdict": "UPSIDE"
     }
    },
    "under1_all": {
     "call": [
      {
-      "strike": 735,
-      "bid": 0.57,
-      "ask": 0.59,
-      "target": 1.77,
-      "p_double": 37.8,
-      "exit_value": 0.75,
-      "edge_pct": 24.0,
+      "strike": 731,
+      "bid": 0.51,
+      "ask": 0.52,
+      "target": 1.56,
+      "p_double": 33.3,
+      "exit_value": 0.6,
+      "edge_pct": 12.0,
       "verdict": "UPSIDE"
      }
     ],
     "put": [
      {
-      "strike": 735,
-      "bid": 0.91,
-      "ask": 0.93,
-      "target": 2.79,
-      "p_double": 40.7,
-      "exit_value": 1.3,
-      "edge_pct": 39.0,
+      "strike": 731,
+      "bid": 0.87,
+      "ask": 0.89,
+      "target": 2.67,
+      "p_double": 36.6,
+      "exit_value": 1.17,
+      "edge_pct": 30.0,
       "verdict": "UPSIDE"
      }
     ]
    },
    "gamma": {
-    "call_put_oi_ratio": 1.47,
-    "magnet_strike": 744.0,
-    "magnet_call_oi": 2106,
+    "call_put_oi_ratio": 1.03,
+    "magnet_strike": 736.0,
+    "magnet_call_oi": 1298,
     "positive_gamma": false
    },
    "regime": null,
@@ -176,5 +176,5 @@
    }
   }
  ],
- "generated": "2026-12-30T17:31:41.796209+00:00"
+ "generated": "2026-12-30T19:34:36.867710+00:00"
 }
