@@ -31,7 +31,7 @@ description: Use when the user asks to test a trading rule, exit, stop, entry ti
 
 ## Direction indicator ("would X help gauge direction daily")
 1. Check CLAUDE.md first: point and figure, Elliott wave, Gann, Fibonacci,
-   Ichimoku, slow stochastic, double top/bottom, volume profile, VIX below 20 and calendar
+   Ichimoku, slow stochastic, double top/bottom, volume profile, market profile, VIX below 20 and calendar
    effects are already tested (all failed); do not re-test without new data.
 2. Code the indicator as a rule with no hand-picking: the reading known at
    10:00 (or the prior close), then whether the day closes up from there.

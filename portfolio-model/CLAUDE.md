@@ -907,6 +907,14 @@ Monday-open entries: do not reintroduce them.
   other way. Prior POC reached 35% vs 37% at the same distance the other
   way: no magnet. Hourly bars are coarse; tick profile needs FOOTPRINT.
   Not a signal.
+- Market profile (2026-12-30; SPY hourly bars from 9:30, 710 days, prior
+  day TPO profile, first bar = initial balance, 12 tests, Bonferroni
+  p<0.0042): open vs prior value area 48.6%, vs POC 49.3%, outside prior
+  range 48.6%, fade open outside value inside range 51.5% (always-up
+  51.3%); 10:30 vs value area 52.8%, vs POC 51.0%, first-hour direction
+  54.7% (p 0.54; always-up 53.5%); follow first IB break 52.8%, after a
+  narrow IB 54.0% (p 0.59; always-up 52.4%). IB holds both sides only 6%
+  of days. Open types need 30-min data (60 days free). Not a signal.
 - Live ATM IV vs delayed VIX1D (2026-12-26; Webull archive 12/14-12/23,
   48 snapshots 10:00-1:30, forecast of |move| to the close): VIX1D 15 min
   late rank corr +0.61, error 0.748 (leave-one-day-out); VIX1D live +0.61,
