@@ -829,6 +829,13 @@ Monday-open entries: do not reintroduce them.
   52-53%, none significant; best "strong" 57.1% on 224 days (halves 57/57,
   p 0.16, bearish strong days up 42% n69), one of 15 tests, same lean as
   the below-overnight-low hint. Not a direction signal. No model change.
+- Slow stochastic (2026-12-30; 14/3/3; oversold<20 buy / overbought>80
+  sell, K vs D, fresh cross in zone, fresh cross, K vs 50): SPY daily
+  2001-2026 hit 45.1-50.4% vs 53.3-57.7% always-up (all 5 significantly
+  worse); oversold next day up 55.2% vs overbought 53.5%, so selling
+  overbought fights the drift. Since 2022 46.8-50.3%. ES hourly with
+  overnight at 10:00: 45.7-53.7% vs 49-57%, none better. 0 of 15. Not a
+  direction signal. No model change.
 - Live ATM IV vs delayed VIX1D (2026-12-26; Webull archive 12/14-12/23,
   48 snapshots 10:00-1:30, forecast of |move| to the close): VIX1D 15 min
   late rank corr +0.61, error 0.748 (leave-one-day-out); VIX1D live +0.61,
