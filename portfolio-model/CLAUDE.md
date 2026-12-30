@@ -856,6 +856,12 @@ Monday-open entries: do not reintroduce them.
   terms by the latest shared-bar ES minus SPX gap. Webull SPX has no
   overnight data (night quotes not subscribed), TradingView has no API.
   The score still runs on ES, as tested.
+- All-expiry open interest log (started 2026-12-31, forward test only):
+  xsp-atm-model/oi_log.py at the 9:45 bot run pulls Webull OI for the next
+  5 daily expiries plus the next monthly, 10 strikes either side (252
+  contracts, 13 calls), and writes oi-log/oi_<date>.json: calls/puts
+  ratio, call wall, put wall, max pain (logged strikes only) per expiry
+  and combined. Past OI is not free, so no backtest. Judge at ~40 days.
 - Double top / bottom break at 10:00 (2026-12-30, after the user read
   today's ES chart: tops 7471 at 1:15 and 7472 at 7:45, 10:00 below the
   7457 neckline, fell to 7420 by 10:45). ES hourly with overnight, 572

@@ -45,6 +45,12 @@ durable record; the ledger file is only a working copy.
    sell limit, qty, "paper trade, not a real order") or when an open
    trade's target was hit ("Paper bot SOLD ..."). No email for skips,
    marks, warnings or log-only runs without a fill. If a send fails, say so.
+6. First trade check of the day only (9:45), after step 5: open interest
+   log (forward test, not a rule). `python3 xsp-atm-model/oi_log.py plan
+   <date> <XSP>`, fetch each batch with get_option_snapshot (US_OPTION),
+   save each result to its own file, then `python3 xsp-atm-model/oi_log.py
+   build <date> <XSP> <files>`. Commit and push oi-log/oi_<date>.json.
+   Report its one-line summary. No email.
 
 ## Close (4:10 PM, or on request after 4:00)
 1. Webull XSP close. For every trade and shadow trade still open, get
