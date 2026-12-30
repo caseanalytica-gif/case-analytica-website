@@ -859,6 +859,10 @@ Monday-open entries: do not reintroduce them.
   Hour labels and gridlines on the time axis (every 2 hours, 3 on a
   phone); touch or hover snaps to the nearest 5-min bar and shows its
   open time (ET) and price.
+  Rolls to the next session at 6 PM ET (Friday evening to Monday;
+  weekends show Friday until Sunday 6 PM); the new overnight line is
+  shifted into SPX terms by the last ES minus SPX gap. Holidays are not
+  skipped.
 - All-expiry open interest log (started 2026-12-31, forward test only):
   xsp-atm-model/oi_log.py at the 9:45 bot run pulls Webull OI for the next
   5 daily expiries plus the next monthly, 10 strikes either side (252
