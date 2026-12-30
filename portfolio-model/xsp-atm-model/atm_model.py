@@ -635,8 +635,14 @@ def direction_score(o30: dict, vix_prev) -> dict:
         below = -1 if o30.get("below_on_low_10") else 0
         vix = 1 if (vix_prev or 0) >= 20 else 0
         sc = below + ichi + vix
+        d = now.date()
+        nxt = pd.bdate_range(d + pd.Timedelta(days=1), periods=1)[0]
         return {"score": sc, "lean": "down" if sc < 0 else "up" if sc > 0 else "none",
-                "below_on_low": below, "ichimoku": ichi, "vix20": vix}
+                "below_on_low": below, "ichimoku": ichi, "vix20": vix,
+                # calendar flags, logged only (CLAUDE.md 2026-12-30): weak days on 33 years of SPY,
+                # faded since 2022
+                "opex_friday": d.weekday() == 4 and 15 <= d.day <= 21,
+                "month_end": nxt.month != d.month}
     except Exception:
         return {}
 
