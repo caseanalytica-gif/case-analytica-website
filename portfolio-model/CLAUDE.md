@@ -781,6 +781,16 @@ Monday-open entries: do not reintroduce them.
   buy/sell volume, up to 1,200 bars, SPY and ES) needs the FOOTPRINT
   market-data subscription; capital flow gives only 5 records. Webull
   stock minute bars reach back 180 days (period limit). No model change.
+- Direction equations (2026-12-30; ES hourly, 572 days, 10:00 to close,
+  each using only earlier data): Lo-MacKinlay variance ratio VR(2,3,6)
+  1.007/1.031/1.038 (z +0.4 to +1.3, a random walk); drift P(up) =
+  Phi(mu*sqrt(t)/sigma) 51-53% (the always-up baseline); AR(1) on the
+  prior day 51.0% vs 53.3%; Kalman local linear trend slope at 10:00
+  52-54% (p 0.56-0.71, 3 noise settings); Hurst follow/fade rule 47.9%
+  (median H 0.48); Hamilton 2-regime model fit on the first half, tested
+  on the second 49.0% vs 52.8%. No equation predicts direction on the
+  data available; equations predict move size (VIX1D, ATM IV, GARCH),
+  already used. Order flow (Webull FOOTPRINT) is the one untested source.
 - Live ATM IV vs delayed VIX1D (2026-12-26; Webull archive 12/14-12/23,
   48 snapshots 10:00-1:30, forecast of |move| to the close): VIX1D 15 min
   late rank corr +0.61, error 0.748 (leave-one-day-out); VIX1D live +0.61,
