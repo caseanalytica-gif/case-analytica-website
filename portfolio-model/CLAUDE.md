@@ -791,6 +791,12 @@ Monday-open entries: do not reintroduce them.
   on the second 49.0% vs 52.8%. No equation predicts direction on the
   data available; equations predict move size (VIX1D, ATM IV, GARCH),
   already used. Order flow (Webull FOOTPRINT) is the one untested source.
+- Point and figure (2026-12-30; 3-box reversal, high/low, double-top buy /
+  double-bottom sell): SPY daily 2001-2026, boxes 0.5/1/2%, state at the
+  prior close -> next day: hit 50.7-53.8% vs 53.3-54.1% always-up, up
+  after a buy about the same as after a sell (1%: 53.0 vs 54.3%). ES hourly
+  with overnight, 572 days, boxes 0.1/0.2/0.4%, state at 10:00 -> close:
+  50.3-52.8% vs 53.3%. Not a direction signal. No model change.
 - Live ATM IV vs delayed VIX1D (2026-12-26; Webull archive 12/14-12/23,
   48 snapshots 10:00-1:30, forecast of |move| to the close): VIX1D 15 min
   late rank corr +0.61, error 0.748 (leave-one-day-out); VIX1D live +0.61,
