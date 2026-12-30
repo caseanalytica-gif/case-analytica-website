@@ -863,6 +863,11 @@ Monday-open entries: do not reintroduce them.
   weekends show Friday until Sunday 6 PM); the new overnight line is
   shifted into SPX terms by the last ES minus SPX gap. Holidays are not
   skipped.
+  Default view is yesterday and today (prior 6 PM open through now):
+  regular hours as SPX in black for both days, ES overnight in grey,
+  each piece drawn separately; overnight high/low start at today's 6 PM
+  open; cloud drawn from the evening start. A "Today only" button
+  switches to one session. Webull SPX bars fetched 400 at a time.
 - All-expiry open interest log (started 2026-12-31, forward test only):
   xsp-atm-model/oi_log.py at the 9:45 bot run pulls Webull OI for the next
   5 daily expiries plus the next monthly, 10 strikes either side (252
