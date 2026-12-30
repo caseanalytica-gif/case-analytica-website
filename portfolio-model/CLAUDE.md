@@ -851,6 +851,13 @@ Monday-open entries: do not reintroduce them.
   latest bar (untested), and the live test count from logged snapshots.
   Refreshes each minute while open; the page declares Webull
   get_futures_bars for it. Display only, never used to trade.
+- Double top / bottom break at 10:00 (2026-12-30, after the user read
+  today's ES chart: tops 7471 at 1:15 and 7472 at 7:45, 10:00 below the
+  7457 neckline, fell to 7420 by 10:45). ES hourly with overnight, 572
+  days, 9 variants (peaks within 0.05/0.1/0.2%, 2/3/4 h apart): top break
+  rose 47-55% vs 53.3%, avg -2 to -7 bp, p 0.27-0.89, halves disagree;
+  bottom break 51-57%. Slight bearish lean, not a signal. Hourly is
+  coarse; a 5-min retest needs Webull bars (180 days). No model change.
 - Live ATM IV vs delayed VIX1D (2026-12-26; Webull archive 12/14-12/23,
   48 snapshots 10:00-1:30, forecast of |move| to the close): VIX1D 15 min
   late rank corr +0.61, error 0.748 (leave-one-day-out); VIX1D live +0.61,
