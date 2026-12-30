@@ -844,6 +844,13 @@ Monday-open entries: do not reintroduce them.
   rose 31/41/53/57/74%. Parts picked after seeing the data (first-half
   selection kept none), so not a rule. Retest at ~40 logged down-lean
   days; if it holds, consider skipping calls on down-lean days.
+- Direction tab (2026-12-30) on the XSP Quote Log page: live Webull ES
+  front-month 5-min chart from 6 PM the prior evening (10 min delayed),
+  overnight high/low, hourly Ichimoku cloud with Tenkan/Kijun, 10:00
+  marker, the 10:00 score and its three votes, the same score on the
+  latest bar (untested), and the live test count from logged snapshots.
+  Refreshes each minute while open; the page declares Webull
+  get_futures_bars for it. Display only, never used to trade.
 - Live ATM IV vs delayed VIX1D (2026-12-26; Webull archive 12/14-12/23,
   48 snapshots 10:00-1:30, forecast of |move| to the close): VIX1D 15 min
   late rank corr +0.61, error 0.748 (leave-one-day-out); VIX1D live +0.61,
