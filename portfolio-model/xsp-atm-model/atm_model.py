@@ -564,6 +564,7 @@ def open30():
         for sym, key in (("^VIX1D", "vix1d_chg"), ("^VIX", "vix_chg")):
             x = win(sym); out[key] = round(float(x.Close.iloc[-1] - x.Open.iloc[0]), 2) if len(x) >= 3 else None
         out.update(prior_day_levels(now))
+        out.update(overnight_levels(now))
         return out
     except Exception:
         return None
@@ -591,6 +592,27 @@ def prior_day_levels(now) -> dict:
                 "last_vs_pdh_pct": round((last / pdh - 1) * 100, 3), "last_vs_pdl_pct": round((last / pdl - 1) * 100, 3),
                 "took_pdh": hi >= pdh, "broke_pdl": lo <= pdl,
                 "levels_as_of": x.index[-1].strftime("%H:%M")}
+    except Exception:
+        return {}
+
+
+def overnight_levels(now) -> dict:
+    """ES futures overnight session (6 PM to 9 AM ET) high/low vs the price at 10:00 and now.
+    Logged for a forward test (CLAUDE.md 2026-12-30: below the overnight low at 10:00 went up
+    41% vs 55% of days, 75 days, p 0.02, both halves; not a rule). Empty dict on any failure."""
+    try:
+        x = _dl("ES=F", period="7d", interval="1m")  # period="5d" returns nothing for ES=F
+        day = pd.Timestamp(now.date()).tz_localize(ET)
+        prev = day - pd.Timedelta(days=3 if day.weekday() == 0 else 1)
+        on = x[(x.index >= prev + pd.Timedelta(hours=18)) & (x.index < day + pd.Timedelta(hours=9))]
+        at10 = x[(x.index >= day + pd.Timedelta(hours=10)) & (x.index <= now)]
+        if len(on) < 50 or len(at10) < 1:
+            return {}
+        onh, onl = float(on.High.max()), float(on.Low.min())
+        p10, last = float(at10.Open.iloc[0]), float(at10.Close.iloc[-1])
+        return {"es_on_high": round(onh, 2), "es_on_low": round(onl, 2), "es_10": round(p10, 2),
+                "below_on_low_10": p10 < onl, "above_on_high_10": p10 > onh,
+                "es_last_vs_on_low_pct": round((last / onl - 1) * 100, 3)}
     except Exception:
         return {}
 
