@@ -805,6 +805,14 @@ Monday-open entries: do not reintroduce them.
   overnight, 0.3/0.5/1% swings, state at 10:00: 49-56% vs 54-61%; best 1%
   wave 3 62% on 58 days (p 0.15, halves 55/69), one of 18 tests. Not a
   direction signal. No model change.
+- Gann angles (2026-12-30; 1x1 from the last causal zigzag pivot, bullish
+  above the 1x1 from a low, bearish below the 1x1 from a high; scale 0.5,
+  1 and 2 x the average range per bar): SPY daily 2001-2026, 5% swings,
+  hit 48.0-48.4% vs 53.3% always-up, up after bullish 54% vs bearish 53%.
+  ES hourly with overnight, 0.5% swings, state at 10:00: 44.4-46.7% vs
+  53.0%; bearish readings rose 55-57%, so the angles point the wrong way
+  (fading them about 53-56%, near always-up). Not a direction signal. No
+  model change.
 - Live ATM IV vs delayed VIX1D (2026-12-26; Webull archive 12/14-12/23,
   48 snapshots 10:00-1:30, forecast of |move| to the close): VIX1D 15 min
   late rank corr +0.61, error 0.748 (leave-one-day-out); VIX1D live +0.61,
