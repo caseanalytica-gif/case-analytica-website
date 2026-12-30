@@ -858,6 +858,13 @@ Monday-open entries: do not reintroduce them.
   rose 47-55% vs 53.3%, avg -2 to -7 bp, p 0.27-0.89, halves disagree;
   bottom break 51-57%. Slight bearish lean, not a signal. Hourly is
   coarse; a 5-min retest needs Webull bars (180 days). No model change.
+- VIX below 20 as buy-vol / sell-market (2026-12-30; SPY + VIX daily
+  1993-2026, 8,538 days): SPY 20d after VIX<20 +0.74% (down 34%) vs all
+  +0.90%; VIX<13 +0.83% (down 30%); every era positive. Short SPY when
+  VIX<20: -5.1%/yr, -85% max drawdown. Same day by prior-close VIX: down
+  46.4% vs 47.2% (p 0.49). VIX spot does revert up (VIX<13: +11% in 20d,
+  up 67%) but VIXY since 2011 is up only 33% with median -5% (futures
+  already price it). Not a trade. No model change.
 - Live ATM IV vs delayed VIX1D (2026-12-26; Webull archive 12/14-12/23,
   48 snapshots 10:00-1:30, forecast of |move| to the close): VIX1D 15 min
   late rank corr +0.61, error 0.748 (leave-one-day-out); VIX1D live +0.61,
