@@ -797,6 +797,14 @@ Monday-open entries: do not reintroduce them.
   after a buy about the same as after a sell (1%: 53.0 vs 54.3%). ES hourly
   with overnight, 572 days, boxes 0.1/0.2/0.4%, state at 10:00 -> close:
   50.3-52.8% vs 53.3%. Not a direction signal. No model change.
+- Elliott wave (2026-12-30; rule-based: causal zigzag pivots, wave 3 =
+  follow wave 1 after a 38-79% retrace that holds its start, wave 5 done =
+  reverse after 5 legs with wave 3 not shortest and wave 4 not overlapping
+  wave 1): SPY daily 2001-2026, 2/3/5% swings, hit 45-50% vs 51-61%
+  always-up (worse; bearish calls still rose 52-62%). ES hourly with
+  overnight, 0.3/0.5/1% swings, state at 10:00: 49-56% vs 54-61%; best 1%
+  wave 3 62% on 58 days (p 0.15, halves 55/69), one of 18 tests. Not a
+  direction signal. No model change.
 - Live ATM IV vs delayed VIX1D (2026-12-26; Webull archive 12/14-12/23,
   48 snapshots 10:00-1:30, forecast of |move| to the close): VIX1D 15 min
   late rank corr +0.61, error 0.748 (leave-one-day-out); VIX1D live +0.61,
