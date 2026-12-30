@@ -821,6 +821,14 @@ Monday-open entries: do not reintroduce them.
   rate falls smoothly with depth (30% 44% ... 70% 28%), no bump at Fib
   levels; next period with the trend 49-55%, same as other levels. Not a
   direction signal. No model change.
+- Ichimoku (2026-12-30; 9/26/52, cloud shifted 26 so it uses only past
+  prices; price vs cloud, Tenkan/Kijun cross, cloud color, Chikou, all-four
+  "strong"): SPY daily 2001-2026, hit 50.7-52.2% vs 53.3% always-up (4 of 5
+  significantly worse); since 2022 48.8-50.2%, bearish readings rose more
+  often (55-61%). ES hourly with overnight at 10:00: 49.8-57.1% vs
+  52-53%, none significant; best "strong" 57.1% on 224 days (halves 57/57,
+  p 0.16, bearish strong days up 42% n69), one of 15 tests, same lean as
+  the below-overnight-low hint. Not a direction signal. No model change.
 - Live ATM IV vs delayed VIX1D (2026-12-26; Webull archive 12/14-12/23,
   48 snapshots 10:00-1:30, forecast of |move| to the close): VIX1D 15 min
   late rank corr +0.61, error 0.748 (leave-one-day-out); VIX1D live +0.61,
