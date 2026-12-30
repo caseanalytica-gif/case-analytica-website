@@ -59,7 +59,8 @@ durable record; the ledger file is only a working copy.
 4. Scorecard: for each snapshot today, the model's call and put verdicts,
    edge and chance of +200%, against what each option did in the archive
    (peak multiple, close value), including the side not bought. Verdict:
-   right, wrong, or skipped a winner. Save one line under "Scorecard
+   right, wrong, or skipped a winner. Apply the side switch rule in
+   CLAUDE.md and put its UPSIDE call and put counts in the line. Save one line under "Scorecard
    lines" in portfolio-model/CLAUDE.md (standing approval), commit, push.
    If a paper trade closed today, email the result (exit, how, P&L,
    month total) to ijafri308@gmail.com and caseanalytica@gmail.com only.

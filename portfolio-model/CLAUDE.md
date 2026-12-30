@@ -752,6 +752,14 @@ Monday-open entries: do not reintroduce them.
   Paper bot calls only from 2026-12-29 (user; trading-bot config sides);
   shadow trades still take either side so puts stay measured. The XSP
   alert still scores both sides. Revisit puts at the February review.
+- Side switch rule (user, 2026-12-30: decide on data, no bias). After
+  each close, recount settled UPSIDE picks on real 1-minute prices since
+  2026-12-14, skipped ones included at full weight. Puts back on when
+  UPSIDE puts reach 15+, average P&L at or above UPSIDE calls, +200% hit
+  30%+, and both halves agree. Calls off (no trades) when UPSIDE calls
+  reach 15+ with average P&L below zero in both halves. Never switch on
+  one day. Report the count in the scorecard line; change the bot's
+  sides setting only when a rule is met, and say so.
 - Live ATM IV vs delayed VIX1D (2026-12-26; Webull archive 12/14-12/23,
   48 snapshots 10:00-1:30, forecast of |move| to the close): VIX1D 15 min
   late rank corr +0.61, error 0.748 (leave-one-day-out); VIX1D live +0.61,
