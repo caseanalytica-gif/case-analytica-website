@@ -836,6 +836,14 @@ Monday-open entries: do not reintroduce them.
   overbought fights the drift. Since 2022 46.8-50.3%. ES hourly with
   overnight at 10:00: 45.7-53.7% vs 49-57%, none better. 0 of 15. Not a
   direction signal. No model change.
+- Direction score (2026-12-30, logged in each snapshot as "direction",
+  forward test only): -1 ES below the overnight low at 10:00, +/-1 ES
+  hourly Ichimoku all-four state at 10:00, +1 prior VIX close 20+; below
+  0 = down lean. 572 days: down-lean 87 days rose 39% vs 56% (p 0.005;
+  2024/25/26 38/41/38%), down-reach 1.0 VIX1D 29% vs 15%; score -2..+2
+  rose 31/41/53/57/74%. Parts picked after seeing the data (first-half
+  selection kept none), so not a rule. Retest at ~40 logged down-lean
+  days; if it holds, consider skipping calls on down-lean days.
 - Live ATM IV vs delayed VIX1D (2026-12-26; Webull archive 12/14-12/23,
   48 snapshots 10:00-1:30, forecast of |move| to the close): VIX1D 15 min
   late rank corr +0.61, error 0.748 (leave-one-day-out); VIX1D live +0.61,
