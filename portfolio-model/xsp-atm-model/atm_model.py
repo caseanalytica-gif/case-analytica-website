@@ -617,6 +617,30 @@ def overnight_levels(now) -> dict:
         return {}
 
 
+def direction_score(o30: dict, vix_prev) -> dict:
+    """Direction score, logged for a forward test only (CLAUDE.md 2026-12-30): -1 if ES at 10:00
+    is below the overnight low, +/-1 for the ES hourly Ichimoku all-four state at 10:00, +1 if
+    the prior VIX close is 20+. Score below 0 = down lean. 572 days: down-lean days rose 39% vs
+    56% (p 0.005); parts were picked after seeing the data, so not a rule. {} on failure."""
+    try:
+        now = pd.Timestamp.now(tz=ET)
+        h = _dl("ES=F", period="60d", interval="60m")
+        h = h[h.index <= pd.Timestamp(now.date()).tz_localize(ET) + pd.Timedelta(hours=9)]
+        hi, lo, c = h.High.astype(float), h.Low.astype(float), h.Close.astype(float)
+        mid = lambda n: (hi.rolling(n).max() + lo.rolling(n).min()) / 2
+        tk, kj = mid(9), mid(26)
+        sa, sb = ((tk + kj) / 2).shift(26), mid(52).shift(26)
+        x, A, B, T, K, C26 = c.iloc[-1], sa.iloc[-1], sb.iloc[-1], tk.iloc[-1], kj.iloc[-1], c.iloc[-27]
+        ichi = 1 if (x > max(A, B) and T > K and A > B and x > C26) else -1 if (x < min(A, B) and T < K and A < B and x < C26) else 0
+        below = -1 if o30.get("below_on_low_10") else 0
+        vix = 1 if (vix_prev or 0) >= 20 else 0
+        sc = below + ichi + vix
+        return {"score": sc, "lean": "down" if sc < 0 else "up" if sc > 0 else "none",
+                "below_on_low": below, "ichimoku": ichi, "vix20": vix}
+    except Exception:
+        return {}
+
+
 def log_row(a: dict) -> dict:
     """One record for the quote log (artifact database, collection 'quotes')."""
     if a.get("status") != "OK" or a["call"]["ask"] is None:
@@ -633,7 +657,8 @@ def log_row(a: dict) -> dict:
         "chain_near": a["chain_near"], "xsp_close": None,
         "under1_call": a["under1_best"].get("call"), "under1_put": a["under1_best"].get("put"),
         "gamma": a.get("gamma"), "first_hour": a.get("first_hour"),
-        "source": SOURCE, "open30": open30(),
+        "source": SOURCE, "open30": (o := open30()),
+        "direction": direction_score(o, a["vix_prev"]),
     }
 
 
