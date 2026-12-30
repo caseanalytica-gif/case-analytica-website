@@ -851,6 +851,11 @@ Monday-open entries: do not reintroduce them.
   latest bar (untested), and the live test count from logged snapshots.
   Refreshes each minute while open; the page declares Webull
   get_futures_bars for it. Display only, never used to trade.
+  Since 2026-12-30: ES until 9:30, then live Webull SPX 5-min bars (0
+  delay, get_stock_bars, declared); ES and the cloud are shifted into SPX
+  terms by the latest shared-bar ES minus SPX gap. Webull SPX has no
+  overnight data (night quotes not subscribed), TradingView has no API.
+  The score still runs on ES, as tested.
 - Double top / bottom break at 10:00 (2026-12-30, after the user read
   today's ES chart: tops 7471 at 1:15 and 7472 at 7:45, 10:00 below the
   7457 neckline, fell to 7420 by 10:45). ES hourly with overnight, 572
