@@ -915,6 +915,17 @@ Monday-open entries: do not reintroduce them.
     settled $0.34, wrong (-$60.30). 14:34 call 738 $0.52 UPSIDE peak 3.46x,
     closed $1.34 (logged only). Paper day -$60.30, month -$122.95; shadow
     -$60.65 (total +$76.05). One day: no rule change.
+  - 2026-12-30 (XSP open 739.73, 730.06-740.17, close 733.14; direction
+    score 0, ES above the overnight low at 10:00, broke it by 10:30): no
+    paper buy, no UPSIDE call in the window. Puts all ran: 10:07 put 739
+    $0.88 UPSIDE skipped by calls only, peaked 10.1x, closed $5.86; 11:04
+    put 736 $0.72 UPSIDE 8.5x; 11:35 put 735 $0.80 UPSIDE 6.1x: skipped
+    winners. Calls 741-736 peaked 0.7-1.3x, $0: NO UPSIDE right. 14:34
+    call 731 $0.52 UPSIDE 5.4x (logged only). Shadow call 741 $0.61 peak
+    1.0x, $0, -$61.65 (total +$14.40). Paper day $0, month -$122.95. Side
+    switch count (first UPSIDE per side per day, 9:45-11:45, since 12/14):
+    puts 4, 2 hit +200%, avg +$34.95; calls 2, 1 hit, avg +$38.20; no rule
+    met (15 needed). One day: no rule change.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
