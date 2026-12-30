@@ -865,6 +865,16 @@ Monday-open entries: do not reintroduce them.
   46.4% vs 47.2% (p 0.49). VIX spot does revert up (VIX<13: +11% in 20d,
   up 67%) but VIXY since 2011 is up only 33% with median -5% (futures
   already price it). Not a trade. No model change.
+- Calendar and gap edge search (2026-12-30; SPY open-to-close 1993-2026,
+  8,538 days, 20 tests, Bonferroni p<0.0025, both halves and 3 eras):
+  passed: monthly opex Friday up 44.6% vs 52.7% (p 0.0017; rises >0.5%
+  11% vs 23% in 1993-2017) and last trading day up 43.6% vs 52.8% (p
+  0.0004). Walk-forward (setups picked each year on earlier years only):
+  down calls right 53.9% vs 46.4% in 2015-2026 (p 0.015) but 46.2% vs
+  46.5% in 2022-2026: real once, gone now. Failed: gaps, prior day,
+  weekdays, pre-holiday, Fed days, prior VIX 20+ (52.3% both; the
+  direction score's VIX vote has no long-run support). opex_friday and
+  month_end now logged with "direction". No model change.
 - Live ATM IV vs delayed VIX1D (2026-12-26; Webull archive 12/14-12/23,
   48 snapshots 10:00-1:30, forecast of |move| to the close): VIX1D 15 min
   late rank corr +0.61, error 0.748 (leave-one-day-out); VIX1D live +0.61,
