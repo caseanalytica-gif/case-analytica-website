@@ -976,6 +976,22 @@ Monday-open entries: do not reintroduce them.
     switch count (first UPSIDE per side per day, 9:45-11:45, since 12/14):
     puts 4, 2 hit +200%, avg +$34.95; calls 2, 1 hit, avg +$38.20; no rule
     met (15 needed). One day: no rule change.
+- Overnight high/low break 9:30-10:00 (2026-12-31, user /goal; option
+  nearest $0.80 at 10:00, +200% or close, VIX1D-priced at 10:00
+  richness, fees, $0.02 fill rule). Break alone (ES hourly, 587 days):
+  low break put -$15.6 vs -$17.9 other days, high break call -$33.8 vs
+  -$24.3, up 10:00-close 51%/56% vs 53%: no edge. Still beyond at 10:00:
+  below ON low put +$9.5 vs -$21.3 (77 days, p 0.03, halves -7/+24), up
+  42% vs 55%; above ON high call -$31.6 vs -$26.6 (121), no edge;
+  reclaims (back inside by 10:00) lost both sides (put -$33.1). Exact
+  window, SPY 5-min Jul-Dec 2026 (122 days): held below put +$60 (15,
+  60% hit), held above call -$2.4 vs -$37.9 (23). Real Webull archive
+  12/14-12/29: held-high calls 3 of 4 won (+$88 avg), held-low put 1 of
+  1 (+$163), reclaim days lost both sides. 16 groups, none passes
+  Bonferroni; the put lean is the existing below_on_low_10 hint, recent
+  era only. 10:00 check misses later breaks (12/30 broke the low about
+  10:30). No rule change; flags already logged in open30 and the
+  direction score; retest at about 60 snapshot days.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
