@@ -1029,6 +1029,10 @@ Monday-open entries: do not reintroduce them.
   emailed, never in the paper account. Judge at the February review
   (about 12 signals): average, win rate, +200% hits, halves, without the
   best day.
+  First run 2026-12-31: no trade (10:30 728.28 to 3:32 726.07, -2.21
+  pts, 1.46 sigma at VIX1D 17.3, under 2.45). It trades on about 4 days
+  in 10, roughly 2 a week. 12/30 would have qualified (about -6 pts, 4.8
+  sigma): 732 call $0.12, settled $1.14.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
