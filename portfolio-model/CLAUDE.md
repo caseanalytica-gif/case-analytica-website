@@ -984,6 +984,18 @@ Monday-open entries: do not reintroduce them.
     switch count (first UPSIDE per side per day, 9:45-11:45, since 12/14):
     puts 4, 2 hit +200%, avg +$34.95; calls 2, 1 hit, avg +$38.20; no rule
     met (15 needed). One day: no rule change.
+  - 2026-12-31 (XSP open 731.44, 721.79-732.26, close 726.56, VIX1D 11.2
+    to 17.3; direction score -1 down lean from 11:35): no paper buy, no
+    UPSIDE call in the window. Morning puts all NO UPSIDE and all ran:
+    9:47 put 726 $0.91 (edge -40%, 19%) peaked 4.7x, 10:07 put 727 $0.82
+    (-12%) 6.5x, 10:35 put 725 (-9%) 4.0x, 11:04 put 724 (+6%) 3.1x:
+    skipped winners. Calls 9:47-11:04 NO UPSIDE peaked 0.9-1.1x, $0: right.
+    11:35 put 723 $0.94 UPSIDE (+14%, 36%) peak 2.0x, $0: wrong (skipped by
+    calls only). 12:31 call 725 $0.61 UPSIDE peak 3.3x, closed $1.56 (logged
+    only); 12:31 put 722 and 14:34 put 724 UPSIDE, $0. Shadow call 732 $0.86
+    peak 1.4x, $0, -$86.65 (total -$72.25). Late fade: no trade (1.46
+    sigma). Paper day $0, month -$122.95. Side switch count: puts 5, 2 hit
+    +200%, avg +$9.03; calls 2, 1 hit, avg +$38.20; no rule met.
 - Overnight high/low break 9:30-10:00 (2026-12-31, user /goal; option
   nearest $0.80 at 10:00, +200% or close, VIX1D-priced at 10:00
   richness, fees, $0.02 fill rule). Break alone (ES hourly, 587 days):
