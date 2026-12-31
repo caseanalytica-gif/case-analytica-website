@@ -1,15 +1,15 @@
-XSP 2026-12-31 09:47 ET: NO UPSIDE under $1 | ATM: no upside
+XSP 2026-12-31 10:07 ET: NO UPSIDE under $1 | ATM: no upside
 Under $1.00, exit at +200% or the close:
-- Best call: 732 call, bid $0.84 / ask $0.86. Sell at $2.58 (+200%). Reached it before the close on 15% of similar days; average exit $0.46 (-49% after fees). NO UPSIDE. If $2.58 is not reached, hold to the close (4:00 PM, 1:00 PM on half days): XSP settles in cash, so in the money it pays its value, out of the money it expires at $0. No midday exit (tested worse). Size: 1 contract; 2 contracts once the account has netted $1,500 from its starting balance, back to 1 if the net gain falls below $1,500 (user rule 2026-12-20).
-- Best put: 726 put, bid $0.84 / ask $0.91. Sell at $2.73 (+200%). Reached it before the close on 19% of similar days; average exit $0.56 (-40% after fees). NO UPSIDE. If $2.73 is not reached, hold to the close (4:00 PM, 1:00 PM on half days): XSP settles in cash, so in the money it pays its value, out of the money it expires at $0. No midday exit (tested worse). Size: 1 contract; 2 contracts once the account has netted $1,500 from its starting balance, back to 1 if the net gain falls below $1,500 (user rule 2026-12-20).
-Log-calibrated (shadow, not a signal until 30+ snapshots over up and down weeks): call 732 edge -51% (log x0.95, 13 snapshots); put 726 edge -1% (log x1.64, 13 snapshots).
+- Best call: 732 call, bid $0.86 / ask $0.88. Sell at $2.64 (+200%). Reached it before the close on 23% of similar days; average exit $0.69 (-23% after fees). NO UPSIDE. If $2.64 is not reached, hold to the close (4:00 PM, 1:00 PM on half days): XSP settles in cash, so in the money it pays its value, out of the money it expires at $0. No midday exit (tested worse). Size: 1 contract; 2 contracts once the account has netted $1,500 from its starting balance, back to 1 if the net gain falls below $1,500 (user rule 2026-12-20).
+- Best put: 727 put, bid $0.80 / ask $0.82. Sell at $2.46 (+200%). Reached it before the close on 28% of similar days; average exit $0.74 (-12% after fees). NO UPSIDE. If $2.46 is not reached, hold to the close (4:00 PM, 1:00 PM on half days): XSP settles in cash, so in the money it pays its value, out of the money it expires at $0. No midday exit (tested worse). Size: 1 contract; 2 contracts once the account has netted $1,500 from its starting balance, back to 1 if the net gain falls below $1,500 (user rule 2026-12-20).
+Log-calibrated (shadow, not a signal until 30+ snapshots over up and down weeks): call 732 edge -27% (log x0.95, 13 snapshots); put 727 edge +46% (log x1.64, 13 snapshots).
 At the money:
-Quotes: Webull real-time; real-time, prices are as of 09:47: XSP 729.26 from the option prices (index print 731.24), option IV 25.7%, VIX1D 11.24 (now 731.24 and 11.24). Open 731.44, VIX yesterday 16.82, 6.2 hours to the close.
-Expected move to the close: 5.00 points (1 std dev). Video formula: ATM call or put about $2.00, straddle about $4.00.
-Greeks at 729: delta call 0.52 / put -0.48, gamma 0.080, vega $8 per IV point, time decay about $16 per hour per contract.
-- 729 call: bid $2.11 / ask $2.12 ($212), fair $1.57 (-26% vs price). NO UPSIDE. Pay at most $1.56. Profit on 29% of similar days, break-even 731.12. If XSP is now above 729.26, fair moves +0.60 per point higher (and the reverse below).
-- 729 put: bid $1.87 / ask $1.89 ($189), fair $1.50 (-20% vs price). NO UPSIDE. Pay at most $1.50. Profit on 28% of similar days, break-even 727.11. If XSP is now above 729.26, fair moves -0.40 per point higher (and the reverse below).
+Quotes: Webull real-time; real-time, prices are as of 10:07: XSP 729.94 from the option prices (index print 728.51), option IV 23.8%, VIX1D 12.89 (now 728.51 and 12.89). Open 731.44, VIX yesterday 16.82, 5.9 hours to the close.
+Expected move to the close: 4.51 points (1 std dev). Video formula: ATM call or put about $1.80, straddle about $3.61.
+Greeks at 730: delta call 0.50 / put -0.50, gamma 0.088, vega $8 per IV point, time decay about $15 per hour per contract.
+- 730 call: bid $1.71 / ask $1.73 ($173), fair $1.56 (-10% vs price). NO UPSIDE. Pay at most $1.56. Profit on 31% of similar days, break-even 731.73. If XSP is now above 729.94, fair moves +0.56 per point higher (and the reverse below).
+- 730 put: bid $1.87 / ask $1.89 ($189), fair $1.85 (-2% vs price). NO UPSIDE. Pay at most $1.84. Profit on 32% of similar days, break-even 728.11. If XSP is now above 729.94, fair moves -0.44 per point higher (and the reverse below).
 Fair is from 558 past entries (VIX under 20, market down since open): real moves were 76% of what VIX1D implied, index higher at the close 52% of the time.
-Live XSP 728.98 at 09:47 (S&P 500 / 10, -0.28 vs the priced level): pay at most about $1.39 for the 729 call and $1.61 for the 729 put.
-Gamma (logged, not a rule): calls/puts open interest 0.99 near the money; biggest call strike above price 737.
-These prices are as of 09:47. Compare the live 'pay at most' with your broker's live ask. Statistical pattern, not investment advice.
+Live XSP 729.94 at 10:07 (S&P 500 / 10, +0.00 vs the priced level): pay at most about $1.56 for the 730 call and $1.84 for the 730 put.
+Gamma (logged, not a rule): calls/puts open interest 1.05 near the money; biggest call strike above price 737.
+These prices are as of 10:07. Compare the live 'pay at most' with your broker's live ask. Statistical pattern, not investment advice.
