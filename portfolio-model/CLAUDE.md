@@ -992,6 +992,13 @@ Monday-open entries: do not reintroduce them.
   era only. 10:00 check misses later breaks (12/30 broke the low about
   10:30). No rule change; flags already logged in open30 and the
   direction score; retest at about 60 snapshot days.
+- Wins larger than losses (user, 2026-12-31): the +200% rule makes each
+  win about +$159 and each loss at most about -$81 on a $0.80 option, so
+  break-even is about a 34% hit rate. Asymmetry is not enough by itself:
+  rich morning prices pull the hit rate below that (backtest 10:00 puts
+  25%, calls 20%; real archive calls 43%, puts 20%). The 30-day review
+  reports per side: average win, average loss, the break-even hit rate
+  they imply, and the real hit rate.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
