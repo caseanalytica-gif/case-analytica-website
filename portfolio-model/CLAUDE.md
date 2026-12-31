@@ -844,6 +844,14 @@ Monday-open entries: do not reintroduce them.
   rose 31/41/53/57/74%. Parts picked after seeing the data (first-half
   selection kept none), so not a rule. Retest at ~40 logged down-lean
   days; if it holds, consider skipping calls on down-lean days.
+- Direction tab live bid/ask (2026-12-31, user ask): a strip above the
+  chart shows Webull bid / ask, spread and quote time for the same-day
+  XSP at-the-money call and put and the call and put nearest $0.80 with
+  ask $0.50-1.00 (price filter only, not the bot's pick), plus XSP.
+  Polls get_stock_snapshot XSP and get_option_snapshot (strike K to K+9
+  calls, K-9 to K puts, 20 symbols) every 10 s while the tab is open,
+  9:30-4:00 ET weekdays. SPX has no bid/ask and ES is 10 min delayed, so
+  neither is shown.
 - Direction tab (2026-12-30) on the XSP Quote Log page: live Webull ES
   front-month 5-min chart from 6 PM the prior evening (10 min delayed),
   overnight high/low, hourly Ichimoku cloud with Tenkan/Kijun, 10:00
