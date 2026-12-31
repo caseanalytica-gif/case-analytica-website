@@ -1,6 +1,6 @@
 ---
 name: paper-bot-run
-description: Use when a paper bot routine fires (trade checks 9:45, 10:00, 10:30, 11:00, 11:30; log-only 12:30 and 2:30; close 4:10 PM ET weekdays) or the user says "run the bot", asks how the paper bot did, or wants the daily scorecard.
+description: Use when a paper bot routine fires (trade checks 9:45, 10:00, 10:30, 11:00, 11:30; log-only 12:30 and 2:30; late fade 3:30; close 4:10 PM ET weekdays) or the user says "run the bot", asks how the paper bot did, or wants the daily scorecard.
 ---
 
 # Paper bot run
@@ -52,8 +52,26 @@ durable record; the ledger file is only a working copy.
    build <date> <XSP> <files>`. Commit and push oi-log/oi_<date>.json.
    Report its one-line summary. No email.
 
+## Late fade (3:30 PM, log-only shadow, added 2026-12-31)
+1. Market holiday: say so and stop. Half day (1 PM close): skip, say so.
+2. Webull XSP snapshot and the full chain, as in Tick step 2.
+3. XSP at 10:30: Webull get_stock_bars (US_INDEX, SPX, M5), the bar that
+   opens at 10:30 ET, its open / 10. If that fails, use xsp_forward from
+   the day's 10:30 quote log row.
+4. VIX1D: `venv/bin/python -c "import yfinance as y; print(y.Ticker('^VIX1D').history(period='1d', interval='5m').Close.iloc[-1])"`
+   (15 minutes late is fine); if it fails, the latest snapshot's vix1d.
+5. `python3 trading-bot/paper_bot.py latefade <date> <HH:MM> <XSP> <XSP_1030> <VIX1D> --chain /tmp/webull_chain.csv`,
+   then `dbrows`; write rows as in Tick step 4 (ifVersion for existing
+   documents). It trades only when the 10:30-now move is at least config
+   latefade min_move_sigma (2.45) 30-minute VIX1D sigmas: the ATM option
+   against the move at the ask, 3x sell limit or expiry.
+6. Never email, never count it toward the paper account, month stops or
+   contract size. Report one line. Judge it at the February review (about
+   12 signals): average, win rate, +200% hits, both halves, without the
+   best day.
+
 ## Close (4:10 PM, or on request after 4:00)
-1. Webull XSP close. For every trade and shadow trade still open, get
+1. Webull XSP close. For every trade, shadow trade and late-fade trade still open, get
    get_option_bars (M1) from its entry time; if a bar's high reached the
    target plus $0.02 (fill rule), close it at the target, timed at that
    bar, before settling the rest: `paper_bot.py hits <bars file> [...]`.
@@ -66,7 +84,8 @@ durable record; the ledger file is only a working copy.
    edge and chance of +200%, against what each option did in the archive
    (peak multiple, close value), including the side not bought. Verdict:
    right, wrong, or skipped a winner. Apply the side switch rule in
-   CLAUDE.md and put its UPSIDE call and put counts in the line. Save one line under "Scorecard
+   CLAUDE.md and put its UPSIDE call and put counts in the line. Add the
+   late fade result (traded or not, move in sigma, P&L). Save one line under "Scorecard
    lines" in portfolio-model/CLAUDE.md (standing approval), commit, push.
    If a paper trade closed today, email the result (exit, how, P&L,
    month total) to ijafri308@gmail.com and caseanalytica@gmail.com only.

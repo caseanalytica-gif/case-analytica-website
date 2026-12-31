@@ -45,3 +45,14 @@ reached the target plus $0.02 after entry, at the target.
 
 Paper trades buy calls only (config `sides`). Shadow trades still take the
 first qualifying call or put, so puts stay measured for the February review.
+
+## Late fade, 3:30 PM (2026-12-31)
+
+`latefade DATE HH:MM XSP XSP_1030 VIX1D --chain CSV` is a second log-only
+book. When the 10:30-3:30 move is at least config `latefade.min_move_sigma`
+(2.45) times the 30-minute VIX1D move, it buys the ATM option against the
+move at the real ask, rests a 3x sell and otherwise holds to expiry. `hits`
+and `settle` close it with the others; `dbrows` writes type "latefade" and
+"latefade_skip" rows, shown on the page's Shadow tab. It never counts toward
+the paper account, month stops or contract size. Tested 2026-12-31: +$19 a
+trade on 2 years hourly, +$15 on 5-minute bars, -$16 on 11 real archive days.

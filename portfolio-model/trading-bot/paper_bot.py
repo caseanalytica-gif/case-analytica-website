@@ -15,6 +15,11 @@ its peak. 1 contract, 2 once the paper account has netted $1,500.
   python3 paper_bot.py settle DATE XSP_CLOSE         expire open trades at intrinsic
   python3 paper_bot.py replay QUOTES_FILE ARCHIVE_DIR [--any-verdict]
         replay the bot on logged snapshots, exits from real 1-minute bars
+  python3 paper_bot.py latefade DATE HH:MM XSP XSP_1030 VIX1D --chain CSV
+        3:30 PM late-fade shadow (log only, never counts toward the paper
+        account): if |XSP - XSP_1030| is at least config latefade
+        min_move_sigma 30-minute VIX1D sigmas, buy the ATM option against
+        the move at the ask, sell at 3x or hold to expiry
   python3 paper_bot.py report [--ledger L]
   python3 paper_bot.py dbrows [--ledger L]   writes output/db_rows.json: one
         {path, data} per trade and skip for the Quote Log page's Paper bot tab
@@ -179,7 +184,7 @@ def hits(L, files, slip=0.02):
         for s in json.load(open(f)):
             bars[s["symbol"]] += s.get("result") or []
     out = []
-    for key in ("trades", "shadow"):
+    for key in ("trades", "shadow", "latefade"):
         for t in L.get(key, []):
             if t["exit"] is not None or t["symbol"] not in bars:
                 continue
@@ -189,7 +194,7 @@ def hits(L, files, slip=0.02):
             if got:
                 hhmm, b = got[0]
                 t["exit"], t["how"] = t["target"], f"target hit {hhmm} (1-min high {float(b['high']):.2f})"
-                out.append(f"{'shadow: ' if key == 'shadow' else ''}SOLD {t['symbol']} at {t['target']:.2f} {hhmm}: {pnl(t):+.2f}")
+                out.append(f"{'' if key == 'trades' else key + ': '}SOLD {t['symbol']} at {t['target']:.2f} {hhmm}: {pnl(t):+.2f}")
     return out
 
 
@@ -208,6 +213,10 @@ def report(L):
     sh = [t for t in L.get("shadow", []) if pnl(t) is not None]
     tail = (f"\nShadow (any qualifying option, no UPSIDE needed): {len(sh)} closed, "
             f"{sum(pnl(t) > 0 for t in sh)} won, net {sum(pnl(t) for t in sh):+.2f}") if sh else ""
+    lf = [t for t in L.get("latefade", []) if pnl(t) is not None]
+    if lf:
+        tail += (f"\nLate fade (3:30 shadow, log only): {len(lf)} closed, "
+                 f"{sum(pnl(t) > 0 for t in lf)} won, net {sum(pnl(t) for t in lf):+.2f}")
     return _report(L) + tail
 
 
@@ -222,13 +231,53 @@ def restore(L, export_file):
             d = json.loads(line[i:]).get("data") or {}
         except (ValueError, AttributeError):
             continue
-        if d.get("test") or d.get("type") not in ("trade", "shadow") or not d.get("opened"):
+        if d.get("test") or d.get("type") not in ("trade", "shadow", "latefade") or not d.get("opened"):
             continue
-        t = {k: d.get(k) for k in ("opened", "symbol", "side", "strike", "qty", "entry", "target", "exit", "how", "last_bid", "last_mark")}
-        L.setdefault("trades" if d["type"] == "trade" else "shadow", []).append(t)
-    for k in ("trades", "shadow"):
+        t = {k: d.get(k) for k in ("opened", "symbol", "side", "strike", "qty", "entry", "target", "exit", "how", "last_bid", "last_mark", "move_sigma")}
+        L.setdefault({"trade": "trades"}.get(d["type"], d["type"]), []).append(t)
+    for k in ("trades", "shadow", "latefade"):
         L.setdefault(k, []).sort(key=lambda t: t["opened"])
     return L
+
+
+def latefade(L, date, hhmm, xsp, xsp1030, vix1d, chain):
+    """3:30 PM late-fade shadow trade. Tested 2026-12-31: the last 30 minutes
+    went against the 10:30-3:30 move 59.6% on the biggest 40% of days (p
+    0.0017 of 13 tests); ATM fade option at real 3:30 prices +$19 a trade on 2
+    years hourly, +$15 on 5-minute bars, but -$16 on 11 real archive days.
+    Log only: never in the paper account, month stops or contract size."""
+    c = CFG["latefade"]
+    hours = json.load(open(os.path.join(HERE, "..", "xsp-atm-model", "config.json")))["vix1d_hours_per_year"]
+    sig = xsp * vix1d / 100 * math.sqrt(0.5 / hours)
+    move = xsp - xsp1030
+    z = abs(move) / sig if sig > 0 else 0.0
+    log = L.setdefault("latefade_log", [])
+    if any(x["date"] == date for x in log) or any(t["opened"][:10] == date for t in L.get("latefade", [])):
+        return "late fade: already logged today"
+    side = "put" if move > 0 else "call"
+    entry = {"date": date, "time": hhmm, "xsp": xsp, "xsp_1030": xsp1030, "vix1d": vix1d,
+             "sigma": round(sig, 3), "move_sigma": round(z, 2), "side": side}
+    if not (c["window_et"][0] <= hhmm <= c["window_et"][1]):
+        entry["reason"] = f"outside {c['window_et'][0]}-{c['window_et'][1]}"
+    elif z < c["min_move_sigma"]:
+        entry["reason"] = f"10:30-now move {move:+.2f} is {z:.2f} sigma, under {c['min_move_sigma']}"
+    else:
+        k = float(round(xsp))
+        q = (chain or {}).get(k)
+        ask = q and q[f"{side}_ask"]
+        if not ask or ask <= 0:
+            entry["reason"] = f"no {side} quote at {k:.0f}"
+        else:
+            L.setdefault("latefade", []).append({
+                "opened": f"{date} {hhmm}", "symbol": symbol(date, side, k), "side": side, "strike": k,
+                "qty": 1, "entry": ask, "target": round(ask * CFG["target_mult"], 2), "exit": None,
+                "how": None, "move_sigma": round(z, 2)})
+            entry["reason"] = "traded"
+            log.append(entry)
+            return (f"late fade: would buy 1 {symbol(date, side, k)} at {ask:.2f} (move {move:+.2f}, "
+                    f"{z:.2f} sigma), sell limit {ask * CFG['target_mult']:.2f}, else expiry. Log only.")
+    log.append(entry)
+    return "late fade: no trade, " + entry["reason"]
 
 
 def _report(L):
@@ -347,8 +396,13 @@ def main():
         save_ledger(a.ledger, L); print("\n".join(out) or "no target reached")
     elif a.cmd == "settle":
         out = settle(L, a.args[0], float(a.args[1])) + [
-            "shadow: " + x for x in settle(L, a.args[0], float(a.args[1]), "shadow")]
+            "shadow: " + x for x in settle(L, a.args[0], float(a.args[1]), "shadow")] + [
+            "late fade: " + x for x in settle(L, a.args[0], float(a.args[1]), "latefade")]
         save_ledger(a.ledger, L); print("\n".join(out) or "nothing open")
+    elif a.cmd == "latefade":
+        date, hhmm, xsp, x1030, v = a.args[0], a.args[1], float(a.args[2]), float(a.args[3]), float(a.args[4])
+        msg = latefade(L, date, hhmm, xsp, x1030, v, load_chain(a.chain) if a.chain else None)
+        save_ledger(a.ledger, L); print(msg)
     elif a.cmd == "dbrows":
         rows = []
         for t in L["trades"]:
@@ -359,6 +413,15 @@ def main():
             d = {k: t.get(k) for k in ("opened", "symbol", "side", "strike", "qty", "entry", "target", "exit", "how", "last_bid", "last_mark")}
             d.update(type="shadow", test=False, pnl=pnl(t))
             rows.append({"path": "paper_trades/shadow_" + t["opened"].replace(" ", "_").replace(":", ""), "data": d})
+        for t in L.get("latefade", []):
+            d = {k: t.get(k) for k in ("opened", "symbol", "side", "strike", "qty", "entry", "target", "exit", "how", "last_bid", "last_mark", "move_sigma")}
+            d.update(type="latefade", test=False, pnl=pnl(t))
+            rows.append({"path": "paper_trades/latefade_" + t["opened"].replace(" ", "_").replace(":", ""), "data": d})
+        for k in L.get("latefade_log", []):
+            if k.get("reason") != "traded":
+                rows.append({"path": f"paper_trades/latefadeskip_{k['date']}",
+                             "data": {"type": "latefade_skip", "date": k["date"], "time": k["time"],
+                                      "move_sigma": k["move_sigma"], "reason": k["reason"]}})
         for k in L.get("skips", []):
             rows.append({"path": f"paper_trades/skip_{k['date']}_{str(k['time']).replace(':', '')}",
                          "data": {"type": "skip", "date": k["date"], "time": k["time"], "reason": k["reason"]}})

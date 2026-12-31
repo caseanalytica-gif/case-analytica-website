@@ -1007,6 +1007,28 @@ Monday-open entries: do not reintroduce them.
   25%, calls 20%; real archive calls 43%, puts 20%). The 30-day review
   reports per side: average win, average loss, the break-even hit rate
   they imply, and the real hit rate.
+- Last 30 minutes (2026-12-31, user /goal): real Webull 3:30 ATM prices
+  sit near VIX1D (calls 0.39, puts 0.34 of a 1-sd 30-min move; straddle
+  0.92x VIX1D vs 1.35-1.53x in the morning). Straddle at 3:30: +$8 a day
+  2 years, halves +$18/-$2, 2026 late move 0.71 of sigma vs 0.74 price:
+  no edge now. Late fade (option against the 10:30-3:30 move, ATM at
+  3:30, +200% or close, fees): every day +$9 (692); walk-forward biggest
+  40% mornings +$19 (236, se 7, halves +21/+17, 2026 +18; +$13 at 15%
+  richer; without top 10 days +$4); 5-min Jul-Dec 2026 +$15 (52, 23% hit
+  +200%), biggest 20% +$24 (25); follow side -$0. Fade rate 55.5% (p
+  0.004), 2024 47%, 2025 60%, 2026 58%. 13 last-30-min ideas: only the
+  big-move fade passes Bonferroni (59.6%, p 0.0017); month end, quarter
+  end, opex, Fridays, VIX1D level, continuing 2:30-3:30 all chance. Real
+  archive 11 days -$16 (big days +$2, n5). Corrects the 12/16 "-12% a
+  trade" (priced too rich). Candidate only.
+  Late-fade shadow book (user, 2026-12-31): paper_bot.py latefade at 3:30
+  PM weekdays (routine trig_012Hd6vcgvyYFn8S3HEthWqw, paper-bot-run Late
+  fade section), config latefade min_move_sigma 2.45 (60th percentile, 2
+  years), ATM option against the move at the real ask, 3x sell or expiry,
+  rows type latefade / latefade_skip on the Shadow tab. Log only, never
+  emailed, never in the paper account. Judge at the February review
+  (about 12 signals): average, win rate, +200% hits, halves, without the
+  best day.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
