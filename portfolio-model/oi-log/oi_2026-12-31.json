@@ -1,0 +1,76 @@
+{
+ "date": "2026-12-31",
+ "xsp": 729.03,
+ "expiries": {
+  "2026-12-31": {
+   "call_oi": 17613,
+   "put_oi": 17746,
+   "call_put_ratio": 0.99,
+   "call_wall": 737.0,
+   "put_wall": 732.0,
+   "max_pain": 732.0,
+   "max_pain_vs_xsp": 2.97,
+   "strikes": 21
+  },
+  "2027-01-04": {
+   "call_oi": 1312,
+   "put_oi": 4305,
+   "call_put_ratio": 0.3,
+   "call_wall": 719.0,
+   "put_wall": 725.0,
+   "max_pain": 734.0,
+   "max_pain_vs_xsp": 4.97,
+   "strikes": 21
+  },
+  "2027-01-05": {
+   "call_oi": 748,
+   "put_oi": 1950,
+   "call_put_ratio": 0.38,
+   "call_wall": 730.0,
+   "put_wall": 733.0,
+   "max_pain": 734.0,
+   "max_pain_vs_xsp": 4.97,
+   "strikes": 21
+  },
+  "2027-01-06": {
+   "call_oi": 1592,
+   "put_oi": 1659,
+   "call_put_ratio": 0.96,
+   "call_wall": 734.0,
+   "put_wall": 726.0,
+   "max_pain": 733.0,
+   "max_pain_vs_xsp": 3.97,
+   "strikes": 21
+  },
+  "2027-01-07": {
+   "call_oi": 511,
+   "put_oi": 1505,
+   "call_put_ratio": 0.34,
+   "call_wall": 731.0,
+   "put_wall": 724.0,
+   "max_pain": 733.0,
+   "max_pain_vs_xsp": 3.97,
+   "strikes": 21
+  },
+  "2027-01-15": {
+   "call_oi": 1578,
+   "put_oi": 24480,
+   "call_put_ratio": 0.06,
+   "call_wall": 728.0,
+   "put_wall": 735.0,
+   "max_pain": 735.0,
+   "max_pain_vs_xsp": 5.97,
+   "strikes": 21
+  }
+ },
+ "combined": {
+  "call_oi": 23354,
+  "put_oi": 51645,
+  "call_put_ratio": 0.45,
+  "call_wall": 737.0,
+  "put_wall": 735.0,
+  "max_pain": 735.0,
+  "max_pain_vs_xsp": 5.97,
+  "strikes": 21
+ }
+}
