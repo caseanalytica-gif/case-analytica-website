@@ -1045,6 +1045,13 @@ Monday-open entries: do not reintroduce them.
   pts, 1.46 sigma at VIX1D 17.3, under 2.45). It trades on about 4 days
   in 10, roughly 2 a week. 12/30 would have qualified (about -6 pts, 4.8
   sigma): 732 call $0.12, settled $1.14.
+- Video set 15 (2027-01-01): Kwaant "7 steps to find an edge" (method
+  already in our standards: reason, clean data, walk-forward, deflated
+  Sharpe, PBO, costs, peer asset). Its example, buy NQ up 1% by 3:30 and
+  above the 20-bar average, sell 4:00: QQQ hourly 2 years up 1%+ (149
+  days) continued 44%, last 30 min avg -0.042% vs +0.005% all days; SPY
+  (78) 41%, -0.041%; down 1%+ days continued 45% both. Big days fade into
+  the close, same as the late-fade test. No change.
 - Videos reviewed (Quant Finance From Scratch), skip when re-sent: stop
   loss, Kalman filter, vanna exposure, strategy (Markowitz), linear
   regression, put-call parity, Ito's lemma, mean reversion, vol targeting,
