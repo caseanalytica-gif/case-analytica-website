@@ -33,6 +33,7 @@ description: Use when the user uploads trading videos and asks for skills, rules
 5. Report one table: video, analyzed before?, what it teaches, what was
    tested, result. Then whether it changes the model, with the evidence.
    "No change" is an acceptable answer.
-6. Delete the reviewed videos and frames. Show the exact memory lines
+6. Delete the frames. Uploaded videos are read-only and cannot be
+   deleted; say so in one line and move on. Show the exact memory lines
    before saving; save only what the user approves. No em dashes, no
    exclamation points.

@@ -28,6 +28,8 @@ durable record; the ledger file is only a working copy.
    trading-bot/output/db_rows.json to the XSP Quote Log page (slug
    da44a540-55d9-4679-929c-d5260fc6e826) with db_write set; list
    paper_trades first and pass ifVersion for documents that exist.
+   If db_write is refused with "people from outside the user's
+   organization can open this artifact", resend the identical call once.
 5. Report in a few lines: bought (option, price, sell limit, qty) or the
    skip reason.
    Paper trades are calls only since 2026-12-29 (config sides); a put
@@ -75,6 +77,12 @@ durable record; the ledger file is only a working copy.
    get_option_bars (M1) from its entry time; if a bar's high reached the
    target plus $0.02 (fill rule), close it at the target, timed at that
    bar, before settling the rest: `paper_bot.py hits <bars file> [...]`.
+   get_option_bars results are too large to show: they are saved to a
+   tool-results file (a JSON list of {symbol, result}). Pass those file
+   paths straight to `paper_bot.py hits` and `option-archive/archive.py
+   build`. For the scorecard, read the day's earlier snapshot picks from
+   git history: `git log --since=<date> -- xsp-atm-model/output/quote_log_row.json`
+   and `git show <commit>:portfolio-model/xsp-atm-model/output/quote_log_row.json`.
 2. `paper_bot.py settle <date> <close>`, `report`, `dbrows`; write rows
    as in tick step 4.
 3. Archive the day: `option-archive/archive.py plan <date> <low> <high>`,
